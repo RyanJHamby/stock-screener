@@ -1,0 +1,23 @@
+{
+  "data": {
+    "ticker": "NVA",
+    "fetch_date": "2026-12-01T02:22:33.210379",
+    "quarterly_revenue": {
+      "2025-09-30 00:00:00": 0.0,
+      "2025-12-31 00:00:00": 0.0,
+      "2026-09-30 00:00:00": 0.0
+    },
+    "revenue_qoq_change": null,
+    "quarterly_eps": {
+      "2025-09-30 00:00:00": -0.2,
+      "2025-12-31 00:00:00": NaN,
+      "2026-09-30 00:00:00": -0.32
+    },
+    "eps_qoq_change": null,
+    "gross_margin": 0,
+    "margin_change": 0,
+    "operating_margin": 0,
+    "inventory_breakdown_available": false
+  },
+  "fetched_at": "2026-12-01T02:22:33.211217"
+}
