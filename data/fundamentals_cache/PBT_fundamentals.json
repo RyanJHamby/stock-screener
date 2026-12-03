@@ -1,0 +1,18 @@
+{
+  "data": {
+    "ticker": "PBT",
+    "fetch_date": "2026-12-03T15:38:43.553331",
+    "quarterly_revenue": {
+      "2025-03-31 00:00:00": 15981000.0,
+      "2025-06-30 00:00:00": 16931000.0,
+      "2026-03-31 00:00:00": 25502000.0,
+      "2026-06-30 00:00:00": 31317000.0
+    },
+    "revenue_qoq_change": 22.802133166026195,
+    "gross_margin": 81.34,
+    "margin_change": 3.36,
+    "operating_margin": 76.9,
+    "inventory_breakdown_available": false
+  },
+  "fetched_at": "2026-12-03T15:38:43.554474"
+}
