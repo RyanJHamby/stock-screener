@@ -1,0 +1,11 @@
+{
+  "data": {
+    "ticker": "TRLN",
+    "fetch_date": "2026-12-18T18:32:27.136100",
+    "quarterly_inventory": {
+      "2026-03-31 00:00:00": 0.0
+    },
+    "inventory_breakdown_available": false
+  },
+  "fetched_at": "2026-12-18T18:32:27.136366"
+}
