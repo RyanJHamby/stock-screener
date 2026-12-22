@@ -1,4 +1,4 @@
-yfinance==1.8.0
+yfinance==1.9.0
 pandas==3.1.1
 sqlalchemy==2.1.9
 psycopg2-binary==2.9.12
