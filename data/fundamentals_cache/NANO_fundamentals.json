@@ -1,0 +1,15 @@
+{
+  "data": {
+    "ticker": "NANO",
+    "fetch_date": "2026-12-25T19:14:32.612550",
+    "quarterly_inventory": {
+      "2025-12-31 00:00:00": 3665000.0,
+      "2026-03-31 00:00:00": 3952000.0,
+      "2026-06-30 00:00:00": 4515000.0,
+      "2026-09-30 00:00:00": NaN
+    },
+    "inventory_qoq_change": null,
+    "inventory_breakdown_available": false
+  },
+  "fetched_at": "2026-12-25T19:14:32.612914"
+}
