@@ -49,6 +49,16 @@ Without `just`, the recipes are in the [justfile](justfile). Reports are written
 
 Run the tests with `pytest tests/ --ignore=tests/test_email_full.py`.
 
+### Optional: post counts next to the buy signals
+
+`python scripts/show_chatter.py` prints, for the top 10 buys of the latest report, how many posts mentioned each
+stock and how positive they were. It is run by hand; the scan, the scores and the report do not change.
+
+It needs `ASSETFEED_API_KEY` for the [AssetFeed API](https://assetfeed.com/market-data/api?utm_source=github&utm_medium=pr&utm_campaign=integrations&utm_content=stock-screener).
+Name tickers to look up only those, or use `--top N`. Each ticker takes two requests, and a repeat run on the same
+day (UTC) is answered from `data/cache/` with none. `--days` sets the window for the total (default 7; longer windows
+depend on the key).
+
 ## How it works
 
 ```mermaid
