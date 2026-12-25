@@ -15,6 +15,7 @@ Extended reference for the stock screener. Start with the top-level [README](../
 - [Cron job setup](SETUP_CRON_JOB.md): run locally on a schedule instead
 - [Robinhood setup](ROBINHOOD_SETUP.md): read-only position management
 - [FMP integration](SETUP_FMP.md): optional Financial Modeling Prep fundamentals
+- [Equibles integration](SETUP_EQUIBLES.md): optional 10-Q and 10-K figures in buy signal snapshots
 - [Notifications setup](NOTIFICATIONS_SETUP.md): email and Slack alerts
 
 ## Other

@@ -32,6 +32,7 @@ from src.screening.benchmark import (
 )
 from src.screening.signal_engine import score_buy_signal, score_sell_signal
 from src.data.enhanced_fundamentals import EnhancedFundamentalsFetcher
+from src.data.equibles_fetcher import EquiblesFetcher
 
 logging.basicConfig(
     level=logging.INFO,
@@ -280,6 +281,20 @@ def save_report(results, buy_signals, sell_signals, spy_analysis, breadth, outpu
     return filepath
 
 
+def add_equibles_snapshots(buy_signals, analyses, equibles_fetcher, fundamentals_fetcher):
+    """Rebuild the snapshots of scored buy signals with filing figures.
+
+    Only the snapshot text changes: scores and picks are already final.
+    """
+    quarterly_data = {a['ticker']: a.get('quarterly_data', {}) for a in analyses}
+    for signal in buy_signals:
+        ticker = signal['ticker']
+        enhanced = equibles_fetcher.enhance(ticker, quarterly_data[ticker])
+        if enhanced is not quarterly_data[ticker]:
+            signal['fundamental_snapshot'] = fundamentals_fetcher.create_snapshot(ticker, quarterly_data=enhanced)
+    logger.info(f"Equibles requests used: {equibles_fetcher.requests_used}")
+
+
 def main():
     parser = argparse.ArgumentParser(description='Optimized Full Market Scanner')
     parser.add_argument('--workers', type=int, default=3, help='Parallel workers (default: 3)')
@@ -291,7 +306,9 @@ def main():
     parser.add_argument('--test-mode', action='store_true', help='Test with 100 stocks')
     parser.add_argument('--min-price', type=float, default=5.0, help='Min price')
     parser.add_argument('--min-volume', type=int, default=100000, help='Min volume')
-    parser.add_argument('--use-fmp', action='store_true', help='Use FMP for enhanced fundamentals on buy signals')
+    fundamentals_source = parser.add_mutually_exclusive_group()
+    fundamentals_source.add_argument('--use-fmp', action='store_true', help='Use FMP for enhanced fundamentals on buy signals')
+    fundamentals_source.add_argument('--use-equibles', action='store_true', help='Use 10-Q and 10-K figures from Equibles in buy signal snapshots')
     parser.add_argument('--git-storage', action='store_true', help='Use Git-based storage for fundamentals (recommended)')
 
     args = parser.parse_args()
@@ -315,6 +332,10 @@ def main():
         logger.info("FMP enabled - will use for buy signal fundamentals")
     elif args.use_fmp:
         logger.warning("--use-fmp specified but FMP_API_KEY not set. Using yfinance only.")
+
+    equibles_fetcher = EquiblesFetcher() if args.use_equibles else None
+    if equibles_fetcher and not equibles_fetcher.available:
+        logger.warning("--use-equibles specified but EQUIBLES_API_KEY not set. Using yfinance only.")
 
     try:
         # Fetch universe
@@ -387,6 +408,10 @@ def main():
                         buy_signals.append(signal)
 
         buy_signals = sorted(buy_signals, key=lambda x: x['score'], reverse=True)
+
+        # After sorting, so the daily request limit goes to the highest scores
+        if equibles_fetcher and equibles_fetcher.available:
+            add_equibles_snapshots(buy_signals, results['analyses'], equibles_fetcher, fundamentals_fetcher)
 
         # Sell signals
         sell_signals = []

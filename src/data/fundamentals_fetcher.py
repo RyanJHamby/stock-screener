@@ -268,6 +268,14 @@ def create_fundamental_snapshot(ticker: str, quarterly_data: Dict) -> str:
         else:
             snapshot += f"✗ Margins: CONTRACTING ({margin:.1f}%, {margin_change:.1f}pp QoQ)\n"
 
+    # Lines only the --use-equibles data carries
+    if quarterly_data.get('data_source') == 'equibles':
+        for label, key in (('Operating margin', 'operating_margin'), ('Net margin', 'net_margin')):
+            # yfinance fills operating_margin too, but without a change
+            if f'{key}_change' in quarterly_data:
+                snapshot += f"• {label}: {quarterly_data[key]:.1f}% ({quarterly_data[f'{key}_change']:+.1f}pp QoQ)\n"
+        snapshot += f"  Filing figures: {quarterly_data['fiscal_period']}, filed {quarterly_data['filed_date']} (Equibles)\n"
+
     # Inventory analysis
     inv_change = quarterly_data.get('inventory_qoq_change')
     inv_to_sales = quarterly_data.get('inventory_to_sales_ratio', 0)
