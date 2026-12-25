@@ -30,6 +30,11 @@ OPTIONAL = [
         "Free tier, 250 req/day. See docs/SETUP_FMP.md.",
     ),
     (
+        "EQUIBLES_API_KEY",
+        "10-Q and 10-K figures in buy signal snapshots (--use-equibles). "
+        "Free tier, 100 req/day. See docs/SETUP_EQUIBLES.md.",
+    ),
+    (
         "EMAIL_FROM",
         "Email notifications for daily scan results. See docs/NOTIFICATIONS_SETUP.md.",
     ),
