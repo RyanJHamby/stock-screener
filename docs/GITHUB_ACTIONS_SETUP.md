@@ -32,10 +32,11 @@ To have scans merge by themselves once the tests pass:
 ## Change the time
 
 Edit the `cron` line in `.github/workflows/daily_screening_git_storage.yml`. Times are in UTC, and
-GitHub can start scheduled runs late.
+GitHub can start scheduled runs hours late. A scan that runs while the market is open leaves out
+that day, because its prices and volume are not final.
 
 ```yaml
-- cron: '0 12 * * 1-5'   # 12:00 UTC, Monday to Friday
+- cron: '17 22 * * 1-5'   # 22:17 UTC, Monday to Friday, after the US close
 ```
 
 ## Get updates from this repository

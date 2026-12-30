@@ -57,6 +57,7 @@ def save_report(results, buy_signals, sell_signals, spy_analysis, breadth, setti
     output.append("OPTIMIZED FULL MARKET SCAN - ALL US STOCKS")
     output.append(f"Scan Date: {date_str}")
     output.append(f"Generated: {now.strftime('%Y-%m-%d %H:%M:%S')}")
+    output.append(f"Prices through: {results['prices_through']}")
     output.append(f"Settings: {settings.name}")
     output.append("="*80)
     output.append("")

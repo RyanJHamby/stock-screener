@@ -2,8 +2,9 @@ name: Daily Stock Screening (Git-Based Storage)
 
 on:
   schedule:
-    # Run at 7am EST (12:00 UTC) on weekdays
-    - cron: '0 12 * * 1-5'
+    # Weekdays after the close: 5:17pm in New York in winter, 6:17pm in summer.
+    # GitHub often starts this hours late, but still well before the next open.
+    - cron: '17 22 * * 1-5'
 
   # Allow manual triggering
   workflow_dispatch:

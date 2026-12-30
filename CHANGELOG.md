@@ -1,5 +1,11 @@
 # Stock Screener Changelog
 
+## 2026-12-30 - Only finished trading days
+
+- The scan leaves out a trading day that isn't over. Before, a scan during market hours used that day's unfinished price and volume as if they were final. 62 of the 83 saved reports from September to December 2026 ran at least partly during market hours, so their signals can differ from what the closing prices would have given.
+- The scheduled scan moves from 12:00 to 22:17 UTC, after the US close. Reports now arrive in the evening or overnight, before the next open. Forks keep their own time until they update.
+- The report and JSON say which day the prices run through (`prices_through`).
+
 ## 2026-12-30 - Check a trade before you make it
 
 - `stock-signals check` and the `check_trade` tool say whether tested evidence supports a buy or sell, and what it would do to your account. Holdings can come from a broker's CSV.

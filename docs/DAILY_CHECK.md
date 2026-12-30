@@ -38,6 +38,13 @@ Other MCP clients can run the same command after `--`. There are three read-only
 
 ## Check a trade first
 
+Install the command once, then run it from any folder:
+
+```bash
+uv tool install --force git+https://github.com/RyanJHamby/stock-screener
+uv tool update-shell   # only if your terminal can't find stock-signals
+```
+
 ```bash
 stock-signals check buy NKE --amount 500 --holdings my.csv --max-weight 20
 ```
@@ -55,7 +62,7 @@ The check also shows the stock's share of your account before and after, and how
 would lose if the stock halved. `--max-weight` is your own limit, and there is no default.
 
 `my.csv` needs a `ticker` or `symbol` column, and either `value` or both `shares` and `price`. Many
-broker exports already have these. `bought_on` is optional. Cash rows are recognized, and money
+broker exports already have these. `price` is today's price, not what you paid. `bought_on` is optional. Cash rows are recognized, and money
 beyond your cash counts as added to the account. Results don't cover taxes.
 
 ## JSON
@@ -65,6 +72,7 @@ beyond your cash counts as added to the account. Results don't cover taxes.
 | Field | Meaning |
 |---|---|
 | `as_of`, `stale` | When the scan finished, and whether that is over 4 days ago |
+| `prices_through` | The last trading day the scan used, or `null` for older scans |
 | `method` | What made the picks and whether it beat SPY in tests ([format](OUTPUT_FORMAT.md)) |
 | `warnings` | Limits to pass on to whoever acts on this |
 | `holdings` | `status`, `why`, `needs_attention`, and `new_signal` if it started with this scan |
