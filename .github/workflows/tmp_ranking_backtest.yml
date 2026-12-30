@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        script: [swing]
+        script: [pick]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -22,7 +22,6 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: pip install -q -r requirements.txt
-      - run: python scripts/backtest_${{ matrix.script }}.py
+      - run: python scripts/track_basket.py --pick
         env:
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
-# rerun with missing prices counted

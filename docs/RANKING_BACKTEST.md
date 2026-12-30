@@ -68,7 +68,7 @@ large-company winners against the whole market, over the same two periods and si
 
 ### Result: failed
 
-Prices through 2026-12-30. Yearly returns after 0.10% costs:
+Prices through 2026-12-30, whose session was still open when this ran. Yearly returns after 0.10% costs:
 
 | | 2005 to 2015 | 2016 to 2026 | Sharpe, 2016 on | Worst drop, 2016 on |
 |---|---|---|---|---|
@@ -232,3 +232,13 @@ The last two columns are for equal weights.
 - An account with 80% in SPY and 20% in the default returned 13.4% a year, against 14.2% for SPY
   alone. Its worst drop was -32%, against -34%.
 - Limiting buys to profitable companies gave 7.2% to 12.3% a year, so that failed at every size too.
+
+## Live record
+
+The most profitable basket from the third question is now followed on new prices, because more tests
+on the same years prove little. `scripts/track_basket.py` fixes a basket in
+[live_basket/](live_basket/), and it counts from the close of the next trading day. A new one is due
+each July. The "Live basket record" workflow scores it against SPY every Saturday.
+
+It started mid-year, in December 2026, so the first basket is held for about six months, where the
+backtest always held for a year. The record is an experiment, not a recommendation.

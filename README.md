@@ -109,7 +109,7 @@ Taken from the 49 scan reports in `data/daily_scans/` (2026-09-01 to 2026-11-06)
 
 Only about half the universe is analyzed on a given run. These figures are read from the saved reports, not from a benchmark run on named hardware.
 
-**The signals have not been shown to beat the market.** From 2016 to 2026, an approximation of the Trend Template price rules on S&P 500 stocks returned 9.3% a year, against 14.2% for SPY. It leaves out the fundamentals score and the stops. Every method tested, including the ones that failed, is in the [backtest results](docs/RANKING_BACKTEST.md).
+What has been tested against SPY, including what failed, is in the [backtest results](docs/RANKING_BACKTEST.md).
 
 ## Configuration
 

@@ -103,7 +103,8 @@ def download(tickers, **options):
         print(f"{len(missing)} without prices at first, {len(found)} found on retry")
         fixed = again.loc[:, again.columns.get_level_values(1).isin(found)]
         data = data.drop(columns=fixed.columns).join(fixed, how="outer")
-    return data
+    today = pd.Timestamp.now(tz="America/New_York").tz_localize(None).normalize()
+    return data[data.index < today]  # today's prices may not be final
 
 
 def fetch_prices(tickers):
