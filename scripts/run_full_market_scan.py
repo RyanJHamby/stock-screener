@@ -32,7 +32,8 @@ from src.screening.benchmark import (
     format_benchmark_summary,
     should_generate_signals
 )
-from src.screening.signal_engine import MIN_BUY_SCORE, score_buy_signal, score_sell_signal
+from src.settings import DEFAULTS
+from src.screening.signal_engine import score_buy_signal, score_sell_signal
 from src.data.fundamentals_fetcher import create_fundamental_snapshot
 
 logging.basicConfig(
@@ -92,7 +93,7 @@ def save_daily_report(
 
     # Top buy signals
     output.append("="*80)
-    output.append(f"TOP BUY SIGNALS (Score >= {MIN_BUY_SCORE}) - {len(buy_signals)} Total")
+    output.append(f"TOP BUY SIGNALS (Score >= {DEFAULTS.min_buy_score}) - {len(buy_signals)} Total")
     output.append("="*80)
     output.append("")
 

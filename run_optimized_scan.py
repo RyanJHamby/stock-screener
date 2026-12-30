@@ -22,6 +22,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+from src.reporting import build_scan, describe_fundamentals, write_scan
+from src.settings import load_settings
 from src.data.universe_fetcher import USStockUniverseFetcher
 from src.screening.optimized_batch_processor import OptimizedBatchProcessor
 from src.screening.benchmark import (
@@ -30,7 +32,7 @@ from src.screening.benchmark import (
     format_benchmark_summary,
     should_generate_signals
 )
-from src.screening.signal_engine import MIN_BUY_SCORE, score_buy_signal, score_sell_signal
+from src.screening.signal_engine import score_buy_signal, score_sell_signal
 from src.data.enhanced_fundamentals import EnhancedFundamentalsFetcher
 from src.data.equibles_fetcher import EquiblesFetcher
 
@@ -41,18 +43,20 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
-def save_report(results, buy_signals, sell_signals, spy_analysis, breadth, output_dir="./data/daily_scans"):
+def save_report(results, buy_signals, sell_signals, spy_analysis, breadth, settings,
+                now, output_dir="./data/daily_scans"):
     """Save comprehensive report."""
     Path(output_dir).mkdir(parents=True, exist_ok=True)
 
-    timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
-    date_str = datetime.now().strftime('%Y-%m-%d')
+    timestamp = now.strftime('%Y%m%d_%H%M%S')
+    date_str = now.strftime('%Y-%m-%d')
 
     output = []
     output.append("="*80)
     output.append("OPTIMIZED FULL MARKET SCAN - ALL US STOCKS")
     output.append(f"Scan Date: {date_str}")
-    output.append(f"Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    output.append(f"Generated: {now.strftime('%Y-%m-%d %H:%M:%S')}")
+    output.append(f"Settings: {settings.name}")
     output.append("="*80)
     output.append("")
 
@@ -91,9 +95,9 @@ def save_report(results, buy_signals, sell_signals, spy_analysis, breadth, outpu
 
     # Buy signals
     output.append("="*80)
-    output.append(f"🟢 TOP BUY SIGNALS (Score >= {MIN_BUY_SCORE}) - {len(buy_signals)} Total")
+    output.append(f"🟢 TOP BUY SIGNALS (Score >= {settings.min_buy_score:g}) - {len(buy_signals)} Total")
     output.append("="*80)
-    output.append("Reward assumes a fixed target 30% above the current price. It is not a forecast.")
+    output.append(f"Reward assumes a fixed target {settings.target_pct:g}% above the current price. It is not a forecast.")
     output.append("")
 
     if buy_signals:
@@ -305,14 +309,21 @@ def main():
     parser.add_argument('--resume', action='store_true', help='Resume from progress')
     parser.add_argument('--clear-progress', action='store_true', help='Clear progress')
     parser.add_argument('--test-mode', action='store_true', help='Test with 100 stocks')
-    parser.add_argument('--min-price', type=float, default=5.0, help='Min price')
-    parser.add_argument('--min-volume', type=int, default=100000, help='Min volume')
+    parser.add_argument('--min-price', type=float, help='Min price (overrides the settings file)')
+    parser.add_argument('--min-volume', type=int, help='Min volume (overrides the settings file)')
+    parser.add_argument('--settings', help='Settings file (default: scan_settings.toml)')
     fundamentals_source = parser.add_mutually_exclusive_group()
     fundamentals_source.add_argument('--use-fmp', action='store_true', help='Use FMP for enhanced fundamentals on buy signals')
     fundamentals_source.add_argument('--use-equibles', action='store_true', help='Use 10-Q and 10-K figures from Equibles in buy signal snapshots')
     parser.add_argument('--git-storage', action='store_true', help='Use Git-based storage for fundamentals (recommended)')
 
     args = parser.parse_args()
+
+    try:
+        settings = load_settings(args.settings, min_price=args.min_price, min_volume=args.min_volume)
+    except (OSError, ValueError) as e:
+        parser.error(f"settings: {e}")
+    logger.info(f"Settings: {settings.name}")
 
     # Presets
     if args.conservative:
@@ -371,8 +382,8 @@ def main():
         results = processor.process_batch_parallel(
             tickers,
             resume=args.resume,
-            min_price=args.min_price,
-            min_volume=args.min_volume
+            min_price=settings.min_price,
+            min_volume=settings.min_volume
         )
 
         if 'error' in results:
@@ -383,10 +394,11 @@ def main():
         logger.info("Generating signals...")
         spy_analysis = analyze_spy_trend(processor.spy_data, processor.spy_price)
         breadth = calculate_market_breadth(results['phase_results'])
-        signal_rec = should_generate_signals(spy_analysis, breadth)
+        signal_rec = should_generate_signals(spy_analysis, breadth, settings.min_phase2_pct)
 
         # Buy signals
         buy_signals = []
+        rejected = []
         if signal_rec['should_generate_buys']:
             for analysis in results['analyses']:
                 if analysis['phase_info']['phase'] in [1, 2]:
@@ -397,7 +409,8 @@ def main():
                         phase_info=analysis['phase_info'],
                         rs_series=analysis['rs_series'],
                         fundamentals=analysis.get('quarterly_data'),  # Pass raw quarterly data, not analyzed
-                        vcp_data=analysis.get('vcp_data')  # Added VCP data
+                        vcp_data=analysis.get('vcp_data'),  # Added VCP data
+                        settings=settings
                     )
                     if signal['is_buy']:
                         # Use FMP for enhanced snapshot if requested and available
@@ -406,7 +419,14 @@ def main():
                             quarterly_data=analysis.get('quarterly_data', {}),
                             use_fmp=args.use_fmp
                         )
+                        signal['fundamentals'] = describe_fundamentals(analysis.get('quarterly_data'))
                         buy_signals.append(signal)
+                    elif analysis['phase_info']['phase'] == 2:
+                        rejected.append({
+                            'ticker': analysis['ticker'],
+                            'reason': signal.get('reason') or
+                            f"Score {signal['score']} is below {settings.min_buy_score:g}",
+                        })
 
         buy_signals = sorted(buy_signals, key=lambda x: x['score'], reverse=True)
 
@@ -439,7 +459,14 @@ def main():
         sell_signals = sorted(sell_signals, key=lambda x: x['score'], reverse=True)
 
         # Report
-        save_report(results, buy_signals, sell_signals, spy_analysis, breadth)
+        now = datetime.now()
+        save_report(results, buy_signals, sell_signals, spy_analysis, breadth, settings, now)
+        scan = build_scan(
+            results, buy_signals, sell_signals, rejected, spy_analysis, breadth,
+            signal_rec, settings, now.astimezone().isoformat(timespec='seconds')
+        )
+        json_path = write_scan(scan, "./data/daily_scans", now.strftime('%Y%m%d_%H%M%S'))
+        logger.info(f"JSON saved: {json_path}")
 
         # Show FMP usage if enabled
         if args.use_fmp:

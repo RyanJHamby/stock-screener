@@ -99,7 +99,12 @@ Only about half the universe is analyzed on a given run. These figures are read 
 
 ## Configuration
 
-All optional, set in `.env` (see [.env.example](.env.example)):
+The scan's limits, such as the lowest buy score, stop range and target, are in
+[scan_settings.toml](scan_settings.toml). Every report says which settings it used.
+
+Scripts and agents should read `data/daily_scans/latest_scan.json` ([format](docs/OUTPUT_FORMAT.md)).
+
+Integrations are optional and set in `.env` (see [.env.example](.env.example)):
 
 | Setting | Purpose |
 |---|---|

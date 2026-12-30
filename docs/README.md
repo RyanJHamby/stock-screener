@@ -6,6 +6,7 @@ Extended reference for the stock screener. Start with the top-level [README](../
 
 - [Methodology](METHODOLOGY.md): Trend Template criteria, phases, design choices
 - [Technical details](TECHNICAL_DETAILS.md): scoring and stop-loss, matched to the code
+- [Output format and settings](OUTPUT_FORMAT.md): JSON and CSV fields, and changing the limits
 - [Position management](POSITION_MANAGEMENT.md): read-only Robinhood analysis and stop recommendations
 - [Roadmap](ROADMAP.md): ideas, none built
 

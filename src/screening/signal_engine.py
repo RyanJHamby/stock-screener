@@ -12,6 +12,8 @@ import pandas as pd
 
 from src.data.fundamentals_fetcher import get_metric
 
+from src.settings import DEFAULTS, Settings
+
 from .phase_indicators import (
     calculate_volume_ratio,
     calculate_rs_slope,
@@ -27,33 +29,34 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# Lowest score, out of 125, that counts as a buy signal.
-MIN_BUY_SCORE = 60
-
 
 def calculate_stop_loss(
     price_data: pd.DataFrame,
     current_price: float,
     phase_info: Dict,
-    phase: int
+    phase: int,
+    settings: Settings = DEFAULTS
 ) -> float:
     """Calculate logical stop loss level for swing trading.
 
     Stop loss placement rules:
     - Phase 2: Below recent swing low or 50 SMA (whichever is closer), typically 6-8% risk
     - Phase 1: Below base/consolidation low, typically 7-10% risk
-    - Maximum risk: 10% from current price (wider stops = don't take trade)
+    - Risk is kept between settings.min_stop_pct and settings.max_stop_pct
 
     Args:
         price_data: OHLCV data
         current_price: Current price
         phase_info: Phase classification dict
         phase: Phase number (1 or 2)
+        settings: Scan limits
 
     Returns:
         Stop loss price level
     """
     sma_50 = phase_info.get('sma_50', 0)
+    min_risk = settings.min_stop_pct / 100
+    max_risk = settings.max_stop_pct / 100
 
     if phase == 2:
         # Stage 2: Use 50 SMA or recent swing low, whichever is higher (tighter stop)
@@ -72,12 +75,12 @@ def calculate_stop_loss(
         # Use the higher of the two (tighter stop = less risk)
         stop_loss = max(swing_low_stop, sma_stop)
 
-        # But don't place stop too tight (min 3% risk) or too loose (max 10% risk)
+        # But don't place stop too tight or too loose
         risk_pct = (current_price - stop_loss) / current_price
-        if risk_pct < 0.03:  # Too tight
-            stop_loss = current_price * 0.97
-        elif risk_pct > 0.10:  # Too loose
-            stop_loss = current_price * 0.90
+        if risk_pct < min_risk:  # Too tight
+            stop_loss = current_price * (1 - min_risk)
+        elif risk_pct > max_risk:  # Too loose
+            stop_loss = current_price * (1 - max_risk)
 
     else:  # Phase 1
         # Stage 1: Stop below base/consolidation low
@@ -90,10 +93,9 @@ def calculate_stop_loss(
         # Stop below base low with buffer (1%)
         stop_loss = base_low * 0.99
 
-        # Max 10% risk rule
         risk_pct = (current_price - stop_loss) / current_price
-        if risk_pct > 0.10:
-            stop_loss = current_price * 0.90
+        if risk_pct > max_risk:
+            stop_loss = current_price * (1 - max_risk)
 
     return stop_loss
 
@@ -105,7 +107,8 @@ def score_buy_signal(
     phase_info: Dict,
     rs_series: pd.Series,
     fundamentals: Optional[Dict] = None,
-    vcp_data: Optional[Dict] = None
+    vcp_data: Optional[Dict] = None,
+    settings: Settings = DEFAULTS
 ) -> Dict[str, any]:
     """Score a buy signal for swing/position trading (NOT day trading).
 
@@ -120,7 +123,7 @@ def score_buy_signal(
     - Entry quality: 5 points
     - VCP pattern bonus: +5 points (if valid VCP detected)
 
-    Threshold: >= MIN_BUY_SCORE for signals
+    Threshold: >= settings.min_buy_score for signals
 
     Args:
         ticker: Stock ticker
@@ -130,6 +133,7 @@ def score_buy_signal(
         rs_series: Relative strength series
         fundamentals: Optional fundamental analysis
         vcp_data: Optional VCP pattern analysis
+        settings: Scan limits
 
     Returns:
         Dict with buy signal score and details
@@ -153,10 +157,9 @@ def score_buy_signal(
     has_rs = len(rs_series) >= 20 and not rs_series.isna().all()
     rs_slope = calculate_rs_slope(rs_series, 20) if has_rs else None
     minervini = validate_minervini_trend_template(
-        current_price, phase_info, sma_200, rs_slope
+        current_price, phase_info, sma_200, rs_slope, settings
     )
 
-    # STRICT FILTER: Must pass at least 7 of 8 Minervini criteria
     if not minervini['passes_template']:
         return {
             'ticker': ticker,
@@ -478,7 +481,7 @@ def score_buy_signal(
     # ========================================================================
     # 5. STOP LOSS CALCULATION (not scored, but critical for risk mgmt)
     # ========================================================================
-    stop_loss = calculate_stop_loss(price_data, current_price, phase_info, phase)
+    stop_loss = calculate_stop_loss(price_data, current_price, phase_info, phase, settings)
     details['stop_loss'] = stop_loss
 
     # ========================================================================
@@ -491,8 +494,7 @@ def score_buy_signal(
 
     # Calculate reward potential (more aggressive for growth stocks)
     if phase == 2:
-        # Stage 2: Use 30% upside as target (aggressive growth target)
-        reward_target = current_price * 1.30
+        reward_target = current_price * (1 + settings.target_pct / 100)
     else:  # Phase 1
         # Stage 1: Use breakout level + 25% as target
         if breakout_info.get('is_breakout'):
@@ -664,7 +666,7 @@ def score_buy_signal(
     # Final score (out of 125: 40 technical + 40 fundamental + 15 R/R + 10 RS + 10 volume + 5 entry + 5 VCP)
     final_score = max(0, min(score, 125))
 
-    is_buy = bool(final_score >= MIN_BUY_SCORE)
+    is_buy = bool(final_score >= settings.min_buy_score)
 
     # Add Minervini template details
     details['minervini_template'] = minervini
@@ -672,6 +674,7 @@ def score_buy_signal(
     return {
         'ticker': ticker,
         'is_buy': is_buy,
+        'price': round(current_price, 2),
         'score': round(final_score, 1),
         'phase': phase,
         'minervini_template_score': minervini['template_score'],
@@ -850,6 +853,7 @@ def score_sell_signal(
     return {
         'ticker': ticker,
         'is_sell': is_sell,
+        'price': round(current_price, 2),
         'score': round(final_score, 1),
         'severity': severity,
         'phase': phase,
