@@ -637,10 +637,12 @@ def api_scan():
         else:
             return jsonify({"error": "No scan data"})
 
-    if not Path(path).exists():
+    # Resolve first, so "..", and links that lead elsewhere, can't leave the scan folder.
+    scan_file = Path(path).resolve()
+    if not scan_file.is_relative_to(SCAN_DIR.resolve()) or not scan_file.is_file():
         return jsonify({"error": "File not found"})
 
-    return jsonify(parse_scan_file(path))
+    return jsonify(parse_scan_file(scan_file))
 
 
 @app.route("/api/run-scan", methods=["POST"])
