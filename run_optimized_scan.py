@@ -22,6 +22,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+from src.reporting import build_scan, describe_fundamentals, write_scan
+from src.settings import load_settings
 from src.data.universe_fetcher import USStockUniverseFetcher
 from src.screening.optimized_batch_processor import OptimizedBatchProcessor
 from src.screening.benchmark import (
@@ -32,8 +34,6 @@ from src.screening.benchmark import (
 )
 from src.screening.signal_engine import score_buy_signal, score_sell_signal
 from src.data.enhanced_fundamentals import EnhancedFundamentalsFetcher
-from src.reporting import build_scan, describe_fundamentals, write_scan
-from src.settings import load_settings
 
 logging.basicConfig(
     level=logging.INFO,
