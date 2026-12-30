@@ -4,8 +4,9 @@ Written before the first run. The results go below the protocol, pass or fail.
 
 **Question.** Can a simple monthly ranking of S&P 500 stocks beat SPY after costs?
 
-**Universe.** S&P 500 members on each date, rebuilt from Wikipedia's list of index changes, so a
-stock is only eligible while it was in the index. Yahoo has no prices for many companies that were
+**Universe.** S&P 500 members on each date, rebuilt from Wikipedia, so a stock is only eligible
+while it was in the index. Wikipedia has since dropped its table of index changes, so dates after that
+use the page as it stood on the day, and older dates undo the changes in the last version that had it. Yahoo has no prices for many companies that were
 later delisted. The share missing is reported for every year.
 
 **Timing.** Rank on the last close of the month, trade at the next session's close, hold for a

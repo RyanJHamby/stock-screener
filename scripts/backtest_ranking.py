@@ -20,7 +20,7 @@ import requests
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.ranking import KEEP_RANK, TOP_N, YEAR, rank_stocks, select, volatility  # noqa: E402
 
-WIKIPEDIA = "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"
+PAGE = "List of S&P 500 companies"
 FRENCH = (
     "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/{}_CSV.zip"
 )
@@ -32,27 +32,73 @@ CANDIDATES = ("mom", "mom_adj", "mom_adj_buffer", "mom_adj_trend", "lowvol", "mo
 REFERENCES = ("equal", "template")
 
 
-def get(url):
-    response = requests.get(url, timeout=60, headers={"User-Agent": "Mozilla/5.0 (backtest)"})
+def get(url, params=None):
+    response = requests.get(url, params=params, timeout=60, headers={"User-Agent": "Mozilla/5.0 (backtest)"})
     response.raise_for_status()
     return response
 
 
-def fetch_membership():
-    """(current members, [(date, added, removed)] newest first)."""
-    tables = pd.read_html(io.StringIO(get(WIKIPEDIA).text))
-    clean = lambda s: str(s).strip().replace(".", "-") if pd.notna(s) else None
-    current = {clean(s) for s in next(t for t in tables if "Symbol" in t.columns)["Symbol"]}
-    raw = next(t for t in tables if any("Removed" in str(c) for c in t.columns))
+def wikipedia_page(day):
+    """The page's tables as they stood at the end of `day`."""
+    query = {
+        "action": "query", "prop": "revisions", "titles": PAGE, "rvlimit": 1, "rvdir": "older",
+        "rvstart": f"{day:%Y-%m-%d}T23:59:59Z", "rvprop": "ids", "format": "json", "formatversion": 2,
+    }
+    found = get("https://en.wikipedia.org/w/api.php", params=query).json()["query"]["pages"][0]
+    revision = found["revisions"][0]["revid"]
+    html = get("https://en.wikipedia.org/w/index.php", params={"title": PAGE, "oldid": revision}).text
+    return pd.read_html(io.StringIO(html))
+
+
+def tidy(ticker):
+    return str(ticker).strip().replace(".", "-") if pd.notna(ticker) else None
+
+
+def listed(tables):
+    """Tickers in the page's table of members."""
+    for table in tables:
+        column = next((c for c in table.columns if str(c) in ("Symbol", "Ticker symbol", "Ticker")), None)
+        if column is not None and len(table) > 400:
+            return {tidy(t) for t in table[column]}
+    raise ValueError("no table of members")
+
+
+def listed_changes(tables):
+    """[(date, added, removed)] newest first, or None if the page has no such table."""
+    raw = next((t for t in tables if any("Removed" in str(c) for c in t.columns)), None)
+    if raw is None:
+        return None
     raw.columns = [" ".join(dict.fromkeys(map(str, np.atleast_1d(c)))) for c in raw.columns]
     column = lambda *words: next(c for c in raw.columns if all(w in c for w in words))
     dates = pd.to_datetime(raw[column("Date")], errors="coerce")
-    changes = [
-        (d, clean(a), clean(r))
-        for d, a, r in zip(dates, raw[column("Added", "Ticker")], raw[column("Removed", "Ticker")])
-        if pd.notna(d)
-    ]
-    return current, sorted(changes, key=lambda c: c[0], reverse=True)
+    rows = zip(dates, raw[column("Added", "Ticker")], raw[column("Removed", "Ticker")])
+    changes = [(d, tidy(a), tidy(r)) for d, a, r in rows if pd.notna(d)]
+    return sorted(changes, key=lambda c: c[0], reverse=True)
+
+
+def fetch_membership(ends):
+    """Index members on each date.
+
+    Wikipedia dropped its table of changes, so recent dates use the page as it stood that day.
+    Older dates undo the changes listed in the last version that still had the table.
+    """
+    members, ends = {}, sorted(ends, reverse=True)
+    for i, day in enumerate(ends):
+        tables = wikipedia_page(day)
+        members[day], changes = listed(tables), listed_changes(tables)
+        if changes:
+            break
+    print(f"changes table last seen {day.date()}: {len(changes)} rows back to {changes[-1][0].date()}")
+    for older in ends[i + 1 :]:
+        members[older] = members_on(older, members[day], changes)
+    for check in ends[i + 12 :: 24]:  # compare with the page as it stood back then
+        try:
+            seen = listed(wikipedia_page(check))
+            print(f"check {check.date()}: {len(members[check])} rebuilt, {len(seen)} on the page, "
+                  f"{len(members[check] & seen)} in both")
+        except (ValueError, KeyError) as error:
+            print(f"check {check.date()}: {error!r}")
+    return members
 
 
 def members_on(day, current, changes):
@@ -197,16 +243,18 @@ def french_check():
     return out
 
 
-def run(close, high, low, spy, current, changes):
+def month_ends(days):
+    """The last session of every finished month since December 2004."""
+    last = pd.Series(days, index=days).groupby([days.year, days.month]).last()
+    return [d for d in last.iloc[:-1] if d >= pd.Timestamp("2004-12-01")]
+
+
+def run(close, high, low, spy, members):
     days = close.index
-    ends = pd.Series(days, index=days).groupby([days.year, days.month]).last()
-    ends = [d for d in ends if d >= pd.Timestamp("2004-12-01") and d < days[-1]]
-    if ends[-1].month == days[-1].month and ends[-1].year == days[-1].year:
-        ends = ends[:-1]
     picks = {name: {} for name in CANDIDATES + REFERENCES}
     held, coverage = {}, {}
-    for end in ends:
-        chosen, share = choose(end, close, high, low, spy, members_on(end, current, changes), held)
+    for end in sorted(members):
+        chosen, share = choose(end, close, high, low, spy, members[end], held)
         trade = days[days.get_loc(end) + 1]
         coverage[end] = share
         for name, names in chosen.items():
@@ -258,13 +306,12 @@ def main():
     parser.add_argument("--out", default="data/ranking_backtest")
     out = Path(parser.parse_args().out)
 
-    current, changes = fetch_membership()
-    everyone = set(current) | {t for change in changes for t in change[1:] if t}
-    print(f"{len(current)} members, {len(changes)} changes back to {changes[-1][0].date()}")
-    close, high, low = fetch_prices(everyone | {"SPY"})
+    calendar = fetch_prices(["SPY"])[0]["SPY"].dropna().index
+    members = fetch_membership(month_ends(calendar))
+    close, high, low = fetch_prices(set().union(*members.values()) | {"SPY"})
     spy = close["SPY"].dropna()
     close, high, low = (f.reindex(spy.index) for f in (close, high, low))
-    report = run(close, high, low, spy, current, changes)
+    report = run(close, high, low, spy, members)
     try:
         report["french"] = french_check()
     except Exception as error:  # an extra check, so report the failure and carry on
