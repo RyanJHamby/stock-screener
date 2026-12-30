@@ -1,0 +1,60 @@
+name: Live basket record
+
+# Scores the live basket against SPY each week, on the run's summary page. Early each July it
+# also opens a pull request with the new year's basket. It never trades and never merges.
+
+on:
+  schedule:
+    - cron: '30 14 * * 6'  # Saturday, after the week's last close
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write        # push the new basket's branch
+      pull-requests: write   # open its PR
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Score the record so far
+        run: |
+          python scripts/track_basket.py > record.md
+          grep -v "without prices" record.md >> "$GITHUB_STEP_SUMMARY"
+          rm record.md
+
+      - name: Fix a new basket if one is due
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+        run: python scripts/track_basket.py --pick
+
+      - name: Open a PR with the new basket
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77 # v8.1.5
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          sign-commits: true
+          add-paths: docs/live_basket/
+          branch: data/live-basket
+          delete-branch: true
+          commit-message: "data: fix this year's live basket"
+          title: "data: fix this year's live basket"
+          body: "The yearly basket for the live record. Merge it soon, because it counts from the next trading day."
