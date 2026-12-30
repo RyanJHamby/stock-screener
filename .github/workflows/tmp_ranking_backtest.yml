@@ -19,4 +19,7 @@ jobs:
           cache: pip
       - run: pip install -q -r requirements.txt lxml
       - run: |
-          PYTHONPATH=. python -c "import json; from scripts.backtest_ranking import french_check; print('RESULTS ' + json.dumps(french_check()))"
+          for u in https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json https://www.sec.gov/files/company_tickers.json; do
+            curl -s -A "python-requests" -o x.json -m 30 -w "$u %{http_code} %{size_download}\n" "$u"; head -c 200 x.json; echo; done
+          python -c "
+          import json;f=json.load(open('x.json'));print(len(f))"
