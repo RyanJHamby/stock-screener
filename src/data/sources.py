@@ -18,6 +18,8 @@ import pandas as pd
 import requests
 from dotenv import load_dotenv
 
+from src.data.fmp_fetcher import FMPFetcher, summarize_fmp
+from src.data.quarters import summarize_quarters
 from src.settings import DEFAULT_PATH
 
 load_dotenv()
@@ -40,58 +42,6 @@ def check_bars(bars: pd.DataFrame, where: str) -> pd.DataFrame:
     if bars.isna().any().any():
         raise ValueError(f"{where} has empty cells")
     return bars
-
-
-def _growth(values: pd.Series, days: int) -> Optional[float]:
-    """Percent change to the latest quarter from the one `days` earlier."""
-    latest = values.index[-1]
-    gap = abs((latest - values.index).days - days)
-    if gap.min() > 20:
-        return None
-    before = values.iloc[gap.argmin()]
-    now = values.iloc[-1]
-    if pd.isna(before) or pd.isna(now) or before == 0:
-        return None
-    return float((now - before) / abs(before) * 100)
-
-
-def summarize_quarters(ticker: str, quarters: pd.DataFrame, source: str) -> Dict:
-    """Turn quarterly figures into the dict that the scan scores.
-
-    Args:
-        ticker: Stock ticker
-        quarters: One row per quarter end, with any of the columns revenue, eps,
-            inventory and gross_profit. Empty cells are treated as missing.
-        source: Name to show beside the figures
-    """
-    if quarters.empty:
-        return {}
-    quarters = quarters.sort_index()
-    data: Dict[str, Any] = {
-        "ticker": ticker,
-        "data_source": source,
-        "fetch_date": datetime.now().isoformat(),
-    }
-    for column in ("revenue", "eps", "inventory"):
-        if column not in quarters or quarters[column].isna().all():
-            continue
-        values = quarters[column]
-        data[f"quarterly_{column}"] = values.to_dict()
-        data[f"{column}_qoq_change"] = _growth(values, 91)
-        if column != "inventory":
-            data[f"{column}_yoy_change"] = _growth(values, 365)
-    if {"revenue", "gross_profit"} <= set(quarters.columns):
-        margins = (quarters["gross_profit"] / quarters["revenue"] * 100).dropna()
-        if len(margins) and margins.index[-1] == quarters.index[-1]:
-            data["gross_margin"] = round(float(margins.iloc[-1]), 2)
-            if len(margins) > 1:
-                change = margins.iloc[-1] - margins.iloc[-2]
-                data["margin_change"] = round(float(change), 2)
-    if {"revenue", "inventory"} <= set(quarters.columns):
-        ratio = quarters["inventory"].iloc[-1] / quarters["revenue"].iloc[-1]
-        if pd.notna(ratio):
-            data["inventory_to_sales_ratio"] = float(ratio)
-    return data
 
 
 class CsvFolder:
@@ -189,6 +139,20 @@ class Alpaca:
         return check_bars(pd.DataFrame(values, dates, COLUMNS), f"Alpaca {ticker}")
 
 
+class Fmp:
+    """Quarterly fundamentals from Financial Modeling Prep, for every stock."""
+
+    def __init__(self, folder: Optional[str] = None):
+        if not os.getenv("FMP_API_KEY"):
+            raise SourceError("the fmp source needs FMP_API_KEY")
+        self.fetcher = FMPFetcher()
+
+    def quarterly(self, ticker: str) -> Dict:
+        """Figures from the last five quarters."""
+        data = self.fetcher.fetch_comprehensive_fundamentals(ticker)
+        return summarize_fmp(data) if data["income_statement"] else {}
+
+
 class NoFundamentals:
     """Scan on price alone. Every stock gets the neutral fundamentals score."""
 
@@ -206,7 +170,12 @@ class NoFundamentals:
 SOURCES: Dict[str, Dict[str, Any]] = {
     "stocks": {"nasdaq": None, "csv": CsvFolder},
     "prices": {"yfinance": None, "csv": CsvFolder, "alpaca": Alpaca},
-    "fundamentals": {"yfinance": None, "csv": CsvFolder, "none": NoFundamentals},
+    "fundamentals": {
+        "yfinance": None,
+        "csv": CsvFolder,
+        "fmp": Fmp,
+        "none": NoFundamentals,
+    },
 }
 
 

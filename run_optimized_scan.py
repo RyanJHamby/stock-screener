@@ -301,6 +301,18 @@ def add_equibles_snapshots(buy_signals, analyses, equibles_fetcher, fundamentals
     logger.info(f"Equibles requests used: {equibles_fetcher.requests_used}")
 
 
+def add_fmp_snapshots(buy_signals, analyses, fundamentals_fetcher):
+    """Rebuild the snapshots of scored buy signals with FMP's figures.
+
+    Only the snapshot text changes: scores and picks are already final.
+    """
+    quarterly_data = {a['ticker']: a.get('quarterly_data', {}) for a in analyses}
+    for signal in buy_signals:
+        signal['fundamental_snapshot'] = fundamentals_fetcher.create_snapshot(
+            signal['ticker'], quarterly_data=quarterly_data[signal['ticker']], use_fmp=True
+        )
+
+
 def main():
     parser = argparse.ArgumentParser(description='Optimized Full Market Scanner')
     parser.add_argument('--workers', type=int, default=3, help='Parallel workers (default: 3)')
@@ -419,11 +431,9 @@ def main():
                         settings=settings
                     )
                     if signal['is_buy']:
-                        # Use FMP for enhanced snapshot if requested and available
                         signal['fundamental_snapshot'] = fundamentals_fetcher.create_snapshot(
                             analysis['ticker'],
-                            quarterly_data=analysis.get('quarterly_data', {}),
-                            use_fmp=args.use_fmp
+                            quarterly_data=analysis.get('quarterly_data', {})
                         )
                         signal['fundamentals'] = describe_fundamentals(analysis.get('quarterly_data'))
                         buy_signals.append(signal)
@@ -437,6 +447,8 @@ def main():
         buy_signals = sorted(buy_signals, key=lambda x: x['score'], reverse=True)
 
         # After sorting, so the daily request limit goes to the highest scores
+        if args.use_fmp:
+            add_fmp_snapshots(buy_signals, results['analyses'], fundamentals_fetcher)
         if equibles_fetcher and equibles_fetcher.available:
             add_equibles_snapshots(buy_signals, results['analyses'], equibles_fetcher, fundamentals_fetcher)
 
@@ -457,8 +469,7 @@ def main():
                         # Add fundamental snapshot
                         signal['fundamental_snapshot'] = fundamentals_fetcher.create_snapshot(
                             analysis['ticker'],
-                            quarterly_data=analysis.get('quarterly_data', {}),
-                            use_fmp=args.use_fmp
+                            quarterly_data=analysis.get('quarterly_data', {})
                         )
                         sell_signals.append(signal)
 

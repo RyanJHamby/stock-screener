@@ -25,5 +25,4 @@ Extended reference for the stock screener. Start with the top-level [README](../
 - [Optimized scanner](OPTIMIZED_SCANNER_README.md): parallel scanner design
 - [Detecting rate limits](DETECTING_RATE_LIMITS.md): diagnosing throttling
 - [Position automation](POSITION_AUTOMATION.md): automated stop-loss reporting
-- [Enhanced fundamentals](ENHANCED_FUNDAMENTALS_USAGE.md): using FMP data
 - [Trade tracking](TRADE_TRACKING_SPREADSHEET.md): manual trade log template

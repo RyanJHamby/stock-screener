@@ -14,7 +14,9 @@ import logging
 import os
 from typing import Dict, Optional
 
-from .fmp_fetcher import FMPFetcher
+import requests
+
+from .fmp_fetcher import FMPFetcher, FMPKeyError, summarize_fmp
 from .fundamentals_fetcher import (
     fetch_quarterly_financials,
     create_fundamental_snapshot,
@@ -48,8 +50,33 @@ class EnhancedFundamentalsFetcher:
         else:
             logger.info("FMP_API_KEY not set - using yfinance only")
 
-        self.fmp_call_count = 0
         self.fmp_daily_limit = 250
+
+    @property
+    def fmp_call_count(self) -> int:
+        """Requests sent to FMP. Cached answers don't count."""
+        return self.fmp_fetcher.requests_used if self.fmp_fetcher else 0
+
+    def fetch_fmp(self, ticker: str) -> Optional[Dict]:
+        """FMP's statements for a stock, or None if FMP can't supply them."""
+        if not self.fmp_available or self.fmp_fetcher.stopped:
+            return None
+        if self.fmp_call_count >= self.fmp_daily_limit:
+            logger.warning(f"FMP daily limit reached ({self.fmp_daily_limit}). Using yfinance.")
+            self.fmp_fetcher.stopped = True
+            return None
+        try:
+            data = self.fmp_fetcher.fetch_comprehensive_fundamentals(ticker)
+        except FMPKeyError as e:
+            logger.warning(f"{e}. Using yfinance for the remaining stocks.")
+            return None
+        except (requests.RequestException, ValueError) as e:
+            logger.warning(f"FMP fetch failed for {ticker}: {e}. Using yfinance.")
+            return None
+        if not data['income_statement']:
+            logger.info(f"FMP has no data for {ticker}. Using yfinance.")
+            return None
+        return data
 
     def fetch_quarterly_data(
         self,
@@ -65,118 +92,8 @@ class EnhancedFundamentalsFetcher:
         Returns:
             Dict with quarterly financial metrics
         """
-        # If FMP requested and available, use it
-        if use_fmp and self.fmp_available:
-            if self.fmp_call_count < self.fmp_daily_limit:
-                try:
-                    data = self.fmp_fetcher.fetch_comprehensive_fundamentals(ticker)
-                    self.fmp_call_count += 4  # 4 API calls per stock
-
-                    if data and data.get('income_statement'):
-                        logger.debug(f"Using FMP data for {ticker}")
-                        return self._convert_fmp_to_standard(data)
-                    else:
-                        logger.warning(f"FMP returned no data for {ticker}, falling back to yfinance")
-                except Exception as e:
-                    logger.warning(f"FMP fetch failed for {ticker}: {e}. Using yfinance.")
-            else:
-                logger.warning(f"FMP daily limit reached ({self.fmp_daily_limit}). Using yfinance.")
-
-        # Fall back to yfinance
-        return fetch_quarterly_financials(ticker)
-
-    def _convert_fmp_to_standard(self, fmp_data: Dict) -> Dict[str, any]:
-        """Convert FMP data format to standard format used by signal engine.
-
-        Args:
-            fmp_data: Raw FMP data
-
-        Returns:
-            Dict in standard format
-        """
-        if not fmp_data or not fmp_data.get('income_statement'):
-            return {}
-
-        income = fmp_data.get('income_statement', [])
-        balance = fmp_data.get('balance_sheet', [])
-
-        if len(income) == 0:
-            return {}
-
-        result = {
-            'ticker': fmp_data['ticker'],
-            'fetch_date': fmp_data['fetch_date'],
-            'data_source': 'fmp'
-        }
-
-        # Latest quarter
-        latest_income = income[0]
-        prev_income = income[1] if len(income) > 1 else {}
-        latest_balance = balance[0] if len(balance) > 0 else {}
-        prev_balance = balance[1] if len(balance) > 1 else {}
-
-        # Revenue
-        revenue = latest_income.get('revenue', 0)
-        prev_revenue = prev_income.get('revenue', 0)
-
-        if revenue:
-            result['latest_revenue'] = revenue
-            if prev_revenue:
-                result['revenue_qoq_change'] = ((revenue - prev_revenue) / prev_revenue * 100)
-
-        # YoY revenue (4 quarters ago)
-        if len(income) >= 5:
-            yoy_revenue = income[4].get('revenue', 0)
-            if yoy_revenue:
-                result['revenue_yoy_change'] = ((revenue - yoy_revenue) / yoy_revenue * 100)
-
-        # EPS
-        eps = latest_income.get('eps', 0)
-        prev_eps = prev_income.get('eps', 0)
-
-        if eps:
-            result['latest_eps'] = eps
-            if prev_eps and prev_eps != 0:
-                result['eps_qoq_change'] = ((eps - prev_eps) / abs(prev_eps) * 100)
-
-        # YoY EPS
-        if len(income) >= 5:
-            yoy_eps = income[4].get('eps', 0)
-            if yoy_eps and yoy_eps != 0:
-                result['eps_yoy_change'] = ((eps - yoy_eps) / abs(yoy_eps) * 100)
-
-        # NET MARGIN (not available in yfinance!)
-        net_margin = latest_income.get('netIncomeRatio', 0) * 100
-        prev_net_margin = prev_income.get('netIncomeRatio', 0) * 100
-
-        result['net_margin'] = round(net_margin, 2)
-        result['net_margin_change'] = round(net_margin - prev_net_margin, 2)
-
-        # OPERATING MARGIN (not available in yfinance!)
-        operating_margin = latest_income.get('operatingIncomeRatio', 0) * 100
-        result['operating_margin'] = round(operating_margin, 2)
-
-        # Gross margin
-        gross_margin = latest_income.get('grossProfitRatio', 0) * 100
-        prev_gross_margin = prev_income.get('grossProfitRatio', 0) * 100
-
-        result['gross_margin'] = round(gross_margin, 2)
-        result['margin_change'] = round(gross_margin - prev_gross_margin, 2)
-
-        # Inventory (detailed in FMP)
-        inventory = latest_balance.get('inventory', 0)
-        prev_inventory = prev_balance.get('inventory', 0)
-
-        if inventory:
-            result['latest_inventory'] = inventory
-            if prev_inventory:
-                inv_change = ((inventory - prev_inventory) / prev_inventory * 100)
-                result['inventory_qoq_change'] = round(inv_change, 2)
-
-            if revenue:
-                result['inventory_to_sales_ratio'] = round(inventory / revenue, 3)
-
-        return result
+        fmp_data = self.fetch_fmp(ticker) if use_fmp else None
+        return summarize_fmp(fmp_data) if fmp_data else fetch_quarterly_financials(ticker)
 
     def create_snapshot(
         self,
@@ -188,24 +105,19 @@ class EnhancedFundamentalsFetcher:
 
         Args:
             ticker: Stock ticker
-            quarterly_data: Pre-fetched data, or will fetch if None
-            use_fmp: Use FMP for enhanced snapshot if available
+            quarterly_data: yfinance data, or will fetch if None
+            use_fmp: Use FMP's figures instead, if it has them
 
         Returns:
             Formatted snapshot string
         """
-        # Fetch data if not provided
-        if quarterly_data is None:
-            quarterly_data = self.fetch_quarterly_data(ticker, use_fmp=use_fmp)
-
-        # If data came from FMP and has enhanced fields, use FMP snapshot
-        if (quarterly_data.get('data_source') == 'fmp' and
-            self.fmp_available and
-            self.fmp_fetcher):
-            # Re-fetch FMP data for enhanced snapshot
-            fmp_data = self.fmp_fetcher.fetch_comprehensive_fundamentals(ticker)
+        if use_fmp:
+            fmp_data = self.fetch_fmp(ticker)
             if fmp_data:
                 return self.fmp_fetcher.create_enhanced_snapshot(ticker, fmp_data)
+
+        if quarterly_data is None:
+            quarterly_data = fetch_quarterly_financials(ticker)
 
         # Fall back to standard snapshot
         return create_fundamental_snapshot(ticker, quarterly_data)
@@ -253,5 +165,7 @@ class EnhancedFundamentalsFetcher:
 
     def reset_usage_counter(self):
         """Reset FMP usage counter (call at start of new day)."""
-        self.fmp_call_count = 0
+        if self.fmp_fetcher:
+            self.fmp_fetcher.requests_used = 0
+            self.fmp_fetcher.stopped = False
         logger.info("FMP usage counter reset")

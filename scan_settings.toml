@@ -16,5 +16,5 @@ min_phase2_pct = 15.0    # share of stocks in Phase 2 needed before any buys are
 [data]
 stocks = "nasdaq"            # nasdaq or csv
 prices = "yfinance"          # yfinance, alpaca or csv
-fundamentals = "yfinance"    # yfinance, csv or none
+fundamentals = "yfinance"    # yfinance, fmp, csv or none
 # folder = "my_data"         # needed by the csv sources

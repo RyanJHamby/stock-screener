@@ -103,7 +103,7 @@ def main():
     print("Next Steps:")
     print("  1. Set up FMP (see SETUP_FMP.md) for enhanced fundamentals")
     print("  2. Run full scan with: python run_optimized_scan.py --use-fmp")
-    print("  3. Review ENHANCED_FUNDAMENTALS_USAGE.md for details")
+    print("  3. Review docs/SETUP_FMP.md for details")
     print()
 
 

@@ -4,16 +4,9 @@ A parallel full-market scanner (`run_optimized_scan.py`) with a rate-limited wor
 Measured runtimes come from `data/daily_scans/`: the daily conservative scan takes about
 63 minutes. The speed estimates this page used to carry were not measured, so they were removed.
 
-## Enhanced fundamentals (FMP integration)
+## Enhanced fundamentals (FMP)
 
-The scanner now supports **enhanced quarterly fundamentals** via Financial Modeling Prep:
-- ✅ **Net margins** (not available in yfinance!)
-- ✅ **Operating margins** (not available in yfinance!)
-- ✅ **Detailed inventory analysis**
-- ✅ Free tier: 250 requests/day
-- ✅ Smart usage: Only fetches for buy signals (~50-100 stocks)
-
-**See**: `ENHANCED_FUNDAMENTALS_USAGE.md` for setup and usage details.
+`--use-fmp` adds operating and net margins to buy signal snapshots. See [SETUP_FMP.md](SETUP_FMP.md).
 
 ## How It Works
 
