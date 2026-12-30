@@ -103,6 +103,7 @@ All optional, set in `.env` (see [.env.example](.env.example)):
 | `EMAIL_FROM`, `EMAIL_PASSWORD`, `EMAIL_TO`, `EMAIL_SMTP_*` | Email notifications |
 | `SLACK_WEBHOOK_URL` or `SLACK_BOT_TOKEN` | Slack notifications |
 | `FMP_API_KEY` | Financial Modeling Prep fundamentals ([setup](docs/SETUP_FMP.md)) |
+| `EQUIBLES_API_KEY` | 10-Q and 10-K figures in buy signal snapshots, with `--use-equibles` ([setup](docs/SETUP_EQUIBLES.md)) |
 | `ROBINHOOD_USERNAME` | Read-only position tracking; the password is prompted, never stored |
 
 ## Credit
