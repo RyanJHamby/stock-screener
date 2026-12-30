@@ -68,7 +68,7 @@ def clean_tickers(tickers: Iterable[str]) -> List[str]:
     return list(dict.fromkeys(ticker for ticker in cleaned if ticker))
 
 
-def _describe(ticker: str, scan: Dict) -> Dict:
+def describe(ticker: str, scan: Dict) -> Dict:
     """Where one stock stands in a scan, and why."""
     for status, key in (("buy_signal", "buys"), ("sell_signal", "sells")):
         for signal in scan[key]:
@@ -86,7 +86,7 @@ def _describe(ticker: str, scan: Dict) -> Dict:
 
 
 def _check_holding(ticker: str, scan: Dict) -> Dict:
-    holding = _describe(ticker, scan)
+    holding = describe(ticker, scan)
     previous = scan.get("previous")
     is_new = None
     if previous:
@@ -117,7 +117,7 @@ def _changes(scan: Dict, limit: int) -> Optional[Dict]:
         "new_sells_total": len(new_sells),
         "new_sells": new_sells[:limit],
         "ended_buys_total": len(ended),
-        "ended_buys": [_describe(ticker, scan) for ticker in ended[:limit]],
+        "ended_buys": [describe(ticker, scan) for ticker in ended[:limit]],
     }
 
 

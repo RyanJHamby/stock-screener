@@ -18,6 +18,7 @@ In a clone, use `python -m stock_signals` in place of `stock-signals`:
 | `today` | The check, for reading |
 | `today --holdings my.csv` | Tickers from the `ticker` or `symbol` column |
 | `today --json` | The same, for scripts |
+| `check buy NKE --amount 500 --holdings my.csv` | Whether evidence supports a trade, and its effect on your account |
 | `stock NKE` | Everything the scan has on one stock, as JSON |
 | `mcp` | Runs the MCP server |
 
@@ -32,8 +33,30 @@ For Claude Code:
 claude mcp add stock-signals -- uvx --from "stock-signals[mcp] @ git+https://github.com/RyanJHamby/stock-screener" stock-signals mcp
 ```
 
-Other MCP clients can run the same command after `--`. There are two read-only tools:
-`daily_brief(holdings, limit)` and `explain_stock(ticker)`.
+Other MCP clients can run the same command after `--`. There are three read-only tools:
+`daily_brief`, `check_trade` and `explain_stock`.
+
+## Check a trade first
+
+```bash
+stock-signals check buy NKE --amount 500 --holdings my.csv --max-weight 20
+```
+
+| Verdict | Meaning |
+|---|---|
+| `supported` | The method beat SPY in its test, today's scan gives this signal, and your own limit is kept |
+| `not_supported` | At least one of those is false. The reasons say which |
+| `unknown` | The scan is old, doesn't cover the stock, or the method is untested |
+
+The current method has not beaten SPY in tests, so today no trade comes back as `supported`. That is
+the honest answer, not a fault. Doing nothing is a normal result.
+
+The check also shows the stock's share of your account before and after, and how much the account
+would lose if the stock halved. `--max-weight` is your own limit, and there is no default.
+
+`my.csv` needs a `ticker` or `symbol` column, and either `value` or both `shares` and `price`. Many
+broker exports already have these. `bought_on` is optional. Cash rows are recognized, and money
+beyond your cash counts as added to the account. Results don't cover taxes.
 
 ## JSON
 
@@ -47,6 +70,9 @@ Other MCP clients can run the same command after `--`. There are two read-only t
 | `holdings` | `status`, `why`, `needs_attention`, and `new_signal` if it started with this scan |
 | `changes` | New buys, new sells and ended buys, or `null` without a previous scan |
 | `top_buys` | The best scores, with price, stop and reasons |
+
+`check` returns `verdict`, `reasons`, `evidence`, `effect` (`null` without every holding's value),
+`scan_stop_loss` and `notes`.
 
 A holding's `status` is `buy_signal`, `sell_signal`, `uptrend`, `base`, `topping`, `downtrend` or
 `not_covered`. The last means the scan has no view, not that the stock is fine.
