@@ -2,6 +2,8 @@
 
 A daily US stock screener that automates Mark Minervini's published Trend Template. It finds Phase 2 uptrends, checks relative strength against SPY and a fundamentals screen, then proposes a stop loss and risk/reward for each buy signal. The method is Minervini's, not mine; see [Credit](#credit).
 
+**These signals have not beaten the market in tests.** An approximation of the price rules returned 9.3% a year against 14.2% for SPY from 2016 to 2026 ([results](docs/RANKING_BACKTEST.md)). Use them for research, not as a reason to buy.
+
 [![Tests](https://github.com/RyanJHamby/stock-screener/actions/workflows/tests.yml/badge.svg)](https://github.com/RyanJHamby/stock-screener/actions/workflows/tests.yml)
 [![Daily Scan](https://github.com/RyanJHamby/stock-screener/actions/workflows/daily_screening_git_storage.yml/badge.svg)](https://github.com/RyanJHamby/stock-screener/actions/workflows/daily_screening_git_storage.yml)
 [![Python](https://img.shields.io/badge/Python-3.12+-blue.svg)](https://www.python.org/)
@@ -34,16 +36,17 @@ uvx --from git+https://github.com/RyanJHamby/stock-screener stock-signals today 
 ```
 
 It shows the top signals and why, what changed since the last scan, and which holdings need a look.
-Add `--json` for scripts, or connect an agent such as Claude: [daily check guide](docs/DAILY_CHECK.md).
+`check` tells you whether tested evidence supports a trade before you make it, and `experiment` follows
+a basket live against SPY. Add `--json` for scripts, or connect an agent such as Claude: [daily check guide](docs/DAILY_CHECK.md).
 
 ## What it does
 
-- Fetches the NASDAQ/NYSE universe and one year of daily prices (yfinance).
+- Fetches the NASDAQ/NYSE universe and five years of daily prices (yfinance). Scores use the last year.
 - Classifies each stock into one of four trend phases and scores relative strength against SPY.
 - Scores fundamentals (revenue, EPS, inventory) for Phase 1 and 2 stocks.
 - Emits ranked buy and sell signals, with a stop loss and risk/reward for each buy.
 - Emits buy signals only when SPY is in Phase 1 or 2 and at least 15% of stocks are in Phase 2.
-- Runs on GitHub Actions each weekday and commits the report to `data/daily_scans/`.
+- Runs on GitHub Actions each weekday after the close, uses finished trading days only, and commits the report to `data/daily_scans/`.
 - Optionally reads Robinhood positions (read-only) and recommends trailing stops.
 
 ## Manual setup
@@ -69,7 +72,7 @@ Run the tests with `pytest tests/ --ignore=tests/test_email_full.py`.
 
 ```mermaid
 graph LR
-    U[Universe<br/>NASDAQ and NYSE] --> P[Prices<br/>1 year daily]
+    U[Universe<br/>NASDAQ and NYSE] --> P[Prices<br/>finished days]
     P --> F[Fundamentals<br/>saved between scans]
     F --> C[Phase classifier]
     F --> R[Relative strength vs SPY]
@@ -108,6 +111,8 @@ Taken from the 49 scan reports in `data/daily_scans/` (2026-09-01 to 2026-11-06)
 | Error rate | 3.4% to 8.8% |
 
 Only about half the universe is analyzed on a given run. These figures are read from the saved reports, not from a benchmark run on named hardware.
+
+Until December 30, 2026, most reports ran while the market was open and used that day's unfinished prices.
 
 What has been tested against SPY, including what failed, is in the [backtest results](docs/RANKING_BACKTEST.md).
 

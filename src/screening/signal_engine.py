@@ -151,7 +151,7 @@ def score_buy_signal(
             'details': {}
         }
 
-    # Validate Minervini Trend Template (SEPA)
+    # Validate Minervini Trend Template
     # This is the core entry criteria from "Trade Like a Stock Market Wizard"
     sma_200 = calculate_sma(price_data['Close'], 200)
     has_rs = len(rs_series) >= 20 and not rs_series.isna().all()

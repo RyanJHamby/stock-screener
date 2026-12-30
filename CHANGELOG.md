@@ -1,5 +1,12 @@
 # Stock Screener Changelog
 
+## 2026-12-30 - Honest claims
+
+- The README says at the top that these signals have not beaten the market in tests.
+- The docs, help text and logs give the scan's real speed. They claimed up to 100 stocks a second, but all workers share one limit, so the real rate is 1 to 3. The scan itself is unchanged.
+- The docs no longer call the method SEPA, which is Minervini's own name for his approach.
+- `stock-signals` no longer stops with an error on consoles that can't show a symbol, such as some on Windows.
+
 ## 2026-12-30 - Follow the live experiment
 
 - `stock-signals experiment` and the `live_experiments` tool show the basket followed live against SPY. It is an experiment, not a recommendation, and `check` doesn't count it as support for a trade.

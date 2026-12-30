@@ -5,7 +5,7 @@ the source of truth; see [TECHNICAL_DETAILS.md](TECHNICAL_DETAILS.md).
 
 ## Attribution
 
-The buy-signal criteria are based on Mark Minervini's Trend Template (SEPA),
+The buy-signal criteria are based on Mark Minervini's Trend Template,
 from his books *Trade Like a Stock Market Wizard* (2013) and *Think & Trade Like a
 Champion* (2017). The four-phase classification follows Stan Weinstein's stage
 analysis (*Secrets for Profiting in Bull and Bear Markets*). The fundamentals

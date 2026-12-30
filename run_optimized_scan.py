@@ -1,19 +1,16 @@
 #!/usr/bin/env python3
 """Optimized full market scanner with parallel processing.
 
-This version uses parallel workers to achieve 10-25 TPS safely while
-avoiding rate limits through:
-- Thread pool with 5 workers
-- Per-worker rate limiting (0.2s = 5 TPS each)
-- Adaptive backoff on errors
-- Session pooling
+All workers share one rate limit: --delay is the shortest wait between two stocks.
+More workers only help when a download takes longer than that. The scan slows down
+further if Yahoo starts refusing requests.
 
 Runtime: the daily GitHub Actions scans in data/daily_scans/ take about 63 minutes.
 
 Usage:
     python run_optimized_scan.py
-    python run_optimized_scan.py --workers 10  # Faster but riskier
-    python run_optimized_scan.py --conservative  # Slower but safer (3 workers)
+    python run_optimized_scan.py --delay 0.3  # Faster but riskier
+    python run_optimized_scan.py --conservative  # Slower but safer (1 stock a second)
 """
 
 import argparse
@@ -318,7 +315,7 @@ def add_fmp_snapshots(buy_signals, analyses, fundamentals_fetcher):
 def main():
     parser = argparse.ArgumentParser(description='Optimized Full Market Scanner')
     parser.add_argument('--workers', type=int, default=3, help='Parallel workers (default: 3)')
-    parser.add_argument('--delay', type=float, default=0.5, help='Delay per worker (default: 0.5s)')
+    parser.add_argument('--delay', type=float, default=0.5, help='Shortest wait between two stocks, for all workers together (default: 0.5s)')
     parser.add_argument('--conservative', action='store_true', help='Ultra-conservative mode (2 workers, 1.0s delay)')
     parser.add_argument('--aggressive', action='store_true', help='Faster mode (5 workers, 0.3s delay) - MAY HIT RATE LIMITS!')
     parser.add_argument('--resume', action='store_true', help='Resume from progress')
@@ -346,17 +343,16 @@ def main():
     if args.conservative:
         args.workers = 2
         args.delay = 1.0
-        logger.info("Ultra-conservative mode: 2 workers, 1.0s delay (~2 TPS)")
+        logger.info("Ultra-conservative mode: 2 workers, 1.0s delay (~1 stock a second)")
     elif args.aggressive:
         args.workers = 5
         args.delay = 0.3
-        logger.warning("Aggressive mode: 5 workers, 0.3s delay (~17 TPS) - MAY HIT RATE LIMITS!")
+        logger.warning("Aggressive mode: 5 workers, 0.3s delay (~3 stocks a second) - MAY HIT RATE LIMITS!")
 
     if sources.local:
         args.delay = 0.001
 
-    effective_tps = args.workers / args.delay
-    logger.info(f"Configuration: {args.workers} workers × {1/args.delay:.1f} TPS = ~{effective_tps:.1f} TPS effective")
+    logger.info(f"Configuration: {args.workers} workers sharing one limit of {1/args.delay:.1f} stocks a second")
 
     # Initialize enhanced fundamentals fetcher
     fundamentals_fetcher = EnhancedFundamentalsFetcher()

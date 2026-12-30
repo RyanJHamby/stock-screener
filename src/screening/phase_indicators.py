@@ -454,7 +454,7 @@ def validate_minervini_trend_template(
     rs_slope: Optional[float] = None,
     settings: Settings = DEFAULTS
 ) -> Dict[str, any]:
-    """Validate Minervini Trend Template (SEPA - Specific Entry Point Analysis).
+    """Validate Minervini Trend Template.
 
     Based on Mark Minervini's methodology from "Trade Like a Stock Market Wizard"
     and "Think & Trade Like a Champion".

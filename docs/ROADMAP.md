@@ -1,14 +1,9 @@
 # Roadmap
 
-Ideas, not commitments. None of these are built.
+Ideas, not commitments. None of these are built. For what has been
+tested against SPY, see the [backtest results](RANKING_BACKTEST.md).
 
 ### Short-Term (Next 3 Months)
-
-- [ ] **Backtesting Engine**
-  - Simulate historical trades using phase transitions
-  - Calculate win rate, profit factor, max drawdown
-  - Optimize signal thresholds based on historical performance
-  - Compare against buy-and-hold SPY baseline
 
 - [ ] **Enhanced Reporting**
   - Add charts to daily report (SPY trend, market breadth, top signals)
