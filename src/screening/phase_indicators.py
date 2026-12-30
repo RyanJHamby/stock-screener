@@ -22,6 +22,10 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+# Relative strength needed to pass Trend Template criterion 8: the 20-day slope of the
+# stock/SPY ratio, in percent per day. Stands in for Minervini's RS rank of 70 or more.
+MIN_RS_SLOPE = 0.15
+
 
 def calculate_sma(prices: pd.Series, period: int) -> pd.Series:
     """Calculate Simple Moving Average."""
@@ -448,7 +452,8 @@ def classify_phase(price_data: pd.DataFrame, current_price: float) -> Dict[str, 
 def validate_minervini_trend_template(
     current_price: float,
     phase_info: Dict,
-    sma_200_series: pd.Series
+    sma_200_series: pd.Series,
+    rs_slope: Optional[float] = None
 ) -> Dict[str, any]:
     """Validate Minervini Trend Template (SEPA - Specific Entry Point Analysis).
 
@@ -463,12 +468,13 @@ def validate_minervini_trend_template(
     5. Price > 50 SMA
     6. Price at least 30% above 52-week low
     7. Price within 25% of 52-week high (the closer the better)
-    8. RS Rating 70+ (IBD-style, we use RS slope as proxy)
+    8. RS Rating 70+ (IBD-style, we use an RS slope of MIN_RS_SLOPE or more as proxy)
 
     Args:
         current_price: Current stock price
         phase_info: Phase classification dict (must include sma_50, sma_150, sma_200, etc.)
         sma_200_series: Full 200 SMA series for slope calculation
+        rs_slope: 20-day slope of relative strength vs SPY. Missing fails criterion 8.
 
     Returns:
         Dict with:
@@ -552,9 +558,9 @@ def validate_minervini_trend_template(
     if c7:
         passed_count += 1
 
-    # Criterion 8: Phase must be 2 (our proxy for confirmed uptrend)
-    c8 = phase_info.get('phase') == 2
-    criteria['confirmed_stage_2'] = c8
+    # Criterion 8: Relative strength vs SPY. None and NaN both fail.
+    c8 = rs_slope is not None and bool(rs_slope >= MIN_RS_SLOPE)
+    criteria['relative_strength'] = c8
     if c8:
         passed_count += 1
 

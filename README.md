@@ -24,7 +24,7 @@ just scan-test      # small scan; needs network access
 - Classifies each stock into one of four trend phases and scores relative strength against SPY.
 - Scores fundamentals (revenue, EPS, inventory) for Phase 1 and 2 stocks.
 - Emits ranked buy and sell signals, with a stop loss and risk/reward for each buy.
-- Only emits buy signals when the market itself is healthy (SPY phase and breadth).
+- Emits buy signals only when SPY is in Phase 1 or 2 and at least 15% of stocks are in Phase 2.
 - Runs on GitHub Actions each weekday and commits the report to `data/daily_scans/`.
 - Optionally reads Robinhood positions (read-only) and recommends trailing stops.
 

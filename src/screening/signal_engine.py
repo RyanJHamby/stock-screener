@@ -27,6 +27,9 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+# Lowest score, out of 125, that counts as a buy signal.
+MIN_BUY_SCORE = 60
+
 
 def calculate_stop_loss(
     price_data: pd.DataFrame,
@@ -110,14 +113,14 @@ def score_buy_signal(
 
     Scoring Components (0-125):
     - Trend structure/Stage quality: 40 points
-    - Fundamentals: 40 points (growth, margins, inventory)
+    - Fundamentals: 40 points (revenue 15, EPS 15, inventory 10)
     - Risk/Reward: 15 points (asymmetric upside - key for growth!)
     - Relative Strength: 10 points (market-relative performance)
     - Volume behavior: 10 points (directional context matters!)
     - Entry quality: 5 points
     - VCP pattern bonus: +5 points (if valid VCP detected)
 
-    Threshold: >= 70 for signals
+    Threshold: >= MIN_BUY_SCORE for signals
 
     Args:
         ticker: Stock ticker
@@ -147,7 +150,11 @@ def score_buy_signal(
     # Validate Minervini Trend Template (SEPA)
     # This is the core entry criteria from "Trade Like a Stock Market Wizard"
     sma_200 = calculate_sma(price_data['Close'], 200)
-    minervini = validate_minervini_trend_template(current_price, phase_info, sma_200)
+    has_rs = len(rs_series) >= 20 and not rs_series.isna().all()
+    rs_slope = calculate_rs_slope(rs_series, 20) if has_rs else None
+    minervini = validate_minervini_trend_template(
+        current_price, phase_info, sma_200, rs_slope
+    )
 
     # STRICT FILTER: Must pass at least 7 of 8 Minervini criteria
     if not minervini['passes_template']:
@@ -361,10 +368,6 @@ def score_buy_signal(
             fundamental_score += inventory_score
             # Don't add to reasons - many companies don't have inventory
 
-        # C) Profit margins expansion (10 points bonus)
-        # TODO: Add when margin data available
-        fundamental_score += 10  # Placeholder - assume neutral
-
         details['fundamental_score'] = fundamental_score
     else:
         # No fundamentals available - neutral score
@@ -441,8 +444,7 @@ def score_buy_signal(
 
     rs_score = 0
 
-    if len(rs_series) >= 20 and not rs_series.isna().all():
-        rs_slope = calculate_rs_slope(rs_series, 20)
+    if has_rs:
         details['rs_slope'] = round(rs_slope, 3)
 
         # SMOOTH LINEAR scoring based on RS slope (NO BUCKETS)
@@ -662,8 +664,7 @@ def score_buy_signal(
     # Final score (out of 125: 40 technical + 40 fundamental + 15 R/R + 10 RS + 10 volume + 5 entry + 5 VCP)
     final_score = max(0, min(score, 125))
 
-    # Determine if this is a valid buy signal (>= 60)
-    is_buy = final_score >= 60
+    is_buy = bool(final_score >= MIN_BUY_SCORE)
 
     # Add Minervini template details
     details['minervini_template'] = minervini
