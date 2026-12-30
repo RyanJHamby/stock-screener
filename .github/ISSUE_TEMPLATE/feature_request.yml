@@ -1,0 +1,26 @@
+name: Feature or data source idea
+description: Suggest an improvement, or offer to build one
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Contributions are welcome. New data sources fit best as optional add-ons: off by
+        default, separate from the Trend Template scoring, testable without an API key, and
+        with no affiliate links.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do that you can't do today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could it work?
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Would you like to build it?
+      options:
+        - label: Yes, I'd like to open a pull request
