@@ -134,18 +134,19 @@ of the five largest.
   excess return is +0.2 to +4.8 points.
 - **The survivorship check depends on what counts as missing.** The script as first run also counted
   companies whose filings it couldn't read, which gives 14.0% and fails. The written rule counts only
-  missing prices, which gives 15.7% and passes. The stricter answer stands, because choosing the
+  missing prices, which gives 15.6% and passes. The stricter answer stands, because choosing the
   kinder one after seeing both would defeat the point.
 - It held Apple, Microsoft and Nvidia at up to 48% of the money, so part of the gain is large
   technology companies doing well. The quality ETFs above, built on a similar idea, didn't beat SPY.
 
-## Fourth question: up to three very strong stocks
+## Fourth question: a few very strong stocks
 
-Written before the first run. The goal is a swing trading slice: 20% of a Roth IRA, at most 3 stocks,
-bought only when very strong, with clear sells.
+Written before the first run. It replaces a version fixed at 3 stocks, which was never run. The goal is
+a swing trading slice, such as 20% of a Roth IRA. The user picks the amount, the number of stocks and
+the weights. The method picks the stocks and says when to sell.
 
 **Pool.** S&P 500 members at the previous month's end. All decisions use closes, and all trades happen
-at the next session's open. Each new position gets a third of the slice, or the money left if less.
+at the next session's open.
 
 **Strong enough** means all of these, on the same day:
 
@@ -158,8 +159,8 @@ at the next session's open. Each new position gets a third of the slice, or the 
 If more stocks qualify than there are free places, the highest scores win. If none qualify, there is
 no pick, which is a normal result.
 
-**Sell rules**, one per variant. Nobody can call a peak in advance, so these give back part of a gain
-to find out it has ended:
+**Sell rules.** Nobody can call a peak in advance, so these give back part of a gain to find out it has
+ended:
 
 | Name | Sell when the close is |
 |---|---|
@@ -167,27 +168,35 @@ to find out it has ended:
 | `trail20` | 20% below the highest close since buying |
 | `trend` | below the 50-day average, or 10% below the purchase price |
 | `time` | the 60th since buying, or 10% below the purchase price |
+| `gradual` | 10% below the highest close for half of it, 20% below for the rest |
 
-**Unused money** sits in SPY or in cash at 0%. That makes 2 entries x 4 exits x 2 = **16 variants**.
+**Unused money** sits in SPY or in cash at 0%.
+
+**Sizes and weights.** 1, 3, 5, 10 and 20 places, each `equal` or `ranked`. Ranked places are weighted
+n, n-1, ... 1, and the strongest new pick takes the largest free place. The default is **5 places, equal
+weights**, chosen now, so it can't be the best cell picked afterwards.
 
 **Costs.** 0.10% of every stock trade for spread and slippage, also 0.25%. No tax, as in a Roth IRA.
 Moving unused money in and out of SPY is free. A stock whose prices stop is sold at its last price.
 
-**Selection.** The variant with the best information ratio for the slice against SPY in 2005 to 2015
-is judged on 2016 on. The same variant is then judged once more with the pool cut to the most
-profitable 30% of companies from the third question. So the held-out period gets two looks here, and
-the earlier questions already used it. A narrow pass would therefore be weak evidence.
+**Selection.** 2 entries x 5 sell rules x 2 uses of unused money = 20 rules. The one with the best
+information ratio against SPY in 2005 to 2015, averaged over 3, 5 and 10 places at equal weights, is
+judged on 2016 on, at all 10 sizes and weights. The same rule is then judged once more with buys
+limited to the most profitable 30% of companies from the third question. So the held-out period gets
+two looks here, and the earlier questions already used it. A narrow pass would be weak evidence.
 
-**It passes only if the slice, from 2016 on:**
+**A size and weight passes only if, from 2016 on:**
 
-1. returns more than SPY at 0.10% and at 0.25% costs,
-2. has a Sharpe ratio at least SPY's,
-3. still beats SPY after the survivorship penalty, counting missing prices only,
-4. beats SPY in at least 75% of 200 runs that pick at random among the 10 highest scores that qualify
-   (or all of them, if fewer), so the result doesn't rest on a few lucky picks, and
-5. beats the median of 200 runs that buy random members on days when SPY is above its 200-day average,
-   with the same sell rule. Those share the missing stocks.
+1. it returns more than SPY at 0.10% and at 0.25% costs,
+2. its Sharpe ratio is at least SPY's,
+3. it still beats SPY after the survivorship penalty, counting missing prices only,
+4. it beats SPY in at least 75% of 100 runs that pick at random among the highest scores that qualify
+   (twice the number of places, at least 10), so it doesn't rest on a few lucky picks,
+5. it beats the median of 100 runs that buy random members on days when SPY is above its 200-day
+   average, with the same sell rule. Those share the missing stocks. And
+6. the next size down and up, at the same weights, also beat SPY at 0.10% costs.
 
-Also reported: the range across those runs, the worst drop for the slice and for an account with 80%
-in SPY and the split reset each January, the share of days with no position, and how much of each
-winner's best gain the sell rule kept.
+The method is recommended only if the default passes. Also reported: the range across those runs, the
+worst drop for the slice and for an account with 80% in SPY and the split reset each January, the
+share of days with no position, how long positions lasted, and how much of each winner's best gain
+was kept.
