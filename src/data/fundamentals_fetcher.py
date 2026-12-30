@@ -8,6 +8,7 @@ This module fetches detailed quarterly financial metrics including:
 """
 
 import logging
+import math
 from typing import Dict, List, Optional
 from datetime import datetime
 
@@ -19,6 +20,15 @@ logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
+
+
+def get_metric(quarterly_data: Dict, key: str) -> Optional[float]:
+    """Return a metric, or None when it is absent, None or NaN.
+
+    yfinance often has gaps, and fetch_quarterly_financials stores those as None.
+    """
+    value = quarterly_data.get(key)
+    return None if value is None or math.isnan(value) else value
 
 
 def fetch_quarterly_financials(ticker: str) -> Dict[str, any]:
@@ -56,7 +66,6 @@ def fetch_quarterly_financials(ticker: str) -> Dict[str, any]:
                 latest_rev = revenues.iloc[-1]
                 prev_rev = revenues.iloc[-2]
                 # Check for NaN values - treat as missing data
-                import math
                 if not math.isnan(latest_rev) and not math.isnan(prev_rev) and prev_rev != 0 and latest_rev != 0:
                     result['revenue_qoq_change'] = ((latest_rev - prev_rev) / prev_rev * 100)
                 else:
@@ -66,7 +75,6 @@ def fetch_quarterly_financials(ticker: str) -> Dict[str, any]:
                 latest_rev = revenues.iloc[-1]
                 yoy_rev = revenues.iloc[-5]
                 # Check for NaN or 0 values - treat as missing data
-                import math
                 if not math.isnan(latest_rev) and not math.isnan(yoy_rev) and yoy_rev != 0 and latest_rev != 0:
                     result['revenue_yoy_change'] = ((latest_rev - yoy_rev) / yoy_rev * 100)
                 else:
@@ -87,7 +95,6 @@ def fetch_quarterly_financials(ticker: str) -> Dict[str, any]:
                 latest_eps = eps_values.iloc[-1]
                 prev_eps = eps_values.iloc[-2]
                 # Check for NaN values - treat as missing data
-                import math
                 if not math.isnan(latest_eps) and not math.isnan(prev_eps) and prev_eps != 0 and latest_eps != 0:
                     result['eps_qoq_change'] = ((latest_eps - prev_eps) / abs(prev_eps) * 100)
                 else:
@@ -96,7 +103,6 @@ def fetch_quarterly_financials(ticker: str) -> Dict[str, any]:
             if len(eps_values) >= 5:
                 latest_eps = eps_values.iloc[-1]
                 yoy_eps = eps_values.iloc[-5]
-                import math
                 if not math.isnan(latest_eps) and not math.isnan(yoy_eps) and yoy_eps != 0:
                     result['eps_yoy_change'] = ((latest_eps - yoy_eps) / abs(yoy_eps) * 100)
                 else:
@@ -132,7 +138,6 @@ def fetch_quarterly_financials(ticker: str) -> Dict[str, any]:
             if len(inventory) >= 2:
                 latest_inv = inventory.iloc[-1]
                 prev_inv = inventory.iloc[-2]
-                import math
                 if not math.isnan(latest_inv) and not math.isnan(prev_inv) and prev_inv != 0 and latest_inv != 0:
                     inv_change = ((latest_inv - prev_inv) / prev_inv * 100)
                     result['inventory_qoq_change'] = round(inv_change, 2)
@@ -177,8 +182,8 @@ def create_fundamental_snapshot(ticker: str, quarterly_data: Dict) -> str:
     snapshot += f"{'='*60}\n"
 
     # Revenue analysis with QoQ trend
-    yoy = quarterly_data.get('revenue_yoy_change')
-    qoq = quarterly_data.get('revenue_qoq_change')
+    yoy = get_metric(quarterly_data, 'revenue_yoy_change')
+    qoq = get_metric(quarterly_data, 'revenue_qoq_change')
 
     # Get quarterly revenue values for trend
     qrev = quarterly_data.get('quarterly_revenue', {})
@@ -216,8 +221,8 @@ def create_fundamental_snapshot(ticker: str, quarterly_data: Dict) -> str:
                 snapshot += f"  QoQ Trend (last 4Q): {' → '.join(reversed(qoq_trends))}\n"
 
     # EPS analysis with QoQ trend
-    eps_yoy = quarterly_data.get('eps_yoy_change')
-    eps_qoq = quarterly_data.get('eps_qoq_change')
+    eps_yoy = get_metric(quarterly_data, 'eps_yoy_change')
+    eps_qoq = get_metric(quarterly_data, 'eps_qoq_change')
 
     # Get quarterly EPS values for trend
     qeps = quarterly_data.get('quarterly_eps', {})
@@ -269,7 +274,7 @@ def create_fundamental_snapshot(ticker: str, quarterly_data: Dict) -> str:
             snapshot += f"✗ Margins: CONTRACTING ({margin:.1f}%, {margin_change:.1f}pp QoQ)\n"
 
     # Inventory analysis
-    inv_change = quarterly_data.get('inventory_qoq_change')
+    inv_change = get_metric(quarterly_data, 'inventory_qoq_change')
     inv_to_sales = quarterly_data.get('inventory_to_sales_ratio', 0)
 
     if inv_change is not None:
@@ -298,21 +303,26 @@ def create_fundamental_snapshot(ticker: str, quarterly_data: Dict) -> str:
     supports_breakout = True
     concerns = []
 
-    if quarterly_data.get('revenue_yoy_change', 0) < 0:
+    if yoy is not None and yoy < 0:
         supports_breakout = False
         concerns.append('revenue declining')
 
-    if quarterly_data.get('eps_yoy_change', 0) < 0:
+    if eps_yoy is not None and eps_yoy < 0:
         supports_breakout = False
         concerns.append('EPS declining')
 
     if quarterly_data.get('margin_change', 0) < -2:
         concerns.append('margins contracting')
 
-    if quarterly_data.get('inventory_qoq_change', 0) > 15:
+    if inv_change is not None and inv_change > 15:
         concerns.append('inventory building rapidly')
 
-    if supports_breakout and len(concerns) == 0:
+    missing = [name for name, value in (('revenue', yoy), ('EPS', eps_yoy)) if value is None]
+
+    if len(concerns) == 0 and missing:
+        # Without growth figures there is nothing to base a verdict on
+        snapshot += f"• Not enough data for a verdict (missing: {', '.join(missing)} YoY)\n"
+    elif supports_breakout and len(concerns) == 0:
         snapshot += "✓ Fundamentals SUPPORT technical breakout\n"
     elif len(concerns) > 0:
         snapshot += f"⚠ Some concerns: {', '.join(concerns)}\n"
@@ -340,13 +350,16 @@ def analyze_fundamentals_for_signal(quarterly_data: Dict) -> Dict[str, any]:
             'penalty_points': 10
         }
 
-    revenue_yoy = quarterly_data.get('revenue_yoy_change', 0)
-    revenue_qoq = quarterly_data.get('revenue_qoq_change', 0)
-    eps_yoy = quarterly_data.get('eps_yoy_change', 0)
-    inv_change = quarterly_data.get('inventory_qoq_change', 0)
+    # None means the figure is missing, which is not the same as no growth
+    revenue_yoy = get_metric(quarterly_data, 'revenue_yoy_change')
+    revenue_qoq = get_metric(quarterly_data, 'revenue_qoq_change')
+    eps_yoy = get_metric(quarterly_data, 'eps_yoy_change')
+    inv_change = get_metric(quarterly_data, 'inventory_qoq_change')
 
     # Assess trends
-    if revenue_yoy > 10:
+    if revenue_yoy is None:
+        revenue_trend = 'unknown'
+    elif revenue_yoy > 10:
         revenue_trend = 'accelerating'
     elif revenue_yoy > 0:
         revenue_trend = 'growing'
@@ -355,7 +368,9 @@ def analyze_fundamentals_for_signal(quarterly_data: Dict) -> Dict[str, any]:
     else:
         revenue_trend = 'deteriorating'
 
-    if eps_yoy > 10:
+    if eps_yoy is None:
+        eps_trend = 'unknown'
+    elif eps_yoy > 10:
         eps_trend = 'accelerating'
     elif eps_yoy > 0:
         eps_trend = 'growing'
@@ -364,7 +379,9 @@ def analyze_fundamentals_for_signal(quarterly_data: Dict) -> Dict[str, any]:
     else:
         eps_trend = 'deteriorating'
 
-    if inv_change > 15:
+    if inv_change is None:
+        inventory_signal = 'neutral'  # Many companies carry no inventory
+    elif inv_change > 15:
         inventory_signal = 'negative'
     elif inv_change > 5:
         inventory_signal = 'caution'

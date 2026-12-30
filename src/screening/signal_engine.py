@@ -10,6 +10,8 @@ from typing import Dict, List, Optional
 import numpy as np
 import pandas as pd
 
+from src.data.fundamentals_fetcher import get_metric
+
 from .phase_indicators import (
     calculate_volume_ratio,
     calculate_rs_slope,
@@ -255,49 +257,48 @@ def score_buy_signal(
 
         # Get quarterly revenue data for trend analysis
         quarterly_revenue = fundamentals.get('quarterly_revenue', {})
-        revenue_qoq = fundamentals.get('revenue_qoq_change')  # None or float
-        revenue_yoy = fundamentals.get('revenue_yoy_change')  # None or float
-        eps_yoy = fundamentals.get('eps_yoy_change')  # None or float
+        revenue_yoy = get_metric(fundamentals, 'revenue_yoy_change')
+        eps_yoy = get_metric(fundamentals, 'eps_yoy_change')
 
         # Calculate 3-quarter revenue trend using LINEAR SCORING
         revenue_trend_score = 0
 
-        if quarterly_revenue and len(quarterly_revenue) >= 4:
-            # Get last 4 quarters of revenue (sorted by date)
-            import pandas as pd
-            rev_series = pd.Series(quarterly_revenue).sort_index()
+        # Get quarterly revenue sorted by date
+        rev_series = pd.Series(quarterly_revenue, dtype=float).sort_index()
 
-            if len(rev_series) >= 4:
-                # Calculate QoQ changes for last 3 quarters
-                q1_growth = ((rev_series.iloc[-1] - rev_series.iloc[-2]) / rev_series.iloc[-2] * 100) if rev_series.iloc[-2] != 0 else 0
-                q2_growth = ((rev_series.iloc[-2] - rev_series.iloc[-3]) / rev_series.iloc[-3] * 100) if rev_series.iloc[-3] != 0 else 0
-                q3_growth = ((rev_series.iloc[-3] - rev_series.iloc[-4]) / rev_series.iloc[-4] * 100) if rev_series.iloc[-4] != 0 else 0
+        # A gap in the last 4 quarters makes the average NaN, and min(15, NaN) is 15,
+        # so those stocks would get full points. Score them on YoY instead.
+        if len(rev_series) >= 4 and rev_series.iloc[-4:].notna().all():
+            # Calculate QoQ changes for last 3 quarters
+            q1_growth = ((rev_series.iloc[-1] - rev_series.iloc[-2]) / rev_series.iloc[-2] * 100) if rev_series.iloc[-2] != 0 else 0
+            q2_growth = ((rev_series.iloc[-2] - rev_series.iloc[-3]) / rev_series.iloc[-3] * 100) if rev_series.iloc[-3] != 0 else 0
+            q3_growth = ((rev_series.iloc[-3] - rev_series.iloc[-4]) / rev_series.iloc[-4] * 100) if rev_series.iloc[-4] != 0 else 0
 
-                # Calculate average QoQ growth across 3 quarters
-                avg_qoq_growth = (q1_growth + q2_growth + q3_growth) / 3.0
+            # Calculate average QoQ growth across 3 quarters
+            avg_qoq_growth = (q1_growth + q2_growth + q3_growth) / 3.0
 
-                # LINEAR SCALE: Map avg QoQ growth to 0-15 points
-                # 0% or negative → 0 pts (no growth = no points)
-                # +5% avg → 7.5 pts (your minimum threshold for good)
-                # +10% avg → 15 pts (excellent - capped at max)
-                # Formula: (avg_qoq / 10) * 15, capped at 0-15
-                # Only positive growth gets points
-                if avg_qoq_growth <= 0:
-                    revenue_trend_score = 0
-                else:
-                    revenue_trend_score = min(15, (avg_qoq_growth / 10.0) * 15)
+            # LINEAR SCALE: Map avg QoQ growth to 0-15 points
+            # 0% or negative → 0 pts (no growth = no points)
+            # +5% avg → 7.5 pts (your minimum threshold for good)
+            # +10% avg → 15 pts (excellent - capped at max)
+            # Formula: (avg_qoq / 10) * 15, capped at 0-15
+            # Only positive growth gets points
+            if avg_qoq_growth <= 0:
+                revenue_trend_score = 0
+            else:
+                revenue_trend_score = min(15, (avg_qoq_growth / 10.0) * 15)
 
-                # Add strong penalty if latest quarter is declining >2%
-                if q1_growth < -2:
-                    fundamental_score -= 15  # Penalty for recent decline
-                    reasons.append(f'🔴 Revenue: Recent decline {q1_growth:.1f}% QoQ (3Q avg: {avg_qoq_growth:.1f}%, PENALTY)')
-                # Color-code based on average and show progression
-                elif avg_qoq_growth >= 5:
-                    reasons.append(f'🟢 Revenue: 3Q avg {avg_qoq_growth:.1f}% QoQ ({q3_growth:.1f}% → {q2_growth:.1f}% → {q1_growth:.1f}%)')
-                elif avg_qoq_growth >= 0:
-                    reasons.append(f'🟡 Revenue: 3Q avg {avg_qoq_growth:.1f}% QoQ ({q3_growth:.1f}% → {q2_growth:.1f}% → {q1_growth:.1f}%)')
-                else:
-                    reasons.append(f'🔴 Revenue: 3Q avg {avg_qoq_growth:.1f}% QoQ ({q3_growth:.1f}% → {q2_growth:.1f}% → {q1_growth:.1f}%)')
+            # Add strong penalty if latest quarter is declining >2%
+            if q1_growth < -2:
+                fundamental_score -= 15  # Penalty for recent decline
+                reasons.append(f'🔴 Revenue: Recent decline {q1_growth:.1f}% QoQ (3Q avg: {avg_qoq_growth:.1f}%, PENALTY)')
+            # Color-code based on average and show progression
+            elif avg_qoq_growth >= 5:
+                reasons.append(f'🟢 Revenue: 3Q avg {avg_qoq_growth:.1f}% QoQ ({q3_growth:.1f}% → {q2_growth:.1f}% → {q1_growth:.1f}%)')
+            elif avg_qoq_growth >= 0:
+                reasons.append(f'🟡 Revenue: 3Q avg {avg_qoq_growth:.1f}% QoQ ({q3_growth:.1f}% → {q2_growth:.1f}% → {q1_growth:.1f}%)')
+            else:
+                reasons.append(f'🔴 Revenue: 3Q avg {avg_qoq_growth:.1f}% QoQ ({q3_growth:.1f}% → {q2_growth:.1f}% → {q1_growth:.1f}%)')
         else:
             # No quarterly data - use YoY if available
             if revenue_yoy is not None and revenue_yoy != 0:
@@ -336,7 +337,7 @@ def score_buy_signal(
         fundamental_score += eps_score
 
         # B) Inventory signal (10 points) - LINEAR based on actual QoQ %
-        inv_qoq_change = fundamentals.get('inventory_qoq_change')  # None or float
+        inv_qoq_change = get_metric(fundamentals, 'inventory_qoq_change')
 
         # Formula: 10 - (inv_qoq_change / 20) * 10, range 0-10
         # -20% inventory draw = 20 pts (capped at 10)
