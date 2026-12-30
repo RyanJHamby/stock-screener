@@ -57,3 +57,18 @@ large companies with high operating profitability test the central idea, with de
 
 It is worth building only if large, highly profitable companies beat the whole market in both
 periods, 2005 to 2015 and 2016 to today. These portfolios have no trading costs, so this is a low bar.
+
+## Third question: can it be done with real stocks?
+
+Written before the first run. One fixed method, with nothing to choose or tune:
+
+- **Universe:** S&P 500 members at the last close of June, each year from 2011, when company filings
+  became machine-readable.
+- **Rank:** pretax income divided by shareholders' equity, from the latest annual report filed before
+  that date. Companies with negative equity are left out.
+- **Hold:** the top 30%, weighted by market value, from the next session until the following year.
+  This copies the portfolios above, except that the universe is the S&P 500.
+- **Costs and checks:** the same as for the first question, judged on 2016 to today.
+
+The top holdings will often be the largest technology companies, so the test also reports the weight
+of the five largest.

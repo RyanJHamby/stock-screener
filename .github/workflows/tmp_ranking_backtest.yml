@@ -18,14 +18,7 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: pip install -q -r requirements.txt
-      - run: |
-          python - <<'P'
-          import yfinance as yf
-          c = yf.download(["SPY","QUAL","SPHQ","MTUM","USMV"], start="2005-01-01", auto_adjust=True, progress=False)["Close"]
-          for t in ["QUAL","SPHQ","MTUM","USMV"]:
-              for s in ("2005-01-01","2016-01-01"):
-                  p = c.loc[s:,[t,"SPY"]].dropna(); y = len(p)/252
-                  r = (p.iloc[-1]/p.iloc[0])**(1/y)-1
-                  print("ETF", t, p.index[0].date(), f"{r[t]:.4f} SPY {r['SPY']:.4f}")
-          P
       - run: python scripts/backtest_ranking.py
+      - run: python scripts/backtest_profitability.py
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}

@@ -90,12 +90,24 @@ def members_on(day, current, changes):
     return members
 
 
-def fetch_prices(tickers):
+def download(tickers, **options):
+    """Yahoo prices. Parallel downloads can drop stocks at random, so missing ones are retried."""
     import yfinance as yf
 
-    data = yf.download(
-        sorted(tickers), start="2003-06-01", auto_adjust=True, progress=False, threads=8
-    )
+    options = {"progress": False, "auto_adjust": True} | options
+    data = yf.download(sorted(tickers), threads=8, **options)
+    missing = [t for t in sorted(tickers) if data["Close"][t].isna().all()]
+    if missing:
+        again = yf.download(missing, threads=2, **options)
+        found = [t for t in missing if again["Close"][t].notna().any()]
+        print(f"{len(missing)} without prices at first, {len(found)} found on retry")
+        fixed = again.loc[:, again.columns.get_level_values(1).isin(found)]
+        data = data.drop(columns=fixed.columns).join(fixed, how="outer")
+    return data
+
+
+def fetch_prices(tickers):
+    data = download(tickers, start="2003-06-01")
     return data["Close"], data["High"], data["Low"]
 
 
@@ -146,13 +158,21 @@ def choose(day, close, high, low, spy, members, held):
 
 
 def simulate(prices, picks, cost):
-    """Daily returns of equal-weight portfolios bought at the close of each trade day."""
+    """Daily returns of portfolios bought at the close of each trade day.
+
+    A pick is a list of stocks, held in equal weights, or a Series of weights.
+    """
     filled = prices.ffill()
     days = sorted(picks)
     pieces, weights, traded = [], pd.Series(dtype=float), []
     for start, end in zip(days, days[1:] + [prices.index[-1]]):
         names = picks[start]
-        target = pd.Series(1 / len(names), index=names) if names else pd.Series(dtype=float)
+        target = (
+            names
+            if isinstance(names, pd.Series)
+            else pd.Series(1 / max(len(names), 1), names, float)
+        )
+        names = list(target.index)
         turnover = target.sub(weights, fill_value=0).abs().sum()
         traded.append(turnover / 2)
         path = filled.loc[start:end, names]
@@ -164,7 +184,7 @@ def simulate(prices, picks, cost):
             daily.iloc[0] = (1 + daily.iloc[0]) * (1 - turnover * cost) - 1
         pieces.append(daily)
         weights = growth.iloc[-1] / value.iloc[-1]
-    return pd.concat(pieces), 12 * float(np.mean(traded[1:]))
+    return pd.concat(pieces), float(np.sum(traded[1:]) / (len(prices[days[0] :]) / YEAR))
 
 
 def bootstrap(excess, block=21, rounds=2000):

@@ -51,3 +51,14 @@ def listed(tables: List[pd.DataFrame]) -> Set[str]:
         if column is not None and len(table) > 400:
             return {tidy(t) for t in table[column]}
     raise ValueError("no table of S&P 500 members on the page")
+
+
+def company_ids(tables: List[pd.DataFrame]) -> dict:
+    """{ticker: SEC company number} from the page's table of members."""
+    for table in tables:
+        names = {str(c): c for c in table.columns}
+        symbol = next((names[n] for n in ("Symbol", "Ticker symbol", "Ticker") if n in names), None)
+        if symbol is not None and "CIK" in names and len(table) > 400:
+            numbers = pd.to_numeric(table[names["CIK"]], errors="coerce")
+            return {tidy(t): int(n) for t, n in zip(table[symbol], numbers) if pd.notna(n)}
+    return {}
