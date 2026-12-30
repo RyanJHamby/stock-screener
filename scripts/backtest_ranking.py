@@ -21,9 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.index_members import listed, page_tables, tidy  # noqa: E402
 from src.ranking import KEEP_RANK, TOP_N, YEAR, rank_stocks, select, volatility  # noqa: E402
 
-FRENCH = (
-    "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/{}_CSV.zip"
-)
+FRENCH = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/{}_CSV.zip"
 DEVELOPMENT = ("2005-01-01", "2015-12-31")
 HELD_OUT = ("2016-01-01", "2100-01-01")
 COSTS = (0.0010, 0.0025)
@@ -63,14 +61,18 @@ def fetch_membership(ends):
         members[day], changes = listed(tables), listed_changes(tables)
         if changes:
             break
-    print(f"changes table last seen {day.date()}: {len(changes)} rows back to {changes[-1][0].date()}")
+    print(
+        f"changes table last seen {day.date()}: {len(changes)} rows back to {changes[-1][0].date()}"
+    )
     for older in ends[i + 1 :]:
         members[older] = members_on(older, members[day], changes)
     for check in ends[i + 12 :: 24]:  # compare with the page as it stood back then
         try:
             seen = listed(page_tables(check))
-            print(f"check {check.date()}: {len(members[check])} rebuilt, {len(seen)} on the page, "
-                  f"{len(members[check] & seen)} in both")
+            print(
+                f"check {check.date()}: {len(members[check])} rebuilt, {len(seen)} on the page, "
+                f"{len(members[check] & seen)} in both"
+            )
         except (ValueError, KeyError) as error:
             print(f"check {check.date()}: {error!r}")
     return members
@@ -106,9 +108,14 @@ def template_passes(close, high, low, spy):
     ratio = close.iloc[-20:].div(spy.iloc[-20:], axis=0)
     slope = ratio.mul(x, axis=0).sum(min_count=20) / (x**2).sum() / ratio.mean() * 100
     ok = (
-        (c > sma[150]) & (sma[150] > sma[200]) & (sma[200] > month_ago) & (sma[50] > sma[150])
-        & (c > sma[50]) & (c >= 1.3 * low.iloc[-YEAR:].min())
-        & (c >= 0.75 * high.iloc[-YEAR:].max()) & (slope >= 0.15)
+        (c > sma[150])
+        & (sma[150] > sma[200])
+        & (sma[200] > month_ago)
+        & (sma[50] > sma[150])
+        & (c > sma[50])
+        & (c >= 1.3 * low.iloc[-YEAR:].min())
+        & (c >= 0.75 * high.iloc[-YEAR:].max())
+        & (slope >= 0.15)
     )
     return list(slope[ok].sort_values(ascending=False).index[:TOP_N])
 
@@ -181,7 +188,9 @@ def measure(returns, spy):
         "volatility": float(returns.std() * np.sqrt(YEAR)),
         "sharpe": float(returns.mean() / returns.std() * np.sqrt(YEAR)),
         "max_drawdown": float((growth / growth.cummax().clip(lower=1) - 1).min()),
-        "information_ratio": float(excess.mean() / excess.std() * np.sqrt(YEAR)) if excess.std() else 0.0,
+        "information_ratio": (
+            float(excess.mean() / excess.std() * np.sqrt(YEAR)) if excess.std() else 0.0
+        ),
         "years_ahead_of_spy": f"{int((yearly(returns) > yearly(spy)).sum())}/{returns.index.year.nunique()}",
         "excess_90": bootstrap(excess),
     }
@@ -205,19 +214,26 @@ def french_check():
 
     factors = monthly("F-F_Research_Data_Factors")
     both = pd.DataFrame({"market": factors["Mkt-RF"] + factors["RF"]})
-    for label, name in {"winners": "6_Portfolios_ME_Prior_12_2", "profitable": "6_Portfolios_ME_OP_2x3"}.items():
+    for label, name in {
+        "winners": "6_Portfolios_ME_Prior_12_2",
+        "profitable": "6_Portfolios_ME_OP_2x3",
+    }.items():
         table = monthly(name)
         both[label] = table[next(c for c in table if c.upper().startswith("BIG HI"))]
     out = {}
     for label, (start, end) in {
-        "full": ("1900-01", "2100-01"), "development": ("2005-01", "2015-12"), "held_out": ("2016-01", "2100-01"),
+        "full": ("1900-01", "2100-01"),
+        "development": ("2005-01", "2015-12"),
+        "held_out": ("2016-01", "2100-01"),
     }.items():
         for name in ("winners", "profitable"):
             part = both.loc[start:end, [name, "market"]].dropna()
             yearly = (1 + part).prod() ** (12 / len(part)) - 1
             out.setdefault(name, {})[label] = {
-                "annual_return": float(yearly[name]), "market": float(yearly["market"]),
-                "from": str(part.index[0]), "through": str(part.index[-1]),
+                "annual_return": float(yearly[name]),
+                "market": float(yearly["market"]),
+                "from": str(part.index[0]),
+                "through": str(part.index[-1]),
             }
     return out
 
@@ -242,8 +258,13 @@ def run(close, high, low, spy, members):
     coverage = pd.Series(coverage)
     spy_returns = spy.pct_change(fill_method=None)
 
-    report = {"data_through": str(days[-1].date()), "coverage": {
-        str(y): round(float(v), 3) for y, v in coverage.groupby(coverage.index.year).mean().items()}}
+    report = {
+        "data_through": str(days[-1].date()),
+        "coverage": {
+            str(y): round(float(v), 3)
+            for y, v in coverage.groupby(coverage.index.year).mean().items()
+        },
+    }
     for period, (start, stop) in {"development": DEVELOPMENT, "held_out": HELD_OUT}.items():
         report[period] = {"spy": measure(spy_returns.loc[start:stop], spy_returns)}
     series = {}
@@ -258,7 +279,7 @@ def run(close, high, low, spy, members):
     base, high_cost = (f"cost_{c:.4f}" for c in COSTS)
     winner = max(CANDIDATES, key=lambda n: report["development"][n][base]["information_ratio"])
     test, market = report["held_out"][winner], report["held_out"]["spy"]
-    missing = 1 - float(coverage[HELD_OUT[0]:].mean())
+    missing = 1 - float(coverage[HELD_OUT[0] :].mean())
     penalised = test[base]["cagr"] - missing * SURVIVORSHIP_PENALTY
     report["selected"] = winner
     report["checks"] = {

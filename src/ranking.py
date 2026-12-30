@@ -1,9 +1,6 @@
-"""Rank stocks by risk-adjusted momentum and turn the ranking into suggested trades.
+"""Rank stocks by momentum for the backtest in docs/RANKING_BACKTEST.md. The daily scan doesn't use it."""
 
-The backtest and the live signals both use these functions, so what was tested is what runs.
-"""
-
-from typing import Dict, Iterable, List, Optional
+from typing import Iterable, List, Optional
 
 import numpy as np
 import pandas as pd
@@ -45,7 +42,9 @@ def rank_stocks(close: pd.DataFrame) -> pd.DataFrame:
         }
     )
     table = table[(vol > 0) & table.notna().all(axis=1)]
-    ranks = [(table[c] / table["volatility"]).rank(pct=True) for c in ("momentum_12m", "momentum_6m")]
+    ranks = [
+        (table[c] / table["volatility"]).rank(pct=True) for c in ("momentum_12m", "momentum_6m")
+    ]
     table["score"] = sum(ranks) / 2 * 100
     # Ties go to ticker order so the result never depends on input order.
     table = table.sort_index().sort_values("score", ascending=False, kind="stable")
@@ -66,14 +65,3 @@ def select(
     new = [t for t in ranked if t not in keep][: top_n - len(keep)]
     chosen = set(keep + new)
     return [t for t in ranked if t in chosen]
-
-
-def suggest_trades(ranked: Iterable[str], held: Iterable[str], **limits) -> Dict[str, List[str]]:
-    """Split the change from `held` to the selected list into buy, hold and sell."""
-    held = list(dict.fromkeys(held))
-    target = select(ranked, held, **limits)
-    return {
-        "buy": [t for t in target if t not in held],
-        "hold": [t for t in target if t in held],
-        "sell": [t for t in held if t not in target],
-    }

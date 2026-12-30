@@ -17,9 +17,15 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-      - run: pip install -q -r requirements.txt lxml
+      - run: pip install -q -r requirements.txt
       - run: |
-          for u in https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json https://www.sec.gov/files/company_tickers.json; do
-            curl -s -A "python-requests" -o x.json -m 30 -w "$u %{http_code} %{size_download}\n" "$u"; head -c 200 x.json; echo; done
-          python -c "
-          import json;f=json.load(open('x.json'));print(len(f))"
+          python - <<'P'
+          import yfinance as yf
+          c = yf.download(["SPY","QUAL","SPHQ","MTUM","USMV"], start="2005-01-01", auto_adjust=True, progress=False)["Close"]
+          for t in ["QUAL","SPHQ","MTUM","USMV"]:
+              for s in ("2005-01-01","2016-01-01"):
+                  p = c.loc[s:,[t,"SPY"]].dropna(); y = len(p)/252
+                  r = (p.iloc[-1]/p.iloc[0])**(1/y)-1
+                  print("ETF", t, p.index[0].date(), f"{r[t]:.4f} SPY {r['SPY']:.4f}")
+          P
+      - run: python scripts/backtest_ranking.py
