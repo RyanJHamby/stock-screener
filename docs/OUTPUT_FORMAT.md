@@ -23,6 +23,7 @@ appear without a new version. A missing number is `null`.
 | Field | Meaning |
 |---|---|
 | `generated_at` | When the scan finished, ISO 8601 with a UTC offset |
+| `prices_through` | The last finished trading day in the prices, as `YYYY-MM-DD`. A day still trading is left out |
 | `method` | What made the picks: `id`, `version` and `tested`. Scores are only comparable within one version |
 | `settings` | Every limit used. `name` is `minervini` for the defaults, otherwise `custom` |
 | `data_sources` | Which source supplied `stocks`, `prices` and `fundamentals` |

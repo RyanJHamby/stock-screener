@@ -161,6 +161,7 @@ def build_scan(
         {
             "schema_version": SCHEMA_VERSION,
             "generated_at": generated_at,
+            "prices_through": results["prices_through"],
             "method": METHOD,
             "settings": settings.to_dict(),
             "data_sources": data_sources,

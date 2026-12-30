@@ -48,7 +48,7 @@ def load_scan(source: Optional[str] = None) -> Dict:
             raise ScanError(f"can't read the scan at {source}: {e}") from e
         raise ScanError(
             f"no scan has been saved yet at {source}. Scans run on weekdays and "
-            "are usually saved by the evening, New York time. Try again then, or "
+            "are usually saved overnight, New York time. Try again then, or "
             "check the address if you set your own."
         ) from e
     except (OSError, ValueError) as e:
@@ -168,6 +168,7 @@ def daily_brief(
     return {
         "output_version": OUTPUT_VERSION,
         "as_of": scan["generated_at"],
+        "prices_through": scan.get("prices_through"),
         "stale": age_days > STALE_AFTER_DAYS,
         "method": scan.get("method"),
         "warnings": _warnings(scan, age_days),
@@ -195,6 +196,7 @@ def explain(scan: Dict, ticker: str) -> Dict[str, Any]:
     return {
         "output_version": OUTPUT_VERSION,
         "as_of": scan["generated_at"],
+        "prices_through": scan.get("prices_through"),
         **_check_holding(ticker, scan),
         "signal": entries[0] if entries else None,
     }

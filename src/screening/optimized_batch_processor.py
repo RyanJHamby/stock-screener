@@ -20,6 +20,7 @@ import pandas as pd
 import yfinance as yf
 
 from src.data.fetcher import YahooFinanceFetcher
+from src.data.finished_days import finished_only, last_finished_day
 from src.data.fundamentals_fetcher import fetch_quarterly_financials, analyze_fundamentals_for_signal
 from src.data.git_storage_fetcher import GitStorageFetcher
 from src.data.sources import DataSources
@@ -72,6 +73,8 @@ class OptimizedBatchProcessor:
 
         self.spy_data = None
         self.spy_price = None
+        # Fixed for the whole scan, so that every stock ends on the same day.
+        self.last_day = last_finished_day()
         self.progress_file = self.results_dir / "batch_progress.pkl"
         self.processed_tickers = set()
         self.current_results = []
@@ -155,6 +158,10 @@ class OptimizedBatchProcessor:
             self.last_request_time = time.time()
 
     def _daily_bars(self, ticker: str, years: int) -> pd.DataFrame:
+        """Daily bars up to the last finished trading day."""
+        return finished_only(self._fetch_bars(ticker, years), self.last_day)
+
+    def _fetch_bars(self, ticker: str, years: int) -> pd.DataFrame:
         """Daily bars from the chosen source, or from Yahoo by default."""
         if self.sources.prices:
             return self.sources.prices.daily_bars(ticker, years)
@@ -497,6 +504,7 @@ class OptimizedBatchProcessor:
         return {
             'analyses': all_analyses,
             'phase_results': phase_results,
+            'prices_through': self.spy_data.index[-1].date().isoformat(),
             'total_processed': len(tickers),
             'total_analyzed': len(all_analyses),
             'processing_time_seconds': total_time,
