@@ -1,5 +1,14 @@
 # Stock Screener Changelog
 
+## 2026-12-30 - Scoring follows the documented rules
+
+Scores and buy lists from before this change are not comparable with later ones.
+
+- Trend Template criterion 8 now checks relative strength (+0.15 or more). It used to check "is Phase 2", which every candidate had already passed.
+- Removed 10 fundamentals points that every stock received for a margin check that was never built. Fundamentals now top out at the documented 40.
+- The report states the real buy cutoff, 60. It used to say 70.
+- The report says that the reward side of risk/reward is a fixed 30% target.
+
 ## 2025-12-10 (Part 6) - Enhanced Risk/Reward Weighting for Growth
 
 ### Major Changes

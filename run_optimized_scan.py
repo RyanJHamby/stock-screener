@@ -30,7 +30,7 @@ from src.screening.benchmark import (
     format_benchmark_summary,
     should_generate_signals
 )
-from src.screening.signal_engine import score_buy_signal, score_sell_signal
+from src.screening.signal_engine import MIN_BUY_SCORE, score_buy_signal, score_sell_signal
 from src.data.enhanced_fundamentals import EnhancedFundamentalsFetcher
 
 logging.basicConfig(
@@ -90,8 +90,9 @@ def save_report(results, buy_signals, sell_signals, spy_analysis, breadth, outpu
 
     # Buy signals
     output.append("="*80)
-    output.append(f"🟢 TOP BUY SIGNALS (Score >= 70) - {len(buy_signals)} Total")
+    output.append(f"🟢 TOP BUY SIGNALS (Score >= {MIN_BUY_SCORE}) - {len(buy_signals)} Total")
     output.append("="*80)
+    output.append("Reward assumes a fixed target 30% above the current price. It is not a forecast.")
     output.append("")
 
     if buy_signals:

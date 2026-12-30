@@ -39,7 +39,7 @@ Buy signals trigger only for Phase 2 stocks that pass 7 of 8:
    `fetched_at` timestamp and refreshed only when stale (more than 7 days old during
    earnings windows, more than 90 days otherwise). Price data is always fetched fresh.
 2. **Confirmed uptrends only.** Buy signals come from Phase 2 stocks only.
-3. **Relative strength as a filter.** 63-day RS slope against SPY, scored on a linear scale.
+3. **Relative strength as a filter.** 20-day slope of the stock/SPY ratio. It decides Trend Template criterion 8 and is scored on a linear scale.
 4. **Linear formulas over buckets.** Scores interpolate smoothly instead of jumping at
    thresholds. Trailing stops scale with gain the same way.
 5. **Market regime awareness.** Buy signals are generated only when SPY is in Phase 1 or 2
