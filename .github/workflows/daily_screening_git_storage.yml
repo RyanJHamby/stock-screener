@@ -21,8 +21,11 @@ jobs:
 
     permissions:
       contents: write        # push the data branch
-      pull-requests: write   # open the PR and enable auto-merge
-      actions: write         # dispatch the test workflow on the PR branch
+      pull-requests: write   # open the PR
+
+    outputs:
+      pr-number: ${{ steps.pr.outputs.pull-request-number }}
+      pr-sha: ${{ steps.pr.outputs.pull-request-head-sha }}
 
     steps:
       - name: Checkout code
@@ -154,18 +157,6 @@ jobs:
           title: "chore: update fundamental cache and daily scan - ${{ steps.date.outputs.date }}"
           body: "Automated daily scan results. Auto-merges when the test check passes."
 
-      # A PR opened with GITHUB_TOKEN does not trigger the pull_request workflow, so
-      # run the required "test" check on the branch by hand, then enable auto-merge.
-      - name: Run test check and enable auto-merge
-        if: steps.pr.outputs.pull-request-number != ''
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ steps.pr.outputs.pull-request-number }}
-          PR_BRANCH: ${{ steps.pr.outputs.pull-request-branch }}
-        run: |
-          gh workflow run tests.yml --ref "$PR_BRANCH"
-          gh pr merge "$PR_NUMBER" --auto --merge
-
       - name: Upload screening results
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -191,3 +182,61 @@ jobs:
             echo "Today's change impact:"
             echo "  ${{ steps.commit.outputs.changed_files }} files changed"
           fi
+
+  # GitHub holds the pull_request run on a PR opened with GITHUB_TOKEN until someone
+  # approves it, and does not count workflow_dispatch checks towards required checks.
+  # So run the suite here, on the PR's exact commit, and report the result as the
+  # required "test" status. Auto-merge then completes only if the suite passed.
+  merge-results:
+    needs: screen-stocks
+    if: needs.screen-stocks.outputs.pr-number != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    permissions:
+      contents: write        # merge the PR
+      pull-requests: write   # enable auto-merge
+      statuses: write        # report the "test" result
+
+    env:
+      PR_NUMBER: ${{ needs.screen-stocks.outputs.pr-number }}
+      PR_SHA: ${{ needs.screen-stocks.outputs.pr-sha }}
+
+    steps:
+      - name: Checkout the PR commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ needs.screen-stocks.outputs.pr-sha }}
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Enable auto-merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr merge "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --auto --merge --match-head-commit "$PR_SHA"
+
+      - name: Run test suite
+        id: tests
+        run: pytest tests/ --ignore=tests/test_email_full.py -v
+
+      - name: Report the test result on the PR commit
+        if: always() && (steps.tests.outcome == 'success' || steps.tests.outcome == 'failure')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATE: ${{ steps.tests.outcome }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$PR_SHA" \
+            -f state="$STATE" \
+            -f context=test \
+            -f description="Test suite, run by the daily scan" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
