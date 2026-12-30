@@ -11,3 +11,10 @@ min_stop_pct = 3.0       # closest a stop can be to the price, percent
 max_stop_pct = 10.0      # furthest a stop can be from the price, percent
 target_pct = 30.0        # assumed reward for risk/reward, percent above the price
 min_phase2_pct = 15.0    # share of stocks in Phase 2 needed before any buys are listed
+
+# Where the data comes from. See docs/DATA_SOURCES.md.
+[data]
+stocks = "nasdaq"            # nasdaq or csv
+prices = "yfinance"          # yfinance, alpaca or csv
+fundamentals = "yfinance"    # yfinance, csv or none
+# folder = "my_data"         # needed by the csv sources

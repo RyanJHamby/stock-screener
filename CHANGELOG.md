@@ -1,5 +1,9 @@
 # Stock Screener Changelog
 
+## 2026-12-30 - Bring your own data
+
+- The stock list, prices and fundamentals can each come from another source: your own CSV files, Alpaca prices, or no fundamentals. See docs/DATA_SOURCES.md. The defaults are unchanged.
+
 ## 2026-12-30 - JSON output and a settings file
 
 - Each scan also writes JSON (`latest_scan.json`) and a CSV of the buys. See docs/OUTPUT_FORMAT.md.

@@ -67,6 +67,7 @@ def load_settings(path: Optional[str] = None, **overrides) -> Settings:
     if path is not None or DEFAULT_PATH.exists():
         with open(path or DEFAULT_PATH, "rb") as f:
             values = tomllib.load(f)
+    values.pop("data", None)  # read by src/data/sources.py
     unknown = set(values) - {field.name for field in fields(Settings)}
     if unknown:
         raise ValueError(f"Unknown settings: {', '.join(sorted(unknown))}")

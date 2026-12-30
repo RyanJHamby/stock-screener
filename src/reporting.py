@@ -114,6 +114,7 @@ def build_scan(
     breadth: Dict,
     signal_rec: Dict,
     settings: Settings,
+    data_sources: Dict[str, str],
     generated_at: str,
 ) -> Dict:
     """Everything one scan found, as plain JSON types. See docs/OUTPUT_FORMAT.md."""
@@ -122,6 +123,7 @@ def build_scan(
             "schema_version": SCHEMA_VERSION,
             "generated_at": generated_at,
             "settings": settings.to_dict(),
+            "data_sources": data_sources,
             "stats": {
                 "universe": results["total_processed"],
                 "analyzed": results["total_analyzed"],
