@@ -136,6 +136,9 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: Optional[List[str]] = None) -> int:
     """Run the command. Returns the exit code."""
     args = build_parser().parse_args(argv)
+    # Some Windows consoles can't show the symbols in a scan's reasons.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="replace")
     try:
         if args.command == "mcp":
             try:

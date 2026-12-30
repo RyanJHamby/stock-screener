@@ -287,7 +287,7 @@ python run_optimized_scan.py  # or --conservative
 
 ### Green Light ✅ (Keep Going)
 - Error rate: 0-2%
-- Rate: Steady (24-25 TPS)
+- Rate: Steady (about 2 stocks a second, or 1 with `--conservative`)
 - No 429 errors
 - No timeout warnings
 
@@ -295,7 +295,7 @@ python run_optimized_scan.py  # or --conservative
 
 ### Yellow Light ⚠️ (Caution)
 - Error rate: 3-5%
-- Rate: Dropping slightly (20-23 TPS)
+- Rate: Dropping slightly
 - Occasional 429 errors (<1% of requests)
 - Some timeout warnings
 
@@ -306,7 +306,7 @@ python run_optimized_scan.py  # or --conservative
 
 ### Red Light 🛑 (Stop!)
 - Error rate: >5%
-- Rate: Dropping significantly (<20 TPS)
+- Rate: Under half the normal rate
 - Frequent 429 errors (>1% of requests)
 - Many timeout warnings
 - Many "Failed to fetch" messages
@@ -376,7 +376,7 @@ chmod +x check_throttling.sh
 | Indicator | Normal | Throttled |
 |-----------|--------|-----------|
 | Error Rate | 0-2% | >5% |
-| Rate (TPS) | 23-25 | <20 or dropping |
+| Stocks a second | 2, or 1 with `--conservative` | Under half, or dropping |
 | 429 Errors | 0-10 total | >50 total |
 | Timeouts | Rare | Frequent |
 | Empty Data | <1% | >3% |
@@ -386,7 +386,7 @@ chmod +x check_throttling.sh
 **Stop immediately if you see**:
 - Error rate jumps above 10%
 - More than 50 429 errors in a row
-- Rate drops below 15 TPS
+- Rate drops to under half the normal rate
 - Many stocks showing "0 days" of data
 
 **Resume after**:
@@ -402,7 +402,7 @@ chmod +x check_throttling.sh
 
 1. ✅ **Error rate >5%** in progress output (most reliable)
 2. ✅ **Lots of 429 errors** in logs
-3. ✅ **Rate drops significantly** (24 → 15 TPS)
+3. ✅ **Rate drops significantly**
 4. ✅ **Many stocks return empty data**
 5. ✅ **Timeout errors** become frequent
 

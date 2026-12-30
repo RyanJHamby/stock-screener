@@ -23,7 +23,7 @@ Extended reference for the stock screener. Start with the top-level [README](../
 
 ## Other
 
-- [Optimized scanner](OPTIMIZED_SCANNER_README.md): parallel scanner design
+- [Scan speed](OPTIMIZED_SCANNER_README.md): what sets how long a scan takes
 - [Detecting rate limits](DETECTING_RATE_LIMITS.md): diagnosing throttling
 - [Position automation](POSITION_AUTOMATION.md): automated stop-loss reporting
 - [Trade tracking](TRADE_TRACKING_SPREADSHEET.md): manual trade log template

@@ -41,7 +41,7 @@ class OptimizedBatchProcessor:
         cache_dir: str = "./data/cache",
         results_dir: str = "./data/batch_results",
         max_workers: int = 3,  # Conservative: 3 workers
-        rate_limit_delay: float = 0.5,  # 0.5 sec = 2 TPS per worker
+        rate_limit_delay: float = 0.5,  # 0.5 sec = 2 stocks a second
         batch_size: int = 100,
         use_git_storage: bool = False,  # Use Git-based fundamental storage
         sources: Optional[DataSources] = None
@@ -51,8 +51,8 @@ class OptimizedBatchProcessor:
         Args:
             cache_dir: Cache directory
             results_dir: Results directory
-            max_workers: Number of parallel workers (3 = ~6 TPS effective)
-            rate_limit_delay: Delay per worker (0.5 = 2 TPS)
+            max_workers: Number of parallel workers
+            rate_limit_delay: Shortest wait between two stocks, shared by all workers
             batch_size: Save progress frequency
             use_git_storage: Use Git-based storage for fundamentals (recommended)
             sources: Where prices and fundamentals come from (default: Yahoo)
@@ -68,8 +68,8 @@ class OptimizedBatchProcessor:
         self.rate_limit_delay = rate_limit_delay
         self.batch_size = batch_size
 
-        # Effective TPS = max_workers / rate_limit_delay
-        effective_tps = max_workers / rate_limit_delay
+        # All workers share one lock, so more of them don't raise the limit
+        effective_tps = 1 / rate_limit_delay
 
         self.spy_data = None
         self.spy_price = None
@@ -379,8 +379,8 @@ class OptimizedBatchProcessor:
         logger.info("OPTIMIZED BATCH PROCESSING STARTED")
         logger.info(f"Tickers: {len(tickers)}")
         logger.info(f"Workers: {self.max_workers}")
-        logger.info(f"Rate: ~{self.max_workers / self.rate_limit_delay:.1f} TPS")
-        logger.info(f"Est. time: {len(tickers) * self.rate_limit_delay / self.max_workers / 3600:.1f} hours")
+        logger.info(f"Rate: ~{1 / self.rate_limit_delay:.1f} TPS")
+        logger.info(f"Est. time: {len(tickers) * self.rate_limit_delay / 3600:.1f} hours")
         logger.info("="*60)
 
         # Fetch SPY
