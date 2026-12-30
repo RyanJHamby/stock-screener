@@ -81,7 +81,7 @@ jobs:
 
           # Conservative mode to avoid rate limits
           # --git-storage reuses the saved fundamentals and refreshes old ones
-          python run_optimized_scan.py --conservative --git-storage
+          python run_optimized_scan.py --conservative --git-storage --experiments
 
       - name: Save fundamentals for the next scan
         if: always() && hashFiles('data/fundamentals_cache/metadata.json') != ''

@@ -47,3 +47,12 @@ def test_a_new_basket_is_due_once_each_july():
     assert not due(["2026-12-30"], "2027-06-30")
     assert due(["2026-12-30"], "2027-07-03")
     assert not due(["2026-12-30", "2027-07-03"], "2027-07-10")
+
+
+@pytest.mark.parametrize("ticker", ["B", "SPY"])
+@pytest.mark.parametrize("lost", ["column", "values"])
+def test_a_stock_without_prices_is_an_error_not_a_wrong_return(ticker, lost):
+    table = prices()
+    table = table.drop(columns=ticker) if lost == "column" else table.assign(**{ticker: None})
+    with pytest.raises(ValueError, match=ticker):
+        live.score([BASKET], table)

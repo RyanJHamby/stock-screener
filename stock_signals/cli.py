@@ -7,6 +7,7 @@ from typing import Dict, List, Optional
 
 from stock_signals.brief import ScanError, daily_brief, explain, load_scan
 from stock_signals.check import check_trade
+from stock_signals.experiment import experiments, experiments_as_text
 from stock_signals.holdings import CASH, read_holdings
 
 
@@ -83,6 +84,9 @@ def check_as_text(check: Dict) -> str:
         ]
         if effect["new_money_needed"]:
             lines.append(f"  New money needed: ${effect['new_money_needed']:,.2f}")
+    method = check["evidence"]["method"] or {}
+    if (method.get("tested") or {}).get("results"):
+        lines += ["", f"Test results: {method['tested']['results']}"]
     if check["scan_stop_loss"]:
         lines += ["", f"The scan's stop: ${check['scan_stop_loss']:.2f}"]
     if check["notes"]:
@@ -121,6 +125,10 @@ def build_parser() -> argparse.ArgumentParser:
         "stock", parents=[common], help="everything about one stock, as JSON"
     )
     stock.add_argument("ticker")
+    experiment = commands.add_parser(
+        "experiment", parents=[common], help="live experiments and their record"
+    )
+    experiment.add_argument("--json", action="store_true", help="JSON for scripts")
     commands.add_parser("mcp", parents=[common], help="run the MCP server for agents")
     return parser
 
@@ -137,6 +145,13 @@ def main(argv: Optional[List[str]] = None) -> int:
             build_server(args.scan).run()
         elif args.command == "stock":
             print(json.dumps(explain(load_scan(args.scan), args.ticker), indent=1))
+        elif args.command == "experiment":
+            result = experiments(load_scan(args.scan))
+            print(
+                json.dumps(result, indent=1)
+                if args.json
+                else experiments_as_text(result)
+            )
         elif args.command == "check":
             holdings = read_holdings(args.holdings)
             result = check_trade(

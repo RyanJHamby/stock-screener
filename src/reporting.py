@@ -4,11 +4,12 @@ import csv
 import json
 import math
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Sequence
 
 import numpy as np
 
 from src.data.fundamentals_fetcher import get_metric
+from src.experiments import RESULTS
 from src.settings import Settings
 
 # Raise this when a field is renamed, removed or changes meaning. Adding is fine.
@@ -21,11 +22,12 @@ METHOD = {
     "version": "2026-12-30",
     "tested": {
         "passed": False,
-        "period": None,
-        "annual_return": None,
-        "spy_annual_return": None,
-        "results": None,
-        "note": "A backtest of the price rules alone trailed SPY. Figures will follow.",
+        "period": "2016-01-01 to 2026-12-30",
+        "annual_return": 0.0929,
+        "spy_annual_return": 0.1417,
+        "results": RESULTS,
+        "note": "The price rules alone returned 9.3% a year against 14.2% for SPY, from 2016 "
+        "to 2026. That test had no fundamentals score and no stops, and traded monthly.",
     },
 }
 
@@ -155,6 +157,7 @@ def build_scan(
     settings: Settings,
     data_sources: Dict[str, str],
     generated_at: str,
+    experiments: Sequence[Dict] = (),
 ) -> Dict:
     """Everything one scan found, as plain JSON types. See docs/OUTPUT_FORMAT.md."""
     return _plain(
@@ -182,6 +185,7 @@ def build_scan(
             "sells": [_sell(i, s) for i, s in enumerate(sell_signals, 1)],
             "rejected": rejected,
             "phases": _phases(results["phase_results"]),
+            "experiments": list(experiments),
         }
     )
 

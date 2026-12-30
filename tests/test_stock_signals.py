@@ -210,6 +210,7 @@ async def test_agents_can_call_the_tools(path, anyio_backend):
             "check_trade",
             "daily_brief",
             "explain_stock",
+            "live_experiments",
         }
         assert all(tool.annotations.read_only_hint for tool in tools)
 
