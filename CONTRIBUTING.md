@@ -28,7 +28,7 @@ pip install -r requirements.txt
 ## Running Tests
 
 ```bash
-pytest tests/
+pytest tests/ --ignore=tests/test_email_full.py   # the excluded file sends real email
 ```
 
 ## Pull Request Guidelines

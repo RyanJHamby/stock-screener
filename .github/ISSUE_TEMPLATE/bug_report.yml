@@ -1,0 +1,29 @@
+name: Bug report
+description: Something fails, or a score or signal looks wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what did you expect?
+      description: For a wrong score or signal, include the ticker and the scan date.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce it
+      placeholder: python run_optimized_scan.py --test-mode
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error or log output
+      description: Remove any passwords, API keys or email addresses first.
+      render: text
+  - type: input
+    id: environment
+    attributes:
+      label: Python version and operating system
+      placeholder: Python 3.12, macOS 15

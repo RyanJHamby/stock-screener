@@ -1,0 +1,1462 @@
+{
+ "AAPL": {
+  "eps-diluted": {
+   "ticker": "AAPL",
+   "companyName": "Apple Inc.",
+   "concept": "eps-diluted",
+   "unit": "USD/shares",
+   "coverageEndDate": "2026-09-26",
+   "companyFactsThrough": "2026-10-23",
+   "coverageNote": null,
+   "quarterly": [
+    {
+     "fiscalPeriod": "FY2025 Q1",
+     "value": 2.4,
+     "splitBasis": "today",
+     "periodStart": "2024-09-29",
+     "periodEnd": "2024-12-28",
+     "filedDate": "2026-01-30",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "6ec6978b-103e-46ab-a254-1de0b85c45f5"
+    },
+    {
+     "fiscalPeriod": "FY2025 Q2",
+     "value": 1.65,
+     "splitBasis": "today",
+     "periodStart": "2024-12-29",
+     "periodEnd": "2025-03-29",
+     "filedDate": "2026-05-01",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "a2ed3887-7eaf-4531-b10e-941d23b05c8a"
+    },
+    {
+     "fiscalPeriod": "FY2025 Q3",
+     "value": 1.57,
+     "splitBasis": "today",
+     "periodStart": "2025-03-30",
+     "periodEnd": "2025-06-28",
+     "filedDate": "2026-07-31",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "dd7d5e88-69c1-4130-9da8-58bacc4b9d96"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q1",
+     "value": 2.84,
+     "splitBasis": "today",
+     "periodStart": "2025-09-28",
+     "periodEnd": "2025-12-27",
+     "filedDate": "2026-01-30",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "6ec6978b-103e-46ab-a254-1de0b85c45f5"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q2",
+     "value": 2.01,
+     "splitBasis": "today",
+     "periodStart": "2025-12-28",
+     "periodEnd": "2026-03-28",
+     "filedDate": "2026-05-01",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "a2ed3887-7eaf-4531-b10e-941d23b05c8a"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q3",
+     "value": 2.02,
+     "splitBasis": "today",
+     "periodStart": "2026-03-29",
+     "periodEnd": "2026-06-27",
+     "filedDate": "2026-07-31",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "dd7d5e88-69c1-4130-9da8-58bacc4b9d96"
+    }
+   ],
+   "annual": [
+    {
+     "fiscalPeriod": "FY2025",
+     "value": 7.46,
+     "splitBasis": "today",
+     "periodStart": "2024-09-29",
+     "periodEnd": "2025-09-27",
+     "filedDate": "2026-11-03",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "3b02c26c-35e4-4621-bd91-121a30744acc"
+    },
+    {
+     "fiscalPeriod": "FY2026",
+     "value": 8.98,
+     "splitBasis": "today",
+     "periodStart": "2025-09-28",
+     "periodEnd": "2026-09-26",
+     "filedDate": "2026-11-03",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "3b02c26c-35e4-4621-bd91-121a30744acc"
+    }
+   ]
+  },
+  "gross-profit": {
+   "ticker": "AAPL",
+   "companyName": "Apple Inc.",
+   "concept": "gross-profit",
+   "unit": "USD",
+   "coverageEndDate": "2026-09-26",
+   "companyFactsThrough": "2026-10-23",
+   "coverageNote": null,
+   "quarterly": [
+    {
+     "fiscalPeriod": "FY2025 Q3",
+     "value": 43718000000.0,
+     "periodStart": "2025-03-30",
+     "periodEnd": "2025-06-28",
+     "filedDate": "2026-07-31",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "dd7d5e88-69c1-4130-9da8-58bacc4b9d96"
+    },
+    {
+     "fiscalPeriod": "FY2025 Q4",
+     "value": 48341000000.0,
+     "periodStart": "2025-06-29",
+     "periodEnd": "2025-09-27",
+     "filedDate": "2026-11-03",
+     "form": null,
+     "isComparableAnnual": false,
+     "basis": "derived",
+     "documentId": null
+    },
+    {
+     "fiscalPeriod": "FY2026 Q1",
+     "value": 69231000000.0,
+     "periodStart": "2025-09-28",
+     "periodEnd": "2025-12-27",
+     "filedDate": "2026-01-30",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "6ec6978b-103e-46ab-a254-1de0b85c45f5"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q2",
+     "value": 54781000000.0,
+     "periodStart": "2025-12-28",
+     "periodEnd": "2026-03-28",
+     "filedDate": "2026-05-01",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "a2ed3887-7eaf-4531-b10e-941d23b05c8a"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q3",
+     "value": 54770000000.0,
+     "periodStart": "2026-03-29",
+     "periodEnd": "2026-06-27",
+     "filedDate": "2026-07-31",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "dd7d5e88-69c1-4130-9da8-58bacc4b9d96"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q4",
+     "value": 54820000000.0,
+     "periodStart": "2026-06-28",
+     "periodEnd": "2026-09-26",
+     "filedDate": "2026-11-03",
+     "form": null,
+     "isComparableAnnual": false,
+     "basis": "derived",
+     "documentId": null
+    }
+   ],
+   "annual": [
+    {
+     "fiscalPeriod": "FY2025",
+     "value": 195201000000.0,
+     "periodStart": "2024-09-29",
+     "periodEnd": "2025-09-27",
+     "filedDate": "2026-11-03",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "3b02c26c-35e4-4621-bd91-121a30744acc"
+    },
+    {
+     "fiscalPeriod": "FY2026",
+     "value": 233602000000.0,
+     "periodStart": "2025-09-28",
+     "periodEnd": "2026-09-26",
+     "filedDate": "2026-11-03",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "3b02c26c-35e4-4621-bd91-121a30744acc"
+    }
+   ]
+  },
+  "inventory": {
+   "ticker": "AAPL",
+   "companyName": "Apple Inc.",
+   "concept": "inventory",
+   "unit": "USD",
+   "coverageEndDate": "2026-09-26",
+   "companyFactsThrough": "2026-10-23",
+   "coverageNote": null,
+   "quarterly": [
+    {
+     "fiscalPeriod": "FY2025 Q1",
+     "value": 6911000000.0,
+     "periodStart": null,
+     "periodEnd": "2024-12-28",
+     "filedDate": "2025-01-31",
+     "form": "10-Q",
+     "isComparableAnnual": true,
+     "documentId": "1cfe84ed-82c9-448c-b7e7-c0d080563677"
+    },
+    {
+     "fiscalPeriod": "FY2025 Q2",
+     "value": 6269000000.0,
+     "periodStart": null,
+     "periodEnd": "2025-03-29",
+     "filedDate": "2025-05-02",
+     "form": "10-Q",
+     "isComparableAnnual": true,
+     "documentId": "649f2134-933d-4799-ae41-ea9e69821a82"
+    },
+    {
+     "fiscalPeriod": "FY2025 Q3",
+     "value": 5925000000.0,
+     "periodStart": null,
+     "periodEnd": "2025-06-28",
+     "filedDate": "2025-08-01",
+     "form": "10-Q",
+     "isComparableAnnual": true,
+     "documentId": "e35e5f3b-efde-43bb-9032-3c2b0162e99d"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q1",
+     "value": 5875000000.0,
+     "periodStart": null,
+     "periodEnd": "2025-12-27",
+     "filedDate": "2026-01-30",
+     "form": "10-Q",
+     "isComparableAnnual": true,
+     "documentId": "6ec6978b-103e-46ab-a254-1de0b85c45f5"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q2",
+     "value": 6747000000.0,
+     "periodStart": null,
+     "periodEnd": "2026-03-28",
+     "filedDate": "2026-05-01",
+     "form": "10-Q",
+     "isComparableAnnual": true,
+     "documentId": "a2ed3887-7eaf-4531-b10e-941d23b05c8a"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q3",
+     "value": 11092000000.0,
+     "periodStart": null,
+     "periodEnd": "2026-06-27",
+     "filedDate": "2026-07-31",
+     "form": "10-Q",
+     "isComparableAnnual": true,
+     "documentId": "dd7d5e88-69c1-4130-9da8-58bacc4b9d96"
+    }
+   ],
+   "annual": [
+    {
+     "fiscalPeriod": "FY2025",
+     "value": 5718000000.0,
+     "periodStart": null,
+     "periodEnd": "2025-09-27",
+     "filedDate": "2026-11-03",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "3b02c26c-35e4-4621-bd91-121a30744acc"
+    },
+    {
+     "fiscalPeriod": "FY2026",
+     "value": 14541000000.0,
+     "periodStart": null,
+     "periodEnd": "2026-09-26",
+     "filedDate": "2026-11-03",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "3b02c26c-35e4-4621-bd91-121a30744acc"
+    }
+   ]
+  },
+  "net-income": {
+   "ticker": "AAPL",
+   "companyName": "Apple Inc.",
+   "concept": "net-income",
+   "unit": "USD",
+   "coverageEndDate": "2026-09-26",
+   "companyFactsThrough": "2026-10-23",
+   "coverageNote": null,
+   "quarterly": [
+    {
+     "fiscalPeriod": "FY2025 Q3",
+     "value": 23434000000.0,
+     "periodStart": "2025-03-30",
+     "periodEnd": "2025-06-28",
+     "filedDate": "2026-07-31",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "dd7d5e88-69c1-4130-9da8-58bacc4b9d96"
+    },
+    {
+     "fiscalPeriod": "FY2025 Q4",
+     "value": 27466000000.0,
+     "periodStart": "2025-06-29",
+     "periodEnd": "2025-09-27",
+     "filedDate": "2026-11-03",
+     "form": null,
+     "isComparableAnnual": false,
+     "basis": "derived",
+     "documentId": null
+    },
+    {
+     "fiscalPeriod": "FY2026 Q1",
+     "value": 42097000000.0,
+     "periodStart": "2025-09-28",
+     "periodEnd": "2025-12-27",
+     "filedDate": "2026-01-30",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "6ec6978b-103e-46ab-a254-1de0b85c45f5"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q2",
+     "value": 29578000000.0,
+     "periodStart": "2025-12-28",
+     "periodEnd": "2026-03-28",
+     "filedDate": "2026-05-01",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "a2ed3887-7eaf-4531-b10e-941d23b05c8a"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q3",
+     "value": 29789000000.0,
+     "periodStart": "2026-03-29",
+     "periodEnd": "2026-06-27",
+     "filedDate": "2026-07-31",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "dd7d5e88-69c1-4130-9da8-58bacc4b9d96"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q4",
+     "value": 30711000000.0,
+     "periodStart": "2026-06-28",
+     "periodEnd": "2026-09-26",
+     "filedDate": "2026-11-03",
+     "form": null,
+     "isComparableAnnual": false,
+     "basis": "derived",
+     "documentId": null
+    }
+   ],
+   "annual": [
+    {
+     "fiscalPeriod": "FY2025",
+     "value": 112010000000.0,
+     "periodStart": "2024-09-29",
+     "periodEnd": "2025-09-27",
+     "filedDate": "2026-11-03",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "3b02c26c-35e4-4621-bd91-121a30744acc"
+    },
+    {
+     "fiscalPeriod": "FY2026",
+     "value": 132175000000.0,
+     "periodStart": "2025-09-28",
+     "periodEnd": "2026-09-26",
+     "filedDate": "2026-11-03",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "3b02c26c-35e4-4621-bd91-121a30744acc"
+    }
+   ]
+  },
+  "operating-income": {
+   "ticker": "AAPL",
+   "companyName": "Apple Inc.",
+   "concept": "operating-income",
+   "unit": "USD",
+   "coverageEndDate": "2026-09-26",
+   "companyFactsThrough": "2026-10-23",
+   "coverageNote": null,
+   "quarterly": [
+    {
+     "fiscalPeriod": "FY2025 Q3",
+     "value": 28202000000.0,
+     "periodStart": "2025-03-30",
+     "periodEnd": "2025-06-28",
+     "filedDate": "2026-07-31",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "dd7d5e88-69c1-4130-9da8-58bacc4b9d96"
+    },
+    {
+     "fiscalPeriod": "FY2025 Q4",
+     "value": 32427000000.0,
+     "periodStart": "2025-06-29",
+     "periodEnd": "2025-09-27",
+     "filedDate": "2026-11-03",
+     "form": null,
+     "isComparableAnnual": false,
+     "basis": "derived",
+     "documentId": null
+    },
+    {
+     "fiscalPeriod": "FY2026 Q1",
+     "value": 50852000000.0,
+     "periodStart": "2025-09-28",
+     "periodEnd": "2025-12-27",
+     "filedDate": "2026-01-30",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "6ec6978b-103e-46ab-a254-1de0b85c45f5"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q2",
+     "value": 35885000000.0,
+     "periodStart": "2025-12-28",
+     "periodEnd": "2026-03-28",
+     "filedDate": "2026-05-01",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "a2ed3887-7eaf-4531-b10e-941d23b05c8a"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q3",
+     "value": 35695000000.0,
+     "periodStart": "2026-03-29",
+     "periodEnd": "2026-06-27",
+     "filedDate": "2026-07-31",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "dd7d5e88-69c1-4130-9da8-58bacc4b9d96"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q4",
+     "value": 35631000000.0,
+     "periodStart": "2026-06-28",
+     "periodEnd": "2026-09-26",
+     "filedDate": "2026-11-03",
+     "form": null,
+     "isComparableAnnual": false,
+     "basis": "derived",
+     "documentId": null
+    }
+   ],
+   "annual": [
+    {
+     "fiscalPeriod": "FY2025",
+     "value": 133050000000.0,
+     "periodStart": "2024-09-29",
+     "periodEnd": "2025-09-27",
+     "filedDate": "2026-11-03",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "3b02c26c-35e4-4621-bd91-121a30744acc"
+    },
+    {
+     "fiscalPeriod": "FY2026",
+     "value": 158063000000.0,
+     "periodStart": "2025-09-28",
+     "periodEnd": "2026-09-26",
+     "filedDate": "2026-11-03",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "3b02c26c-35e4-4621-bd91-121a30744acc"
+    }
+   ]
+  },
+  "revenue": {
+   "ticker": "AAPL",
+   "companyName": "Apple Inc.",
+   "concept": "revenue",
+   "unit": "USD",
+   "coverageEndDate": "2026-09-26",
+   "companyFactsThrough": "2026-10-23",
+   "coverageNote": null,
+   "quarterly": [
+    {
+     "fiscalPeriod": "FY2025 Q3",
+     "value": 94036000000.0,
+     "periodStart": "2025-03-30",
+     "periodEnd": "2025-06-28",
+     "filedDate": "2026-07-31",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "dd7d5e88-69c1-4130-9da8-58bacc4b9d96"
+    },
+    {
+     "fiscalPeriod": "FY2025 Q4",
+     "value": 102466000000.0,
+     "periodStart": "2025-06-29",
+     "periodEnd": "2025-09-27",
+     "filedDate": "2026-11-03",
+     "form": null,
+     "isComparableAnnual": false,
+     "basis": "derived",
+     "documentId": null
+    },
+    {
+     "fiscalPeriod": "FY2026 Q1",
+     "value": 143756000000.0,
+     "periodStart": "2025-09-28",
+     "periodEnd": "2025-12-27",
+     "filedDate": "2026-01-30",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "6ec6978b-103e-46ab-a254-1de0b85c45f5"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q2",
+     "value": 111184000000.0,
+     "periodStart": "2025-12-28",
+     "periodEnd": "2026-03-28",
+     "filedDate": "2026-05-01",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "a2ed3887-7eaf-4531-b10e-941d23b05c8a"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q3",
+     "value": 109417000000.0,
+     "periodStart": "2026-03-29",
+     "periodEnd": "2026-06-27",
+     "filedDate": "2026-07-31",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "dd7d5e88-69c1-4130-9da8-58bacc4b9d96"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q4",
+     "value": 114477000000.0,
+     "periodStart": "2026-06-28",
+     "periodEnd": "2026-09-26",
+     "filedDate": "2026-11-03",
+     "form": null,
+     "isComparableAnnual": false,
+     "basis": "derived",
+     "documentId": null
+    }
+   ],
+   "annual": [
+    {
+     "fiscalPeriod": "FY2025",
+     "value": 416161000000.0,
+     "periodStart": "2024-09-29",
+     "periodEnd": "2025-09-27",
+     "filedDate": "2026-11-03",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "3b02c26c-35e4-4621-bd91-121a30744acc"
+    },
+    {
+     "fiscalPeriod": "FY2026",
+     "value": 478834000000.0,
+     "periodStart": "2025-09-28",
+     "periodEnd": "2026-09-26",
+     "filedDate": "2026-11-03",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "3b02c26c-35e4-4621-bd91-121a30744acc"
+    }
+   ]
+  }
+ },
+ "AMD": {
+  "eps-diluted": {
+   "ticker": "AMD",
+   "companyName": "Advanced Micro Devices Inc",
+   "concept": "eps-diluted",
+   "unit": "USD/shares",
+   "coverageEndDate": "2026-09-26",
+   "companyFactsThrough": "2026-10-28",
+   "coverageNote": null,
+   "quarterly": [
+    {
+     "fiscalPeriod": "FY2025 Q1",
+     "value": 0.44,
+     "splitBasis": "today",
+     "periodStart": "2024-12-29",
+     "periodEnd": "2025-03-29",
+     "filedDate": "2026-05-06",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "b0750e9a-f554-417d-baf2-b2bd6f0f261f"
+    },
+    {
+     "fiscalPeriod": "FY2025 Q2",
+     "value": 0.54,
+     "splitBasis": "today",
+     "periodStart": "2025-03-30",
+     "periodEnd": "2025-06-28",
+     "filedDate": "2026-08-05",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "5a3c90b6-cc0c-4963-994d-f5727d0b4079"
+    },
+    {
+     "fiscalPeriod": "FY2025 Q3",
+     "value": 0.75,
+     "splitBasis": "today",
+     "periodStart": "2025-06-29",
+     "periodEnd": "2025-09-27",
+     "filedDate": "2026-11-04",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "d3d5a8f2-b186-473a-a9fc-3ce83cbd32c6"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q1",
+     "value": 0.84,
+     "splitBasis": "today",
+     "periodStart": "2025-12-28",
+     "periodEnd": "2026-03-28",
+     "filedDate": "2026-05-06",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "b0750e9a-f554-417d-baf2-b2bd6f0f261f"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q2",
+     "value": 1.38,
+     "splitBasis": "today",
+     "periodStart": "2026-03-29",
+     "periodEnd": "2026-06-27",
+     "filedDate": "2026-08-05",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "5a3c90b6-cc0c-4963-994d-f5727d0b4079"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q3",
+     "value": 1.46,
+     "splitBasis": "today",
+     "periodStart": "2026-06-28",
+     "periodEnd": "2026-09-26",
+     "filedDate": "2026-11-04",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "d3d5a8f2-b186-473a-a9fc-3ce83cbd32c6"
+    }
+   ],
+   "annual": [
+    {
+     "fiscalPeriod": "FY2024",
+     "value": 1.0,
+     "splitBasis": "today",
+     "periodStart": "2023-12-31",
+     "periodEnd": "2024-12-28",
+     "filedDate": "2026-02-04",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "69fb42bd-2b69-4503-8ebb-f175f3bd6286"
+    },
+    {
+     "fiscalPeriod": "FY2025",
+     "value": 2.65,
+     "splitBasis": "today",
+     "periodStart": "2024-12-29",
+     "periodEnd": "2025-12-27",
+     "filedDate": "2026-02-04",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "69fb42bd-2b69-4503-8ebb-f175f3bd6286"
+    }
+   ]
+  },
+  "gross-profit": {
+   "ticker": "AMD",
+   "companyName": "Advanced Micro Devices Inc",
+   "concept": "gross-profit",
+   "unit": "USD",
+   "coverageEndDate": "2026-09-26",
+   "companyFactsThrough": "2026-10-28",
+   "coverageNote": null,
+   "quarterly": [
+    {
+     "fiscalPeriod": "FY2025 Q2",
+     "value": 3059000000.0,
+     "periodStart": "2025-03-30",
+     "periodEnd": "2025-06-28",
+     "filedDate": "2026-08-05",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "5a3c90b6-cc0c-4963-994d-f5727d0b4079"
+    },
+    {
+     "fiscalPeriod": "FY2025 Q3",
+     "value": 4780000000.0,
+     "periodStart": "2025-06-29",
+     "periodEnd": "2025-09-27",
+     "filedDate": "2026-11-04",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "d3d5a8f2-b186-473a-a9fc-3ce83cbd32c6"
+    },
+    {
+     "fiscalPeriod": "FY2025 Q4",
+     "value": 5577000000.0,
+     "periodStart": "2025-09-28",
+     "periodEnd": "2025-12-27",
+     "filedDate": "2026-02-04",
+     "form": null,
+     "isComparableAnnual": false,
+     "basis": "derived",
+     "documentId": null
+    },
+    {
+     "fiscalPeriod": "FY2026 Q1",
+     "value": 5416000000.0,
+     "periodStart": "2025-12-28",
+     "periodEnd": "2026-03-28",
+     "filedDate": "2026-05-06",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "b0750e9a-f554-417d-baf2-b2bd6f0f261f"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q2",
+     "value": 6203000000.0,
+     "periodStart": "2026-03-29",
+     "periodEnd": "2026-06-27",
+     "filedDate": "2026-08-05",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "5a3c90b6-cc0c-4963-994d-f5727d0b4079"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q3",
+     "value": 7210000000.0,
+     "periodStart": "2026-06-28",
+     "periodEnd": "2026-09-26",
+     "filedDate": "2026-11-04",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "d3d5a8f2-b186-473a-a9fc-3ce83cbd32c6"
+    }
+   ],
+   "annual": [
+    {
+     "fiscalPeriod": "FY2024",
+     "value": 12725000000.0,
+     "periodStart": "2023-12-31",
+     "periodEnd": "2024-12-28",
+     "filedDate": "2026-02-04",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "69fb42bd-2b69-4503-8ebb-f175f3bd6286"
+    },
+    {
+     "fiscalPeriod": "FY2025",
+     "value": 17152000000.0,
+     "periodStart": "2024-12-29",
+     "periodEnd": "2025-12-27",
+     "filedDate": "2026-02-04",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "69fb42bd-2b69-4503-8ebb-f175f3bd6286"
+    }
+   ]
+  },
+  "inventory": {
+   "ticker": "AMD",
+   "companyName": "Advanced Micro Devices Inc",
+   "concept": "inventory",
+   "unit": "USD",
+   "coverageEndDate": "2026-09-26",
+   "companyFactsThrough": "2026-10-28",
+   "coverageNote": null,
+   "quarterly": [
+    {
+     "fiscalPeriod": "FY2025 Q1",
+     "value": 6416000000.0,
+     "periodStart": null,
+     "periodEnd": "2025-03-29",
+     "filedDate": "2025-05-07",
+     "form": "10-Q",
+     "isComparableAnnual": true,
+     "documentId": "58512c6d-a25f-4712-becc-7ba4934c68d7"
+    },
+    {
+     "fiscalPeriod": "FY2025 Q2",
+     "value": 6677000000.0,
+     "periodStart": null,
+     "periodEnd": "2025-06-28",
+     "filedDate": "2025-08-06",
+     "form": "10-Q",
+     "isComparableAnnual": true,
+     "documentId": "15617d33-2c55-4a1b-89bb-01980ef80ad6"
+    },
+    {
+     "fiscalPeriod": "FY2025 Q3",
+     "value": 7313000000.0,
+     "periodStart": null,
+     "periodEnd": "2025-09-27",
+     "filedDate": "2025-11-05",
+     "form": "10-Q",
+     "isComparableAnnual": true,
+     "documentId": "3a0a58d7-4c13-4ce3-bdc9-eb8667660f30"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q1",
+     "value": 8045000000.0,
+     "periodStart": null,
+     "periodEnd": "2026-03-28",
+     "filedDate": "2026-05-06",
+     "form": "10-Q",
+     "isComparableAnnual": true,
+     "documentId": "b0750e9a-f554-417d-baf2-b2bd6f0f261f"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q2",
+     "value": 8468000000.0,
+     "periodStart": null,
+     "periodEnd": "2026-06-27",
+     "filedDate": "2026-08-05",
+     "form": "10-Q",
+     "isComparableAnnual": true,
+     "documentId": "5a3c90b6-cc0c-4963-994d-f5727d0b4079"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q3",
+     "value": 11463000000.0,
+     "periodStart": null,
+     "periodEnd": "2026-09-26",
+     "filedDate": "2026-11-04",
+     "form": "10-Q",
+     "isComparableAnnual": true,
+     "documentId": "d3d5a8f2-b186-473a-a9fc-3ce83cbd32c6"
+    }
+   ],
+   "annual": [
+    {
+     "fiscalPeriod": "FY2024",
+     "value": 5734000000.0,
+     "periodStart": null,
+     "periodEnd": "2024-12-28",
+     "filedDate": "2026-02-04",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "69fb42bd-2b69-4503-8ebb-f175f3bd6286"
+    },
+    {
+     "fiscalPeriod": "FY2025",
+     "value": 7920000000.0,
+     "periodStart": null,
+     "periodEnd": "2025-12-27",
+     "filedDate": "2026-11-04",
+     "form": "10-Q",
+     "isComparableAnnual": true,
+     "documentId": "d3d5a8f2-b186-473a-a9fc-3ce83cbd32c6"
+    }
+   ]
+  },
+  "net-income": {
+   "ticker": "AMD",
+   "companyName": "Advanced Micro Devices Inc",
+   "concept": "net-income",
+   "unit": "USD",
+   "coverageEndDate": "2026-09-26",
+   "companyFactsThrough": "2026-10-28",
+   "coverageNote": null,
+   "quarterly": [
+    {
+     "fiscalPeriod": "FY2025 Q2",
+     "value": 872000000.0,
+     "periodStart": "2025-03-30",
+     "periodEnd": "2025-06-28",
+     "filedDate": "2026-08-05",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "5a3c90b6-cc0c-4963-994d-f5727d0b4079"
+    },
+    {
+     "fiscalPeriod": "FY2025 Q3",
+     "value": 1243000000.0,
+     "periodStart": "2025-06-29",
+     "periodEnd": "2025-09-27",
+     "filedDate": "2026-11-04",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "d3d5a8f2-b186-473a-a9fc-3ce83cbd32c6"
+    },
+    {
+     "fiscalPeriod": "FY2025 Q4",
+     "value": 1511000000.0,
+     "periodStart": "2025-09-28",
+     "periodEnd": "2025-12-27",
+     "filedDate": "2026-02-04",
+     "form": null,
+     "isComparableAnnual": false,
+     "basis": "derived",
+     "documentId": null
+    },
+    {
+     "fiscalPeriod": "FY2026 Q1",
+     "value": 1383000000.0,
+     "periodStart": "2025-12-28",
+     "periodEnd": "2026-03-28",
+     "filedDate": "2026-05-06",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "b0750e9a-f554-417d-baf2-b2bd6f0f261f"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q2",
+     "value": 2297000000.0,
+     "periodStart": "2026-03-29",
+     "periodEnd": "2026-06-27",
+     "filedDate": "2026-08-05",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "5a3c90b6-cc0c-4963-994d-f5727d0b4079"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q3",
+     "value": 2428000000.0,
+     "periodStart": "2026-06-28",
+     "periodEnd": "2026-09-26",
+     "filedDate": "2026-11-04",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "d3d5a8f2-b186-473a-a9fc-3ce83cbd32c6"
+    }
+   ],
+   "annual": [
+    {
+     "fiscalPeriod": "FY2024",
+     "value": 1641000000.0,
+     "periodStart": "2023-12-31",
+     "periodEnd": "2024-12-28",
+     "filedDate": "2026-02-04",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "69fb42bd-2b69-4503-8ebb-f175f3bd6286"
+    },
+    {
+     "fiscalPeriod": "FY2025",
+     "value": 4335000000.0,
+     "periodStart": "2024-12-29",
+     "periodEnd": "2025-12-27",
+     "filedDate": "2026-02-04",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "69fb42bd-2b69-4503-8ebb-f175f3bd6286"
+    }
+   ]
+  },
+  "operating-income": {
+   "ticker": "AMD",
+   "companyName": "Advanced Micro Devices Inc",
+   "concept": "operating-income",
+   "unit": "USD",
+   "coverageEndDate": "2026-09-26",
+   "companyFactsThrough": "2026-10-28",
+   "coverageNote": null,
+   "quarterly": [
+    {
+     "fiscalPeriod": "FY2025 Q2",
+     "value": -134000000.0,
+     "periodStart": "2025-03-30",
+     "periodEnd": "2025-06-28",
+     "filedDate": "2026-08-05",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "5a3c90b6-cc0c-4963-994d-f5727d0b4079"
+    },
+    {
+     "fiscalPeriod": "FY2025 Q3",
+     "value": 1270000000.0,
+     "periodStart": "2025-06-29",
+     "periodEnd": "2025-09-27",
+     "filedDate": "2026-11-04",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "d3d5a8f2-b186-473a-a9fc-3ce83cbd32c6"
+    },
+    {
+     "fiscalPeriod": "FY2025 Q4",
+     "value": 1752000000.0,
+     "periodStart": "2025-09-28",
+     "periodEnd": "2025-12-27",
+     "filedDate": "2026-02-04",
+     "form": null,
+     "isComparableAnnual": false,
+     "basis": "derived",
+     "documentId": null
+    },
+    {
+     "fiscalPeriod": "FY2026 Q1",
+     "value": 1476000000.0,
+     "periodStart": "2025-12-28",
+     "periodEnd": "2026-03-28",
+     "filedDate": "2026-05-06",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "b0750e9a-f554-417d-baf2-b2bd6f0f261f"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q2",
+     "value": 1990000000.0,
+     "periodStart": "2026-03-29",
+     "periodEnd": "2026-06-27",
+     "filedDate": "2026-08-05",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "5a3c90b6-cc0c-4963-994d-f5727d0b4079"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q3",
+     "value": 2832000000.0,
+     "periodStart": "2026-06-28",
+     "periodEnd": "2026-09-26",
+     "filedDate": "2026-11-04",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "d3d5a8f2-b186-473a-a9fc-3ce83cbd32c6"
+    }
+   ],
+   "annual": [
+    {
+     "fiscalPeriod": "FY2024",
+     "value": 1900000000.0,
+     "periodStart": "2023-12-31",
+     "periodEnd": "2024-12-28",
+     "filedDate": "2026-02-04",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "69fb42bd-2b69-4503-8ebb-f175f3bd6286"
+    },
+    {
+     "fiscalPeriod": "FY2025",
+     "value": 3694000000.0,
+     "periodStart": "2024-12-29",
+     "periodEnd": "2025-12-27",
+     "filedDate": "2026-02-04",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "69fb42bd-2b69-4503-8ebb-f175f3bd6286"
+    }
+   ]
+  },
+  "revenue": {
+   "ticker": "AMD",
+   "companyName": "Advanced Micro Devices Inc",
+   "concept": "revenue",
+   "unit": "USD",
+   "coverageEndDate": "2026-09-26",
+   "companyFactsThrough": "2026-10-28",
+   "coverageNote": null,
+   "quarterly": [
+    {
+     "fiscalPeriod": "FY2025 Q2",
+     "value": 7685000000.0,
+     "periodStart": "2025-03-30",
+     "periodEnd": "2025-06-28",
+     "filedDate": "2026-08-05",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "5a3c90b6-cc0c-4963-994d-f5727d0b4079"
+    },
+    {
+     "fiscalPeriod": "FY2025 Q3",
+     "value": 9246000000.0,
+     "periodStart": "2025-06-29",
+     "periodEnd": "2025-09-27",
+     "filedDate": "2026-11-04",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "d3d5a8f2-b186-473a-a9fc-3ce83cbd32c6"
+    },
+    {
+     "fiscalPeriod": "FY2025 Q4",
+     "value": 10270000000.0,
+     "periodStart": "2025-09-28",
+     "periodEnd": "2025-12-27",
+     "filedDate": "2026-02-04",
+     "form": null,
+     "isComparableAnnual": false,
+     "basis": "derived",
+     "documentId": null
+    },
+    {
+     "fiscalPeriod": "FY2026 Q1",
+     "value": 10253000000.0,
+     "periodStart": "2025-12-28",
+     "periodEnd": "2026-03-28",
+     "filedDate": "2026-05-06",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "b0750e9a-f554-417d-baf2-b2bd6f0f261f"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q2",
+     "value": 11536000000.0,
+     "periodStart": "2026-03-29",
+     "periodEnd": "2026-06-27",
+     "filedDate": "2026-08-05",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "5a3c90b6-cc0c-4963-994d-f5727d0b4079"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q3",
+     "value": 13377000000.0,
+     "periodStart": "2026-06-28",
+     "periodEnd": "2026-09-26",
+     "filedDate": "2026-11-04",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "d3d5a8f2-b186-473a-a9fc-3ce83cbd32c6"
+    }
+   ],
+   "annual": [
+    {
+     "fiscalPeriod": "FY2024",
+     "value": 25785000000.0,
+     "periodStart": "2023-12-31",
+     "periodEnd": "2024-12-28",
+     "filedDate": "2026-02-04",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "69fb42bd-2b69-4503-8ebb-f175f3bd6286"
+    },
+    {
+     "fiscalPeriod": "FY2025",
+     "value": 34639000000.0,
+     "periodStart": "2024-12-29",
+     "periodEnd": "2025-12-27",
+     "filedDate": "2026-02-04",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "69fb42bd-2b69-4503-8ebb-f175f3bd6286"
+    }
+   ]
+  }
+ },
+ "JPM": {
+  "eps-diluted": {
+   "ticker": "JPM",
+   "companyName": "Jpmorgan Chase & Co",
+   "concept": "eps-diluted",
+   "unit": "USD/shares",
+   "coverageEndDate": "2026-09-30",
+   "companyFactsThrough": "2026-09-30",
+   "coverageNote": null,
+   "quarterly": [
+    {
+     "fiscalPeriod": "FY2025 Q1",
+     "value": 5.07,
+     "splitBasis": "today",
+     "periodStart": "2025-01-01",
+     "periodEnd": "2025-03-31",
+     "filedDate": "2026-05-01",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "60eefdee-c7fc-47ec-b594-3f483e3ce549"
+    },
+    {
+     "fiscalPeriod": "FY2025 Q2",
+     "value": 5.24,
+     "splitBasis": "today",
+     "periodStart": "2025-04-01",
+     "periodEnd": "2025-06-30",
+     "filedDate": "2026-08-06",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "2454f97b-2180-4a8e-bb64-31f6c721d3f7"
+    },
+    {
+     "fiscalPeriod": "FY2025 Q3",
+     "value": 5.07,
+     "splitBasis": "today",
+     "periodStart": "2025-07-01",
+     "periodEnd": "2025-09-30",
+     "filedDate": "2026-11-03",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "d2b48e19-8040-4efd-b0ef-09d7ed2c5d3d"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q1",
+     "value": 5.94,
+     "splitBasis": "today",
+     "periodStart": "2026-01-01",
+     "periodEnd": "2026-03-31",
+     "filedDate": "2026-05-01",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "60eefdee-c7fc-47ec-b594-3f483e3ce549"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q2",
+     "value": 7.7,
+     "splitBasis": "today",
+     "periodStart": "2026-04-01",
+     "periodEnd": "2026-06-30",
+     "filedDate": "2026-08-06",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "2454f97b-2180-4a8e-bb64-31f6c721d3f7"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q3",
+     "value": 5.57,
+     "splitBasis": "today",
+     "periodStart": "2026-07-01",
+     "periodEnd": "2026-09-30",
+     "filedDate": "2026-11-03",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "d2b48e19-8040-4efd-b0ef-09d7ed2c5d3d"
+    }
+   ],
+   "annual": [
+    {
+     "fiscalPeriod": "FY2024",
+     "value": 19.75,
+     "splitBasis": "today",
+     "periodStart": "2024-01-01",
+     "periodEnd": "2024-12-31",
+     "filedDate": "2026-02-13",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "5bdbf4fd-c262-45e0-a91f-6576a3957ce1"
+    },
+    {
+     "fiscalPeriod": "FY2025",
+     "value": 20.02,
+     "splitBasis": "today",
+     "periodStart": "2025-01-01",
+     "periodEnd": "2025-12-31",
+     "filedDate": "2026-02-13",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "5bdbf4fd-c262-45e0-a91f-6576a3957ce1"
+    }
+   ]
+  },
+  "gross-profit": {
+   "error": {
+    "code": "not_found",
+    "message": "JPM has financial statements on file, but no 'gross-profit' series; this concept may not apply to its business model or reporting taxonomy. Fetch all reported lines in one request via /v1/stocks/JPM/financial-statements/income (or balance, cashflow).",
+    "status": 404
+   }
+  },
+  "inventory": {
+   "error": {
+    "code": "not_found",
+    "message": "JPM has financial statements on file, but no 'inventory' series; this concept may not apply to its business model or reporting taxonomy. Fetch all reported lines in one request via /v1/stocks/JPM/financial-statements/income (or balance, cashflow).",
+    "status": 404
+   }
+  },
+  "net-income": {
+   "ticker": "JPM",
+   "companyName": "Jpmorgan Chase & Co",
+   "concept": "net-income",
+   "unit": "USD",
+   "coverageEndDate": "2026-09-30",
+   "companyFactsThrough": "2026-09-30",
+   "coverageNote": null,
+   "quarterly": [
+    {
+     "fiscalPeriod": "FY2025 Q2",
+     "value": 14987000000.0,
+     "periodStart": "2025-04-01",
+     "periodEnd": "2025-06-30",
+     "filedDate": "2026-08-06",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "2454f97b-2180-4a8e-bb64-31f6c721d3f7"
+    },
+    {
+     "fiscalPeriod": "FY2025 Q3",
+     "value": 14393000000.0,
+     "periodStart": "2025-07-01",
+     "periodEnd": "2025-09-30",
+     "filedDate": "2026-11-03",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "d2b48e19-8040-4efd-b0ef-09d7ed2c5d3d"
+    },
+    {
+     "fiscalPeriod": "FY2025 Q4",
+     "value": 13025000000.0,
+     "periodStart": "2025-10-01",
+     "periodEnd": "2025-12-31",
+     "filedDate": "2026-02-13",
+     "form": null,
+     "isComparableAnnual": false,
+     "basis": "derived",
+     "documentId": null
+    },
+    {
+     "fiscalPeriod": "FY2026 Q1",
+     "value": 16494000000.0,
+     "periodStart": "2026-01-01",
+     "periodEnd": "2026-03-31",
+     "filedDate": "2026-05-01",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "60eefdee-c7fc-47ec-b594-3f483e3ce549"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q2",
+     "value": 21155000000.0,
+     "periodStart": "2026-04-01",
+     "periodEnd": "2026-06-30",
+     "filedDate": "2026-08-06",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "2454f97b-2180-4a8e-bb64-31f6c721d3f7"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q3",
+     "value": 15305000000.0,
+     "periodStart": "2026-07-01",
+     "periodEnd": "2026-09-30",
+     "filedDate": "2026-11-03",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "d2b48e19-8040-4efd-b0ef-09d7ed2c5d3d"
+    }
+   ],
+   "annual": [
+    {
+     "fiscalPeriod": "FY2024",
+     "value": 58471000000.0,
+     "periodStart": "2024-01-01",
+     "periodEnd": "2024-12-31",
+     "filedDate": "2026-02-13",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "5bdbf4fd-c262-45e0-a91f-6576a3957ce1"
+    },
+    {
+     "fiscalPeriod": "FY2025",
+     "value": 57048000000.0,
+     "periodStart": "2025-01-01",
+     "periodEnd": "2025-12-31",
+     "filedDate": "2026-02-13",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "5bdbf4fd-c262-45e0-a91f-6576a3957ce1"
+    }
+   ]
+  },
+  "operating-income": {
+   "error": {
+    "code": "not_found",
+    "message": "JPM has financial statements on file, but no 'operating-income' series; this concept may not apply to its business model or reporting taxonomy. Fetch all reported lines in one request via /v1/stocks/JPM/financial-statements/income (or balance, cashflow).",
+    "status": 404
+   }
+  },
+  "revenue": {
+   "ticker": "JPM",
+   "companyName": "Jpmorgan Chase & Co",
+   "concept": "revenue",
+   "unit": "USD",
+   "coverageEndDate": "2026-09-30",
+   "companyFactsThrough": "2026-09-30",
+   "coverageNote": null,
+   "quarterly": [
+    {
+     "fiscalPeriod": "FY2025 Q2",
+     "value": 44912000000.0,
+     "periodStart": "2025-04-01",
+     "periodEnd": "2025-06-30",
+     "filedDate": "2026-08-06",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "2454f97b-2180-4a8e-bb64-31f6c721d3f7"
+    },
+    {
+     "fiscalPeriod": "FY2025 Q3",
+     "value": 46427000000.0,
+     "periodStart": "2025-07-01",
+     "periodEnd": "2025-09-30",
+     "filedDate": "2026-11-03",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "d2b48e19-8040-4efd-b0ef-09d7ed2c5d3d"
+    },
+    {
+     "fiscalPeriod": "FY2025 Q4",
+     "value": 45798000000.0,
+     "periodStart": "2025-10-01",
+     "periodEnd": "2025-12-31",
+     "filedDate": "2026-02-13",
+     "form": null,
+     "isComparableAnnual": false,
+     "basis": "derived",
+     "documentId": null
+    },
+    {
+     "fiscalPeriod": "FY2026 Q1",
+     "value": 49836000000.0,
+     "periodStart": "2026-01-01",
+     "periodEnd": "2026-03-31",
+     "filedDate": "2026-05-01",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "60eefdee-c7fc-47ec-b594-3f483e3ce549"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q2",
+     "value": 57347000000.0,
+     "periodStart": "2026-04-01",
+     "periodEnd": "2026-06-30",
+     "filedDate": "2026-08-06",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "2454f97b-2180-4a8e-bb64-31f6c721d3f7"
+    },
+    {
+     "fiscalPeriod": "FY2026 Q3",
+     "value": 50172000000.0,
+     "periodStart": "2026-07-01",
+     "periodEnd": "2026-09-30",
+     "filedDate": "2026-11-03",
+     "form": "10-Q",
+     "isComparableAnnual": false,
+     "documentId": "d2b48e19-8040-4efd-b0ef-09d7ed2c5d3d"
+    }
+   ],
+   "annual": [
+    {
+     "fiscalPeriod": "FY2024",
+     "value": 177556000000.0,
+     "periodStart": "2024-01-01",
+     "periodEnd": "2024-12-31",
+     "filedDate": "2026-02-13",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "5bdbf4fd-c262-45e0-a91f-6576a3957ce1"
+    },
+    {
+     "fiscalPeriod": "FY2025",
+     "value": 182447000000.0,
+     "periodStart": "2025-01-01",
+     "periodEnd": "2025-12-31",
+     "filedDate": "2026-02-13",
+     "form": "10-K",
+     "isComparableAnnual": true,
+     "documentId": "5bdbf4fd-c262-45e0-a91f-6576a3957ce1"
+    }
+   ]
+  }
+ }
+}

@@ -16,15 +16,13 @@ from datetime import datetime
 import numpy as np
 import pandas as pd
 
+from src.settings import DEFAULTS, Settings
+
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
-
-# Relative strength needed to pass Trend Template criterion 8: the 20-day slope of the
-# stock/SPY ratio, in percent per day. Stands in for Minervini's RS rank of 70 or more.
-MIN_RS_SLOPE = 0.15
 
 
 def calculate_sma(prices: pd.Series, period: int) -> pd.Series:
@@ -453,7 +451,8 @@ def validate_minervini_trend_template(
     current_price: float,
     phase_info: Dict,
     sma_200_series: pd.Series,
-    rs_slope: Optional[float] = None
+    rs_slope: Optional[float] = None,
+    settings: Settings = DEFAULTS
 ) -> Dict[str, any]:
     """Validate Minervini Trend Template (SEPA - Specific Entry Point Analysis).
 
@@ -468,19 +467,22 @@ def validate_minervini_trend_template(
     5. Price > 50 SMA
     6. Price at least 30% above 52-week low
     7. Price within 25% of 52-week high (the closer the better)
-    8. RS Rating 70+ (IBD-style, we use an RS slope of MIN_RS_SLOPE or more as proxy)
+    8. RS Rating 70+ (IBD-style, we use settings.min_rs_slope as proxy)
 
     Args:
         current_price: Current stock price
         phase_info: Phase classification dict (must include sma_50, sma_150, sma_200, etc.)
         sma_200_series: Full 200 SMA series for slope calculation
-        rs_slope: 20-day slope of relative strength vs SPY. Missing fails criterion 8.
+        rs_slope: 20-day slope of relative strength vs SPY, in percent per day.
+            Missing fails criterion 8.
+        settings: Scan limits
 
     Returns:
         Dict with:
         - passes_template: bool
         - criteria_passed: int (0-8)
         - criteria_details: Dict of each criterion
+        - checks: List of all 8 with the value found, the limit and pass or fail
         - template_score: int (0-100)
     """
     sma_50 = phase_info.get('sma_50', 0)
@@ -559,7 +561,7 @@ def validate_minervini_trend_template(
         passed_count += 1
 
     # Criterion 8: Relative strength vs SPY. None and NaN both fail.
-    c8 = rs_slope is not None and bool(rs_slope >= MIN_RS_SLOPE)
+    c8 = rs_slope is not None and bool(rs_slope >= settings.min_rs_slope)
     criteria['relative_strength'] = c8
     if c8:
         passed_count += 1
@@ -567,15 +569,32 @@ def validate_minervini_trend_template(
     # Template score (0-100)
     template_score = int((passed_count / 8) * 100)
 
-    # Passes template if 7 or 8 criteria met (Minervini uses strict standards)
-    passes_template = passed_count >= 7
+    passes_template = passed_count >= settings.min_criteria
+
+    sma_200_month_ago = (
+        round(sma_200_series.iloc[-20], 2) if len(sma_200_series) >= 20 else None
+    )
+    checks = [
+        {'rule': rule, 'value': value, 'limit': limit, 'passed': bool(passed)}
+        for rule, value, limit, passed in [
+            ('Price above the 150 and 200 SMA', current_price, max(sma_150, sma_200), c1),
+            ('150 SMA above the 200 SMA', sma_150, sma_200, c2),
+            ('200 SMA above its level a month ago', sma_200, sma_200_month_ago, c3),
+            ('50 SMA above the 150 SMA', sma_50, sma_150, c4),
+            ('Price above the 50 SMA', current_price, sma_50, c5),
+            ('Percent above the 52-week low, at least', criteria['distance_from_52w_low_pct'], 30, c6),
+            ('Percent below the 52-week high, at most', criteria['distance_from_52w_high_pct'], 25, c7),
+            ('Relative strength slope, at least', rs_slope, settings.min_rs_slope, c8),
+        ]
+    ]
 
     return {
         'passes_template': passes_template,
         'criteria_passed': passed_count,
         'criteria_total': 8,
         'template_score': template_score,
-        'criteria_details': criteria
+        'criteria_details': criteria,
+        'checks': checks
     }
 
 

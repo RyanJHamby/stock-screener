@@ -1,0 +1,49 @@
+name: Track record
+
+# Scores past buy picks on real prices. The result goes to the run's summary page and
+# an artifact; nothing is committed or published.
+
+on:
+  schedule:
+    - cron: '0 14 * * 6'  # Saturday, after the week's last close
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0  # scoring versions come from git history
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Score past picks
+        run: python scripts/score_track_record.py --out track_record
+
+      - name: Show the summary
+        run: cat track_record/summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the summary and every pick
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: track-record
+          path: track_record/
+          if-no-files-found: error
+          retention-days: 90
