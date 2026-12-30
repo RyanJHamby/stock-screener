@@ -1,5 +1,10 @@
 # Stock Screener Changelog
 
+## 2026-12-30 - Check a trade before you make it
+
+- `stock-signals check` and the `check_trade` tool say whether tested evidence supports a buy or sell, and what it would do to your account. Holdings can come from a broker's CSV.
+- `today` says when there is nothing to do, and that untested signals are not a reason to buy.
+
 ## 2026-12-30 - FMP works again
 
 - `--use-fmp` now reaches FMP during a scan, highest scores first, and uses FMP's current API. It never did before. Not yet tried with a live key.

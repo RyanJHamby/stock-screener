@@ -206,7 +206,11 @@ async def test_agents_can_call_the_tools(path, anyio_backend):
 
     async with Client(build_server(path)) as client:
         tools = (await client.list_tools()).tools
-        assert {tool.name for tool in tools} == {"daily_brief", "explain_stock"}
+        assert {tool.name for tool in tools} == {
+            "check_trade",
+            "daily_brief",
+            "explain_stock",
+        }
         assert all(tool.annotations.read_only_hint for tool in tools)
 
         result = await client.call_tool("daily_brief", {"holdings": ["BAD"]})
