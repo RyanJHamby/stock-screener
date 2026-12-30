@@ -1,5 +1,10 @@
 # Stock Screener Changelog
 
+## 2026-12-30 - Provider data is no longer published
+
+- `data/fundamentals_cache/` and `data/cache/` are out of the repository, because Yahoo's terms do not allow sharing its data. The daily workflow keeps the files in the GitHub Actions cache instead.
+- `--git-storage` works as before, including locally. The first scan without saved files takes longer.
+
 ## 2026-12-30 - Bring your own data
 
 - The stock list, prices and fundamentals can each come from another source: your own CSV files, Alpaca prices, or no fundamentals. See docs/DATA_SOURCES.md. The defaults are unchanged.

@@ -58,7 +58,7 @@ Run the tests with `pytest tests/ --ignore=tests/test_email_full.py`.
 ```mermaid
 graph LR
     U[Universe<br/>NASDAQ and NYSE] --> P[Prices<br/>1 year daily]
-    P --> F[Fundamentals<br/>Git-stored cache]
+    P --> F[Fundamentals<br/>saved between scans]
     F --> C[Phase classifier]
     F --> R[Relative strength vs SPY]
     F --> Q[Fundamental score]

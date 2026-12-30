@@ -36,10 +36,8 @@ logs/
 htmlcov/
 .pytest_cache/
 
-# Data (keep cache and scan archives)
+# Data (keep scan archives; never publish provider data such as the caches)
 data/*
-!data/fundamentals_cache/
-!data/fundamentals_cache/**
 !data/daily_scans/
 !data/daily_scans/**
 !data/position_reports/

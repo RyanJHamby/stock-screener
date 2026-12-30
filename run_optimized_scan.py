@@ -316,7 +316,7 @@ def main():
     fundamentals_source = parser.add_mutually_exclusive_group()
     fundamentals_source.add_argument('--use-fmp', action='store_true', help='Use FMP for enhanced fundamentals on buy signals')
     fundamentals_source.add_argument('--use-equibles', action='store_true', help='Use 10-Q and 10-K figures from Equibles in buy signal snapshots')
-    parser.add_argument('--git-storage', action='store_true', help='Use Git-based storage for fundamentals (recommended)')
+    parser.add_argument('--git-storage', action='store_true', help='Save fundamentals in data/fundamentals_cache and reuse them (recommended)')
 
     args = parser.parse_args()
 
@@ -379,7 +379,7 @@ def main():
         )
 
         if args.git_storage:
-            logger.info("Git-based fundamental storage enabled")
+            logger.info("Saving fundamentals in data/fundamentals_cache")
 
         if args.clear_progress:
             processor.clear_progress()
