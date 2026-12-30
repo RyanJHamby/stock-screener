@@ -47,3 +47,13 @@ edge is not statistically established, and the docs must say so.
 
 **Independent check.** Kenneth French's US portfolios (CRSP data, which includes delisted stocks):
 large-company winners against the whole market, over the same two periods and since 1927.
+
+## Second question: profitable companies
+
+Written after the first results and before this run. The long-hold screener in
+`stock-screener-long-hold` favors companies with high returns on capital. It has never been
+backtested, and Yahoo has no point-in-time fundamentals to do it with. Kenneth French's portfolios of
+large companies with high operating profitability test the central idea, with delisted stocks included.
+
+It is worth building only if large, highly profitable companies beat the whole market in both
+periods, 2005 to 2015 and 2016 to today. These portfolios have no trading costs, so this is a low bar.

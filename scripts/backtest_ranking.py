@@ -18,9 +18,9 @@ import pandas as pd
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from src.index_members import listed, page_tables, tidy  # noqa: E402
 from src.ranking import KEEP_RANK, TOP_N, YEAR, rank_stocks, select, volatility  # noqa: E402
 
-PAGE = "List of S&P 500 companies"
 FRENCH = (
     "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/{}_CSV.zip"
 )
@@ -32,35 +32,10 @@ CANDIDATES = ("mom", "mom_adj", "mom_adj_buffer", "mom_adj_trend", "lowvol", "mo
 REFERENCES = ("equal", "template")
 
 
-def get(url, params=None):
-    response = requests.get(url, params=params, timeout=60, headers={"User-Agent": "Mozilla/5.0 (backtest)"})
+def get(url):
+    response = requests.get(url, timeout=60, headers={"User-Agent": "Mozilla/5.0 (backtest)"})
     response.raise_for_status()
     return response
-
-
-def wikipedia_page(day):
-    """The page's tables as they stood at the end of `day`."""
-    query = {
-        "action": "query", "prop": "revisions", "titles": PAGE, "rvlimit": 1, "rvdir": "older",
-        "rvstart": f"{day:%Y-%m-%d}T23:59:59Z", "rvprop": "ids", "format": "json", "formatversion": 2,
-    }
-    found = get("https://en.wikipedia.org/w/api.php", params=query).json()["query"]["pages"][0]
-    revision = found["revisions"][0]["revid"]
-    html = get("https://en.wikipedia.org/w/index.php", params={"title": PAGE, "oldid": revision}).text
-    return pd.read_html(io.StringIO(html))
-
-
-def tidy(ticker):
-    return str(ticker).strip().replace(".", "-") if pd.notna(ticker) else None
-
-
-def listed(tables):
-    """Tickers in the page's table of members."""
-    for table in tables:
-        column = next((c for c in table.columns if str(c) in ("Symbol", "Ticker symbol", "Ticker")), None)
-        if column is not None and len(table) > 400:
-            return {tidy(t) for t in table[column]}
-    raise ValueError("no table of members")
 
 
 def listed_changes(tables):
@@ -84,7 +59,7 @@ def fetch_membership(ends):
     """
     members, ends = {}, sorted(ends, reverse=True)
     for i, day in enumerate(ends):
-        tables = wikipedia_page(day)
+        tables = page_tables(day)
         members[day], changes = listed(tables), listed_changes(tables)
         if changes:
             break
@@ -93,7 +68,7 @@ def fetch_membership(ends):
         members[older] = members_on(older, members[day], changes)
     for check in ends[i + 12 :: 24]:  # compare with the page as it stood back then
         try:
-            seen = listed(wikipedia_page(check))
+            seen = listed(page_tables(check))
             print(f"check {check.date()}: {len(members[check])} rebuilt, {len(seen)} on the page, "
                   f"{len(members[check] & seen)} in both")
         except (ValueError, KeyError) as error:
@@ -213,7 +188,7 @@ def measure(returns, spy):
 
 
 def french_check():
-    """Large-company winners against the market, monthly, value weighted."""
+    """Large winners and large profitable companies against the market, value weighted."""
 
     def monthly(name):
         archive = zipfile.ZipFile(io.BytesIO(get(FRENCH.format(name)).content))
@@ -229,17 +204,21 @@ def french_check():
         return pd.DataFrame(rows, index=header).T.replace([-99.99, -999], np.nan) / 100
 
     factors = monthly("F-F_Research_Data_Factors")
-    winners = monthly("6_Portfolios_ME_Prior_12_2")
-    name = [c for c in winners.columns if c.upper().startswith("BIG") and "HI" in c.upper()]
-    both = pd.DataFrame({"winners": winners[name[0]], "market": factors["Mkt-RF"] + factors["RF"]}).dropna()
-    out = {"columns": list(winners.columns)}
+    both = pd.DataFrame({"market": factors["Mkt-RF"] + factors["RF"]})
+    for label, name in {"winners": "6_Portfolios_ME_Prior_12_2", "profitable": "6_Portfolios_ME_OP_2x3"}.items():
+        table = monthly(name)
+        both[label] = table[next(c for c in table if c.upper().startswith("BIG HI"))]
+    out = {}
     for label, (start, end) in {
-        "since_1927": ("1927-01", "2100-01"), "development": ("2005-01", "2015-12"), "held_out": ("2016-01", "2100-01"),
+        "full": ("1900-01", "2100-01"), "development": ("2005-01", "2015-12"), "held_out": ("2016-01", "2100-01"),
     }.items():
-        part = both.loc[start:end]
-        out[label] = {c: float((1 + part[c]).prod() ** (12 / len(part)) - 1) for c in part} | {
-            "through": str(part.index[-1])
-        }
+        for name in ("winners", "profitable"):
+            part = both.loc[start:end, [name, "market"]].dropna()
+            yearly = (1 + part).prod() ** (12 / len(part)) - 1
+            out.setdefault(name, {})[label] = {
+                "annual_return": float(yearly[name]), "market": float(yearly["market"]),
+                "from": str(part.index[0]), "through": str(part.index[-1]),
+            }
     return out
 
 

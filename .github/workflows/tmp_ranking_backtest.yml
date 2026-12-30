@@ -18,5 +18,5 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: pip install -q -r requirements.txt lxml
-      - run: python scripts/backtest_ranking.py
-# run 2
+      - run: |
+          PYTHONPATH=. python -c "import json; from scripts.backtest_ranking import french_check; print('RESULTS ' + json.dumps(french_check()))"
