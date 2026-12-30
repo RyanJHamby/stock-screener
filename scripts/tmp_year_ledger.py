@@ -47,6 +47,29 @@ def published():
     chosen, _ = tr.reports_by_entry(reports, days)
     print("published prices", len(prices), "of", len(tickers))
 
+    ready = {}
+
+    def usable(day, report):
+        """Ranked buys that could be bought at this open. The same for every replay, so kept."""
+        if day in ready:
+            return ready[day]
+        found = []
+        for p in report.picks:
+            b = prices.get(p["ticker"])
+            if not p["stop"] or b is None or day not in b.index:
+                continue
+            seen = tr.price_session(report.generated, days)
+            later = b["Stock Splits"][(b.index > seen) & (b["Stock Splits"] > 0)]
+            ratio = later.prod() if len(later) else 1.0
+            near = b.loc[:seen].tail(2)
+            if p["price"] and len(near) and not near["Low"].min() * .7 <= p["price"] / ratio <= near["High"].max() * 1.3:
+                continue
+            if b.at[day, "Open"] <= p["stop"] / ratio:
+                continue  # already under its stop at the open
+            found.append((p["ticker"], p, p["stop"] / ratio))
+        ready[day] = found
+        return found
+
     def play(seed=None, top=50, places=5):
         rng = np.random.default_rng(seed) if seed is not None else None
         cash, held, log, values = CASH, {}, [], []
@@ -72,21 +95,7 @@ def published():
                 if report and k in sells[report.name]:
                     close_out(k, b.at[day, "Open"], "scan listed it as a sell")
             if report and len(held) < places:
-                choices = []
-                for p in report.picks[:top]:
-                    k = p["ticker"]
-                    b = prices.get(k)
-                    if k in held or not p["stop"] or b is None or day not in b.index:
-                        continue
-                    seen = tr.price_session(report.generated, days)
-                    later = b["Stock Splits"][(b.index > seen) & (b["Stock Splits"] > 0)]
-                    ratio = later.prod() if len(later) else 1.0
-                    near = b.loc[:seen].tail(2)
-                    if p["price"] and len(near) and not near["Low"].min() * .7 <= p["price"] / ratio <= near["High"].max() * 1.3:
-                        continue
-                    if b.at[day, "Open"] <= p["stop"] / ratio:
-                        continue  # already under its stop at the open
-                    choices.append((k, p, p["stop"] / ratio))
+                choices = [c for c in usable(day, report) if c[0] not in held and c[1]['rank'] <= top]
                 if rng is not None:
                     choices = [choices[i] for i in rng.permutation(len(choices))]
                 for k, p, stop in choices[: places - len(held)]:
@@ -237,11 +246,4 @@ def basket():
                     "voo": {iso(d): CASH * v / voo.iloc[0] for d, v in voo.items()}})
 
 
-failed = False
-for job in (published, swing, basket):
-    try:
-        job()
-    except Exception:
-        traceback.print_exc()
-        failed = True
-sys.exit(failed)
+{"published": published, "swing": swing, "basket": basket}[sys.argv[1]]()

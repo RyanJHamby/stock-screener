@@ -6,6 +6,10 @@ permissions:
   contents: read
 jobs:
   run:
+    strategy:
+      fail-fast: false
+      matrix:
+        method: [published, swing, basket]
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -19,4 +23,4 @@ jobs:
       - run: pip install -q -r requirements.txt
       - env:
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
-        run: python scripts/tmp_year_ledger.py
+        run: python scripts/tmp_year_ledger.py ${{ matrix.method }}
