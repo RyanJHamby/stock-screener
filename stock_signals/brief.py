@@ -2,6 +2,7 @@
 
 import json
 import os
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -42,6 +43,14 @@ def load_scan(source: Optional[str] = None) -> Dict:
                 scan = json.load(response)
         else:
             scan = json.loads(Path(source).read_text(encoding="utf-8"))
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            raise ScanError(f"can't read the scan at {source}: {e}") from e
+        raise ScanError(
+            f"no scan has been saved yet at {source}. Scans run on weekdays and "
+            "are usually saved by the evening, New York time. Try again then, or "
+            "check the address if you set your own."
+        ) from e
     except (OSError, ValueError) as e:
         raise ScanError(f"can't read the scan at {source}: {e}") from e
     version = scan.get("schema_version") if isinstance(scan, dict) else None

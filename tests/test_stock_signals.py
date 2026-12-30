@@ -1,6 +1,7 @@
 """Tests for the daily check command and its MCP server. None use the network."""
 
 import json
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -159,6 +160,17 @@ def test_unreadable_scans_are_explained(tmp_path):
         load_scan(str(newer))
     with pytest.raises(ScanError, match="can't read"):
         load_scan(str(tmp_path / "missing.json"))
+
+
+def test_no_saved_scan_yet_is_explained(monkeypatch, capsys):
+    def missing(request, timeout):
+        raise urllib.error.HTTPError(request.full_url, 404, "Not Found", {}, None)
+
+    monkeypatch.setattr(urllib.request, "urlopen", missing)
+    assert main(["today"]) == 1
+    message = capsys.readouterr().err
+    assert "no scan has been saved yet" in message
+    assert "404" not in message
 
 
 def test_command_reads_a_holdings_file(path, tmp_path, capsys):
