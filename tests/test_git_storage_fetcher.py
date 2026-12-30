@@ -181,14 +181,9 @@ def main():
     print()
     print("Summary:")
     print("  ✓ Price data always fresh (no caching)")
-    print("  ✓ Fundamental data stored in Git (90+ day persistence)")
+    print("  ✓ Fundamental data saved between scans")
     print("  ✓ Earnings-aware refresh (7-90 day cycles)")
     print("  ✓ Works in GitHub Actions (no external storage)")
-    print()
-    print("Next steps:")
-    print("  1. Commit fundamental cache: git add data/fundamentals_cache")
-    print("  2. Push to repository: git commit && git push")
-    print("  3. Deploy GitHub Actions workflow")
     print()
 
 

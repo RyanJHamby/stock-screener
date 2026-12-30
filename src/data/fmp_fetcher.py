@@ -6,8 +6,8 @@ FMP provides comprehensive financial data including:
 - Cash flow statements
 - Ratios and metrics
 
-Free tier: 250 requests/day
-Get free API key: https://site.financialmodelingprep.com/
+Uses FMP's current API (/stable). The free plan has 250 requests a day, two per
+stock here, and covers 87 symbols. Setup guide: docs/SETUP_FMP.md
 """
 
 import logging
@@ -18,8 +18,11 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Dict, List, Optional
 
+import pandas as pd
 import requests
 from dotenv import load_dotenv
+
+from src.data.quarters import summarize_quarters
 
 # Load environment variables
 load_dotenv()
@@ -29,6 +32,50 @@ logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
+
+# The free plan returns at most 5 periods, just enough for a year-ago quarter.
+QUARTERS = 5
+
+
+class FMPKeyError(Exception):
+    """FMP refused the key or its request limit, so more requests won't help."""
+
+
+def _ratios(row: Dict) -> Dict:
+    """Margins of one income statement, as shares of revenue."""
+    revenue = row.get('revenue')
+    if not revenue:
+        return {}
+    pairs = {
+        'grossProfitRatio': 'grossProfit',
+        'operatingIncomeRatio': 'operatingIncome',
+        'netIncomeRatio': 'netIncome',
+    }
+    return {k: row[v] / revenue for k, v in pairs.items() if row.get(v) is not None}
+
+
+def summarize_fmp(data: Dict) -> Dict:
+    """Turn FMP's statements into the dict that the scan scores."""
+    inventory = {row['date']: row.get('inventory') for row in data['balance_sheet']}
+    rows = [
+        {
+            'revenue': row.get('revenue'),
+            'eps': row.get('eps'),
+            'gross_profit': row.get('grossProfit'),
+            # FMP writes 0 when a company reports no inventory.
+            'inventory': inventory.get(row['date']) or None,
+        }
+        for row in data['income_statement']
+    ]
+    dates = pd.to_datetime([row['date'] for row in data['income_statement']])
+    result = summarize_quarters(data['ticker'], pd.DataFrame(rows, dates, dtype=float), 'fmp')
+    for name in ('net', 'operating'):
+        ratios = [row.get(f'{name}IncomeRatio') for row in data['income_statement'][:2]]
+        if ratios and ratios[0] is not None:
+            result[f'{name}_margin'] = round(ratios[0] * 100, 2)
+            if len(ratios) > 1 and ratios[1] is not None:
+                result[f'{name}_margin_change'] = round((ratios[0] - ratios[1]) * 100, 2)
+    return result
 
 
 class FMPFetcher:
@@ -49,9 +96,12 @@ class FMPFetcher:
                 "Get free key at: https://site.financialmodelingprep.com/developer/docs"
             )
 
-        self.base_url = "https://financialmodelingprep.com/api/v3"
+        self.base_url = "https://financialmodelingprep.com/stable"
         self.cache_dir = Path(cache_dir) / "fmp"
         self.cache_dir.mkdir(parents=True, exist_ok=True)
+
+        self.requests_used = 0
+        self.stopped = False  # set once FMP refuses the key or its limit
 
         # Bandwidth tracking (30-day limit: 20 GB)
         self.bandwidth_used = 0
@@ -116,204 +166,85 @@ class FMPFetcher:
 
         return False
 
-    def _fetch(self, endpoint: str, params: Dict = None) -> Optional[Dict]:
-        """Fetch from FMP API with rate limiting.
+    def _request(self, endpoint: str, params: Dict) -> List[Dict]:
+        """Ask FMP for one statement, newest period first. Raises if refused.
 
-        Args:
-            endpoint: API endpoint
-            params: Query parameters
-
-        Returns:
-            JSON response or None
+        A stock that FMP doesn't know, or that the plan leaves out, is empty.
         """
         if not self.api_key:
-            logger.error("Cannot fetch without API key")
-            return None
+            raise FMPKeyError("no FMP_API_KEY")
+        if self.stopped:
+            raise FMPKeyError("FMP refused an earlier request")
 
-        try:
-            # Add API key to params
-            params = params or {}
-            params['apikey'] = self.api_key
+        time.sleep(0.1)  # 10 requests/second max
+        self.requests_used += 1
+        # The key goes in a header, so that errors and logs never show it.
+        response = requests.get(
+            f"{self.base_url}/{endpoint}",
+            params=params,
+            headers={"apikey": self.api_key},
+            timeout=10,
+        )
+        self.bandwidth_used += len(response.content)
+        if response.status_code in (401, 403, 429):
+            self.stopped = True
+            raise FMPKeyError(f"FMP refused the key or its limit (HTTP {response.status_code})")
+        if response.status_code == 402:
+            logger.info(f"FMP plan does not include {endpoint} for {params['symbol']}")
+            return []
+        response.raise_for_status()
+        rows = response.json()
+        if isinstance(rows, dict):
+            raise ValueError(rows.get("Error Message") or "unexpected FMP response")
+        return rows
 
-            url = f"{self.base_url}/{endpoint}"
-
-            # Rate limiting - be respectful
-            time.sleep(0.1)  # 10 requests/second max
-
-            response = requests.get(url, params=params, timeout=10)
-            response.raise_for_status()
-
-            # Track bandwidth usage
-            response_size = len(response.content)
-            self.bandwidth_used += response_size
-
-            # Check bandwidth limit
-            if self.bandwidth_used > self.bandwidth_limit:
-                logger.warning(
-                    f"FMP bandwidth limit exceeded! "
-                    f"Used: {self.bandwidth_used / 1024 / 1024:.1f} MB / "
-                    f"{self.bandwidth_limit / 1024 / 1024 / 1024:.1f} GB"
-                )
-
-            data = response.json()
-
-            # Check for error in response
-            if isinstance(data, dict) and 'Error Message' in data:
-                logger.error(f"FMP API error: {data['Error Message']}")
-                return None
-
-            return data
-
-        except requests.exceptions.RequestException as e:
-            logger.error(f"Error fetching from FMP: {e}")
-            return None
-
-    def fetch_income_statement(self, ticker: str, quarterly: bool = True, limit: int = 8) -> List[Dict]:
-        """Fetch income statement data.
-
-        Args:
-            ticker: Stock ticker
-            quarterly: True for quarterly, False for annual
-            limit: Number of periods to fetch
-
-        Returns:
-            List of income statement periods
-        """
-        cache_key = f"income_{'q' if quarterly else 'a'}"
-        cache_path = self._get_cache_path(ticker, cache_key)
-
-        # Check cache
+    def _statement(
+        self, name: str, endpoint: str, ticker: str, quarterly: bool, limit: int
+    ) -> List[Dict]:
+        """One statement from the cache or from FMP. Raises if FMP refuses."""
+        cache_path = self._get_cache_path(ticker, f"{name}_{'q' if quarterly else 'a'}")
         if self._is_cache_valid(cache_path):
             with open(cache_path, 'rb') as f:
                 return pickle.load(f)
 
-        # Fetch from API
         period = "quarter" if quarterly else "annual"
-        endpoint = f"income-statement/{ticker}"
-        params = {'period': period, 'limit': limit}
-
-        data = self._fetch(endpoint, params)
-
-        if data:
-            # Cache result
+        rows = self._request(endpoint, {'symbol': ticker, 'period': period, 'limit': limit})
+        if rows:
             with open(cache_path, 'wb') as f:
-                pickle.dump(data, f)
+                pickle.dump(rows, f)
+        return rows
 
-        return data or []
+    def fetch_income_statement(self, ticker: str, quarterly: bool = True, limit: int = QUARTERS) -> List[Dict]:
+        """Income statements, newest first, with margins added as ratios of revenue."""
+        rows = self._statement("income", "income-statement", ticker, quarterly, limit)
+        # The current API no longer sends the ratios.
+        return [{**row, **_ratios(row)} for row in rows]
 
-    def fetch_balance_sheet(self, ticker: str, quarterly: bool = True, limit: int = 8) -> List[Dict]:
-        """Fetch balance sheet data.
+    def fetch_balance_sheet(self, ticker: str, quarterly: bool = True, limit: int = QUARTERS) -> List[Dict]:
+        """Balance sheets, newest first."""
+        return self._statement("balance", "balance-sheet-statement", ticker, quarterly, limit)
 
-        Args:
-            ticker: Stock ticker
-            quarterly: True for quarterly, False for annual
-            limit: Number of periods to fetch
+    def fetch_cash_flow(self, ticker: str, quarterly: bool = True, limit: int = QUARTERS) -> List[Dict]:
+        """Cash flow statements, newest first."""
+        return self._statement("cashflow", "cash-flow-statement", ticker, quarterly, limit)
 
-        Returns:
-            List of balance sheet periods
-        """
-        cache_key = f"balance_{'q' if quarterly else 'a'}"
-        cache_path = self._get_cache_path(ticker, cache_key)
-
-        # Check cache
-        if self._is_cache_valid(cache_path):
-            with open(cache_path, 'rb') as f:
-                return pickle.load(f)
-
-        # Fetch from API
-        period = "quarter" if quarterly else "annual"
-        endpoint = f"balance-sheet-statement/{ticker}"
-        params = {'period': period, 'limit': limit}
-
-        data = self._fetch(endpoint, params)
-
-        if data:
-            # Cache result
-            with open(cache_path, 'wb') as f:
-                pickle.dump(data, f)
-
-        return data or []
-
-    def fetch_cash_flow(self, ticker: str, quarterly: bool = True, limit: int = 8) -> List[Dict]:
-        """Fetch cash flow statement data.
-
-        Args:
-            ticker: Stock ticker
-            quarterly: True for quarterly, False for annual
-            limit: Number of periods to fetch
-
-        Returns:
-            List of cash flow periods
-        """
-        cache_key = f"cashflow_{'q' if quarterly else 'a'}"
-        cache_path = self._get_cache_path(ticker, cache_key)
-
-        # Check cache
-        if self._is_cache_valid(cache_path):
-            with open(cache_path, 'rb') as f:
-                return pickle.load(f)
-
-        # Fetch from API
-        period = "quarter" if quarterly else "annual"
-        endpoint = f"cash-flow-statement/{ticker}"
-        params = {'period': period, 'limit': limit}
-
-        data = self._fetch(endpoint, params)
-
-        if data:
-            # Cache result
-            with open(cache_path, 'wb') as f:
-                pickle.dump(data, f)
-
-        return data or []
-
-    def fetch_key_metrics(self, ticker: str, quarterly: bool = True, limit: int = 8) -> List[Dict]:
-        """Fetch key financial metrics and ratios.
-
-        Args:
-            ticker: Stock ticker
-            quarterly: True for quarterly, False for annual
-            limit: Number of periods to fetch
-
-        Returns:
-            List of metric periods
-        """
-        cache_key = f"metrics_{'q' if quarterly else 'a'}"
-        cache_path = self._get_cache_path(ticker, cache_key)
-
-        # Check cache
-        if self._is_cache_valid(cache_path):
-            with open(cache_path, 'rb') as f:
-                return pickle.load(f)
-
-        # Fetch from API
-        period = "quarter" if quarterly else "annual"
-        endpoint = f"key-metrics/{ticker}"
-        params = {'period': period, 'limit': limit}
-
-        data = self._fetch(endpoint, params)
-
-        if data:
-            # Cache result
-            with open(cache_path, 'wb') as f:
-                pickle.dump(data, f)
-
-        return data or []
+    def fetch_key_metrics(self, ticker: str, quarterly: bool = True, limit: int = QUARTERS) -> List[Dict]:
+        """Key metrics, newest first. Quarterly ones need a paid plan."""
+        return self._statement("metrics", "key-metrics", ticker, quarterly, limit)
 
     def fetch_comprehensive_fundamentals(self, ticker: str) -> Dict:
         """Fetch comprehensive quarterly fundamentals.
 
         Returns:
-            Dict with income statements, balance sheets, cash flow, and metrics
+            Dict with income statements and balance sheets, two requests per stock
         """
         logger.info(f"Fetching comprehensive fundamentals for {ticker}")
 
+        income = self.fetch_income_statement(ticker)
         return {
             'ticker': ticker,
-            'income_statement': self.fetch_income_statement(ticker, quarterly=True, limit=8),
-            'balance_sheet': self.fetch_balance_sheet(ticker, quarterly=True, limit=8),
-            'cash_flow': self.fetch_cash_flow(ticker, quarterly=True, limit=8),
-            'key_metrics': self.fetch_key_metrics(ticker, quarterly=True, limit=8),
+            'income_statement': income,
+            'balance_sheet': self.fetch_balance_sheet(ticker) if income else [],
             'fetch_date': datetime.now().isoformat()
         }
 
@@ -347,6 +278,10 @@ class FMPFetcher:
         prev_income = data['income_statement'][1] if len(data.get('income_statement', [])) > 1 else {}
         prev_balance = data['balance_sheet'][1] if len(data.get('balance_sheet', [])) > 1 else {}
 
+        snapshot.append(f"Quarter ended {income.get('date')} [FMP]")
+        currency = income.get('reportedCurrency') or 'USD'
+        money = '$' if currency == 'USD' else f'{currency} '
+
         # Revenue analysis
         revenue = income.get('revenue', 0)
         prev_revenue = prev_income.get('revenue', 0)
@@ -354,13 +289,13 @@ class FMPFetcher:
         if revenue and prev_revenue:
             rev_change = ((revenue - prev_revenue) / prev_revenue * 100)
             if rev_change > 20:
-                snapshot.append(f"✓ Revenue: ACCELERATING (${revenue/1e9:.2f}B, +{rev_change:.1f}% QoQ)")
+                snapshot.append(f"✓ Revenue: ACCELERATING ({money}{revenue/1e9:.2f}B, +{rev_change:.1f}% QoQ)")
             elif rev_change > 5:
-                snapshot.append(f"✓ Revenue: Growing (${revenue/1e9:.2f}B, +{rev_change:.1f}% QoQ)")
+                snapshot.append(f"✓ Revenue: Growing ({money}{revenue/1e9:.2f}B, +{rev_change:.1f}% QoQ)")
             elif rev_change > 0:
-                snapshot.append(f"• Revenue: Modest growth (${revenue/1e9:.2f}B, +{rev_change:.1f}% QoQ)")
+                snapshot.append(f"• Revenue: Modest growth ({money}{revenue/1e9:.2f}B, +{rev_change:.1f}% QoQ)")
             else:
-                snapshot.append(f"✗ Revenue: DECLINING (${revenue/1e9:.2f}B, {rev_change:.1f}% QoQ)")
+                snapshot.append(f"✗ Revenue: DECLINING ({money}{revenue/1e9:.2f}B, {rev_change:.1f}% QoQ)")
 
         # EPS analysis
         eps = income.get('eps', 0)
@@ -369,28 +304,35 @@ class FMPFetcher:
         if eps and prev_eps:
             eps_change = ((eps - prev_eps) / abs(prev_eps) * 100) if prev_eps != 0 else 0
             if eps_change > 25:
-                snapshot.append(f"✓ EPS: STRONG growth (${eps:.2f}, +{eps_change:.1f}% QoQ)")
+                snapshot.append(f"✓ EPS: STRONG growth ({money}{eps:.2f}, +{eps_change:.1f}% QoQ)")
             elif eps_change > 10:
-                snapshot.append(f"✓ EPS: Growing (${eps:.2f}, +{eps_change:.1f}% QoQ)")
+                snapshot.append(f"✓ EPS: Growing ({money}{eps:.2f}, +{eps_change:.1f}% QoQ)")
             elif eps_change > 0:
-                snapshot.append(f"• EPS: Slight growth (${eps:.2f}, +{eps_change:.1f}% QoQ)")
+                snapshot.append(f"• EPS: Slight growth ({money}{eps:.2f}, +{eps_change:.1f}% QoQ)")
             else:
-                snapshot.append(f"✗ EPS: DECLINING (${eps:.2f}, {eps_change:.1f}% QoQ)")
+                snapshot.append(f"✗ EPS: DECLINING ({money}{eps:.2f}, {eps_change:.1f}% QoQ)")
 
-        # Margin analysis - NET MARGINS!
-        net_margin = income.get('netIncomeRatio', 0) * 100  # As percentage
-        gross_margin = income.get('grossProfitRatio', 0) * 100
-        operating_margin = income.get('operatingIncomeRatio', 0) * 100
+        # Margin analysis. A missing figure is N/A, never 0%.
+        def percent(row: Dict, key: str) -> Optional[float]:
+            return None if row.get(key) is None else row[key] * 100
 
-        prev_net_margin = prev_income.get('netIncomeRatio', 0) * 100
-        margin_change = net_margin - prev_net_margin
+        def shown(value: Optional[float]) -> str:
+            return "N/A" if value is None else f"{value:.1f}%"
+
+        net_margin = percent(income, 'netIncomeRatio')
+        prev_net_margin = percent(prev_income, 'netIncomeRatio')
+        margin_change = None
+        if net_margin is not None and prev_net_margin is not None:
+            margin_change = net_margin - prev_net_margin
 
         snapshot.append("")
         snapshot.append("Margins:")
-        snapshot.append(f"  Gross Margin:     {gross_margin:.1f}%")
-        snapshot.append(f"  Operating Margin: {operating_margin:.1f}%")
+        snapshot.append(f"  Gross Margin:     {shown(percent(income, 'grossProfitRatio'))}")
+        snapshot.append(f"  Operating Margin: {shown(percent(income, 'operatingIncomeRatio'))}")
 
-        if margin_change > 1:
+        if margin_change is None:
+            snapshot.append(f"  Net Margin:       {shown(net_margin)}")
+        elif margin_change > 1:
             snapshot.append(f"  Net Margin:       {net_margin:.1f}% ✓ EXPANDING (+{margin_change:.1f}pp)")
         elif margin_change > 0:
             snapshot.append(f"  Net Margin:       {net_margin:.1f}% • Stable (+{margin_change:.1f}pp)")
@@ -409,7 +351,7 @@ class FMPFetcher:
 
             snapshot.append("")
             snapshot.append("Inventory:")
-            snapshot.append(f"  Total: ${inventory/1e9:.2f}B ({inv_to_revenue:.1f}% of revenue)")
+            snapshot.append(f"  Total: {money}{inventory/1e9:.2f}B ({inv_to_revenue:.1f}% of revenue)")
 
             if inv_change > 15:
                 snapshot.append(f"  ⚠ BUILDING rapidly (+{inv_change:.1f}% QoQ)")
@@ -431,7 +373,7 @@ class FMPFetcher:
             concerns.append('revenue declining')
         if eps and prev_eps and ((eps - prev_eps) / abs(prev_eps)) < 0:
             concerns.append('EPS declining')
-        if margin_change < -2:
+        if margin_change is not None and margin_change < -2:
             concerns.append('margins contracting')
         if inventory and prev_inventory and ((inventory - prev_inventory) / prev_inventory) > 15:
             concerns.append('inventory building')

@@ -1,5 +1,27 @@
 # Stock Screener Changelog
 
+## 2026-12-30 - FMP works again
+
+- `--use-fmp` now reaches FMP during a scan, highest scores first, and uses FMP's current API. It never did before. Not yet tried with a live key.
+- `fundamentals = "fmp"` in the settings file uses FMP for every stock.
+- FMP snapshots show missing figures as N/A instead of 0%, and name other currencies.
+
+## 2026-12-30 - Daily check for people and agents
+
+- New `stock-signals` command and MCP server: top signals and why, changes since the last scan, and a check of your holdings. See docs/DAILY_CHECK.md.
+- The scan's JSON also has `method`, `phases` and `previous`. Everything that was there is unchanged.
+- `method.tested` says that a backtest of the price rules trailed SPY.
+- Tests now fail if an existing command, flag, file name or output field goes away.
+
+## 2026-12-30 - Provider data is no longer published
+
+- `data/fundamentals_cache/` and `data/cache/` are out of the repository, because Yahoo's terms do not allow sharing its data. The daily workflow keeps the files in the GitHub Actions cache instead.
+- `--git-storage` works as before, including locally. The first scan without saved files takes longer.
+
+## 2026-12-30 - Bring your own data
+
+- The stock list, prices and fundamentals can each come from another source: your own CSV files, Alpaca prices, or no fundamentals. See docs/DATA_SOURCES.md. The defaults are unchanged.
+
 ## 2026-12-30 - JSON output and a settings file
 
 - Each scan also writes JSON (`latest_scan.json`) and a CSV of the buys. See docs/OUTPUT_FORMAT.md.

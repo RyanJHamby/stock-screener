@@ -24,6 +24,18 @@ On Windows, use `python` instead of `python3`.
 
 To get a scan every weekday without running anything yourself, [set up a fork](docs/GITHUB_ACTIONS_SETUP.md).
 
+## Ask it every day, or let your agent
+
+Reads the newest published scan. Nothing to set up, no key, and your holdings stay on your computer.
+Needs [uv](https://docs.astral.sh/uv/).
+
+```bash
+uvx --from git+https://github.com/RyanJHamby/stock-screener stock-signals today --holdings AAPL,NKE
+```
+
+It shows the top signals and why, what changed since the last scan, and which holdings need a look.
+Add `--json` for scripts, or connect an agent such as Claude: [daily check guide](docs/DAILY_CHECK.md).
+
 ## What it does
 
 - Fetches the NASDAQ/NYSE universe and one year of daily prices (yfinance).
@@ -58,7 +70,7 @@ Run the tests with `pytest tests/ --ignore=tests/test_email_full.py`.
 ```mermaid
 graph LR
     U[Universe<br/>NASDAQ and NYSE] --> P[Prices<br/>1 year daily]
-    P --> F[Fundamentals<br/>Git-stored cache]
+    P --> F[Fundamentals<br/>saved between scans]
     F --> C[Phase classifier]
     F --> R[Relative strength vs SPY]
     F --> Q[Fundamental score]
@@ -101,6 +113,9 @@ Only about half the universe is analyzed on a given run. These figures are read 
 
 The scan's limits, such as the lowest buy score, stop range and target, are in
 [scan_settings.toml](scan_settings.toml). Every report says which settings it used.
+
+To use your own files, Alpaca prices or price data alone instead of Yahoo, see
+[data sources](docs/DATA_SOURCES.md).
 
 Scripts and agents should read `data/daily_scans/latest_scan.json` ([format](docs/OUTPUT_FORMAT.md)).
 

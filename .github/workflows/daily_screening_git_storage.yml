@@ -17,7 +17,7 @@ on:
 jobs:
   screen-stocks:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180  # a first scan has no saved fundamentals
 
     permissions:
       contents: write        # push the data branch
@@ -39,26 +39,15 @@ jobs:
           echo "date=$(date +'%Y-%m-%d')" >> $GITHUB_OUTPUT
           echo "time=$(date +'%H:%M:%S')" >> $GITHUB_OUTPUT
 
-      - name: Check existing fundamental cache
-        id: cache-check
-        run: |
-          if [ -d "data/fundamentals_cache" ]; then
-            CACHE_COUNT=$(ls data/fundamentals_cache/*_fundamentals.json 2>/dev/null | wc -l | tr -d ' ')
-            echo "✓ Found existing fundamental cache"
-            echo "cached_stocks=$CACHE_COUNT" >> $GITHUB_OUTPUT
-            echo "  Cached stocks: $CACHE_COUNT"
-
-            # Show cache age distribution
-            echo "  Cache age distribution:"
-            find data/fundamentals_cache -name "*_fundamentals.json" -mtime -7 -type f | wc -l | xargs echo "    <7 days:"
-            find data/fundamentals_cache -name "*_fundamentals.json" -mtime +7 -mtime -30 -type f | wc -l | xargs echo "    7-30 days:"
-            find data/fundamentals_cache -name "*_fundamentals.json" -mtime +30 -mtime -90 -type f | wc -l | xargs echo "    30-90 days:"
-            find data/fundamentals_cache -name "*_fundamentals.json" -mtime +90 -type f | wc -l | xargs echo "    >90 days (stale):"
-          else
-            echo "⚠ No existing cache, will create"
-            mkdir -p data/fundamentals_cache
-            echo "cached_stocks=0" >> $GITHUB_OUTPUT
-          fi
+      # Saved fundamentals stay in this repository's Actions cache, not in Git, because
+      # Yahoo's terms do not allow publishing them. Without a saved copy, the scan
+      # fetches them again and takes longer.
+      - name: Restore saved fundamentals
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: data/fundamentals_cache
+          key: fundamentals-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: fundamentals-
 
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
@@ -79,12 +68,10 @@ jobs:
           EMAIL_SMTP_SERVER: ${{ secrets.EMAIL_SMTP_SERVER || 'smtp.gmail.com' }}
           EMAIL_SMTP_PORT: ${{ secrets.EMAIL_SMTP_PORT || '587' }}
           FORCE_FULL_REFRESH: ${{ github.event.inputs.force_full_refresh || 'false' }}
-          CACHED_STOCKS: ${{ steps.cache-check.outputs.cached_stocks }}
         run: |
           echo "Starting screening with:"
           echo "  - Fresh price data for all stocks (1 year history)"
           echo "  - Smart fundamental refresh (earnings-aware)"
-          echo "  - Cached fundamentals: $CACHED_STOCKS stocks"
           echo ""
 
           # Create output directories
@@ -92,8 +79,15 @@ jobs:
           mkdir -p data/logs
 
           # Conservative mode to avoid rate limits
-          # --git-storage flag enables Git-based fundamental storage
+          # --git-storage reuses the saved fundamentals and refreshes old ones
           python run_optimized_scan.py --conservative --git-storage
+
+      - name: Save fundamentals for the next scan
+        if: always() && hashFiles('data/fundamentals_cache/metadata.json') != ''
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: data/fundamentals_cache
+          key: fundamentals-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Show fundamental refresh stats
         if: always()
@@ -128,13 +122,13 @@ jobs:
 
       # main is protected (PR only, required "test" check, verified signatures), so
       # results go out as a signed PR that auto-merges once "test" passes.
-      - name: Detect cache and scan changes
+      - name: Detect scan changes
         id: commit
         run: |
-          CHANGED_FILES=$(git status --porcelain -- data/fundamentals_cache/ data/daily_scans/ | wc -l | tr -d ' ')
+          CHANGED_FILES=$(git status --porcelain -- data/daily_scans/ | wc -l | tr -d ' ')
           echo "changed_files=$CHANGED_FILES" >> $GITHUB_OUTPUT
           if [ "$CHANGED_FILES" -eq 0 ]; then
-            echo "No fundamental cache or scan changes to commit"
+            echo "No scan changes to commit"
             echo "has_changes=false" >> $GITHUB_OUTPUT
           else
             echo "$CHANGED_FILES changed files"
@@ -148,13 +142,11 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           sign-commits: true
-          add-paths: |
-            data/fundamentals_cache/
-            data/daily_scans/
+          add-paths: data/daily_scans/
           branch: data/daily-scan-${{ steps.date.outputs.date }}
           delete-branch: true
-          commit-message: "chore: update fundamental cache and daily scan - ${{ steps.date.outputs.date }}"
-          title: "chore: update fundamental cache and daily scan - ${{ steps.date.outputs.date }}"
+          commit-message: "chore: daily scan - ${{ steps.date.outputs.date }}"
+          title: "chore: daily scan - ${{ steps.date.outputs.date }}"
           body: "Automated daily scan results. Auto-merges when the test check passes."
 
       - name: Upload screening results
@@ -167,21 +159,6 @@ jobs:
             data/logs/
           if-no-files-found: warn  # Don't fail if no files found
           retention-days: 90  # Keep screening results for 90 days
-
-      - name: Cache size report
-        if: always()
-        run: |
-          echo "=== Git Repository Impact ==="
-          if [ -d "data/fundamentals_cache" ]; then
-            CACHE_SIZE=$(du -sh data/fundamentals_cache | cut -f1)
-            CACHE_FILES=$(find data/fundamentals_cache -name "*.json" | wc -l | tr -d ' ')
-
-            echo "Fundamental cache directory size: $CACHE_SIZE"
-            echo "Total files: $CACHE_FILES"
-            echo ""
-            echo "Today's change impact:"
-            echo "  ${{ steps.commit.outputs.changed_files }} files changed"
-          fi
 
   # GitHub holds the pull_request run on a PR opened with GITHUB_TOKEN until someone
   # approves it, and does not count workflow_dispatch checks towards required checks.

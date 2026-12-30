@@ -24,6 +24,7 @@ from pathlib import Path
 
 from src.reporting import build_scan, describe_fundamentals, write_scan
 from src.settings import load_settings
+from src.data.sources import load_sources
 from src.data.universe_fetcher import USStockUniverseFetcher
 from src.screening.optimized_batch_processor import OptimizedBatchProcessor
 from src.screening.benchmark import (
@@ -300,6 +301,18 @@ def add_equibles_snapshots(buy_signals, analyses, equibles_fetcher, fundamentals
     logger.info(f"Equibles requests used: {equibles_fetcher.requests_used}")
 
 
+def add_fmp_snapshots(buy_signals, analyses, fundamentals_fetcher):
+    """Rebuild the snapshots of scored buy signals with FMP's figures.
+
+    Only the snapshot text changes: scores and picks are already final.
+    """
+    quarterly_data = {a['ticker']: a.get('quarterly_data', {}) for a in analyses}
+    for signal in buy_signals:
+        signal['fundamental_snapshot'] = fundamentals_fetcher.create_snapshot(
+            signal['ticker'], quarterly_data=quarterly_data[signal['ticker']], use_fmp=True
+        )
+
+
 def main():
     parser = argparse.ArgumentParser(description='Optimized Full Market Scanner')
     parser.add_argument('--workers', type=int, default=3, help='Parallel workers (default: 3)')
@@ -315,12 +328,13 @@ def main():
     fundamentals_source = parser.add_mutually_exclusive_group()
     fundamentals_source.add_argument('--use-fmp', action='store_true', help='Use FMP for enhanced fundamentals on buy signals')
     fundamentals_source.add_argument('--use-equibles', action='store_true', help='Use 10-Q and 10-K figures from Equibles in buy signal snapshots')
-    parser.add_argument('--git-storage', action='store_true', help='Use Git-based storage for fundamentals (recommended)')
+    parser.add_argument('--git-storage', action='store_true', help='Save fundamentals in data/fundamentals_cache and reuse them (recommended)')
 
     args = parser.parse_args()
 
     try:
         settings = load_settings(args.settings, min_price=args.min_price, min_volume=args.min_volume)
+        sources = load_sources(args.settings)
     except (OSError, ValueError) as e:
         parser.error(f"settings: {e}")
     logger.info(f"Settings: {settings.name}")
@@ -334,6 +348,9 @@ def main():
         args.workers = 5
         args.delay = 0.3
         logger.warning("Aggressive mode: 5 workers, 0.3s delay (~17 TPS) - MAY HIT RATE LIMITS!")
+
+    if sources.local:
+        args.delay = 0.001
 
     effective_tps = args.workers / args.delay
     logger.info(f"Configuration: {args.workers} workers × {1/args.delay:.1f} TPS = ~{effective_tps:.1f} TPS effective")
@@ -351,9 +368,9 @@ def main():
 
     try:
         # Fetch universe
-        universe_fetcher = USStockUniverseFetcher()
+        logger.info(f"Data sources: {sources.names}")
         logger.info("Fetching stock universe...")
-        tickers = universe_fetcher.fetch_universe()
+        tickers = sources.stocks.symbols() if sources.stocks else USStockUniverseFetcher().fetch_universe()
 
         if not tickers:
             logger.error("Failed to fetch universe")
@@ -369,11 +386,12 @@ def main():
         processor = OptimizedBatchProcessor(
             max_workers=args.workers,
             rate_limit_delay=args.delay,
-            use_git_storage=args.git_storage
+            use_git_storage=args.git_storage,
+            sources=sources
         )
 
         if args.git_storage:
-            logger.info("Git-based fundamental storage enabled")
+            logger.info("Saving fundamentals in data/fundamentals_cache")
 
         if args.clear_progress:
             processor.clear_progress()
@@ -413,11 +431,9 @@ def main():
                         settings=settings
                     )
                     if signal['is_buy']:
-                        # Use FMP for enhanced snapshot if requested and available
                         signal['fundamental_snapshot'] = fundamentals_fetcher.create_snapshot(
                             analysis['ticker'],
-                            quarterly_data=analysis.get('quarterly_data', {}),
-                            use_fmp=args.use_fmp
+                            quarterly_data=analysis.get('quarterly_data', {})
                         )
                         signal['fundamentals'] = describe_fundamentals(analysis.get('quarterly_data'))
                         buy_signals.append(signal)
@@ -431,6 +447,8 @@ def main():
         buy_signals = sorted(buy_signals, key=lambda x: x['score'], reverse=True)
 
         # After sorting, so the daily request limit goes to the highest scores
+        if args.use_fmp:
+            add_fmp_snapshots(buy_signals, results['analyses'], fundamentals_fetcher)
         if equibles_fetcher and equibles_fetcher.available:
             add_equibles_snapshots(buy_signals, results['analyses'], equibles_fetcher, fundamentals_fetcher)
 
@@ -451,8 +469,7 @@ def main():
                         # Add fundamental snapshot
                         signal['fundamental_snapshot'] = fundamentals_fetcher.create_snapshot(
                             analysis['ticker'],
-                            quarterly_data=analysis.get('quarterly_data', {}),
-                            use_fmp=args.use_fmp
+                            quarterly_data=analysis.get('quarterly_data', {})
                         )
                         sell_signals.append(signal)
 
@@ -463,7 +480,7 @@ def main():
         save_report(results, buy_signals, sell_signals, spy_analysis, breadth, settings, now)
         scan = build_scan(
             results, buy_signals, sell_signals, rejected, spy_analysis, breadth,
-            signal_rec, settings, now.astimezone().isoformat(timespec='seconds')
+            signal_rec, settings, sources.names, now.astimezone().isoformat(timespec='seconds')
         )
         json_path = write_scan(scan, "./data/daily_scans", now.strftime('%Y%m%d_%H%M%S'))
         logger.info(f"JSON saved: {json_path}")

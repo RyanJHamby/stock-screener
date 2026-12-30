@@ -1,14 +1,14 @@
-"""Smart fetcher using Git-based storage for fundamentals and fresh price data.
+"""Smart fetcher with saved fundamentals and fresh price data.
 
 This module implements the optimal strategy:
 - Price data: ALWAYS fetch fresh (1 year history for 200-day SMA)
-- Fundamental data: Store in Git repo, refresh based on earnings season
+- Fundamental data: Save as files (not in Git), refresh based on earnings season
   - Earnings season: Refresh if >7 days old
   - Normal: Refresh if >90 days old
 
 Avoids re-fetching fundamentals that have not changed, while ensuring:
 - Latest prices always available
-- Fundamentals persist beyond GitHub Actions cache limits
+- Fundamentals are reused between scans
 """
 
 import json
@@ -34,7 +34,7 @@ class GitStorageFetcher:
         """Initialize fetcher.
 
         Args:
-            fundamentals_dir: Directory for fundamental storage (tracked in Git)
+            fundamentals_dir: Directory for fundamental storage (not tracked in Git)
         """
         self.fundamentals_dir = Path(fundamentals_dir)
         self.fundamentals_dir.mkdir(parents=True, exist_ok=True)
@@ -83,8 +83,8 @@ class GitStorageFetcher:
         - Outside earnings: refresh if >90 days old
         - Never fetched: fetch now
 
-        Fundamentals are stored as JSON files in Git repository,
-        persisting beyond GitHub Actions cache limits.
+        Fundamentals are stored as JSON files,
+        which the daily workflow keeps in the GitHub Actions cache.
 
         Args:
             ticker: Stock ticker

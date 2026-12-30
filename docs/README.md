@@ -6,6 +6,7 @@ Extended reference for the stock screener. Start with the top-level [README](../
 
 - [Methodology](METHODOLOGY.md): Trend Template criteria, phases, design choices
 - [Technical details](TECHNICAL_DETAILS.md): scoring and stop-loss, matched to the code
+- [Data sources](DATA_SOURCES.md): use your own files or Alpaca, or add a source
 - [Output format and settings](OUTPUT_FORMAT.md): JSON and CSV fields, and changing the limits
 - [Position management](POSITION_MANAGEMENT.md): read-only Robinhood analysis and stop recommendations
 - [Roadmap](ROADMAP.md): ideas, none built
@@ -24,5 +25,4 @@ Extended reference for the stock screener. Start with the top-level [README](../
 - [Optimized scanner](OPTIMIZED_SCANNER_README.md): parallel scanner design
 - [Detecting rate limits](DETECTING_RATE_LIMITS.md): diagnosing throttling
 - [Position automation](POSITION_AUTOMATION.md): automated stop-loss reporting
-- [Enhanced fundamentals](ENHANCED_FUNDAMENTALS_USAGE.md): using FMP data
 - [Trade tracking](TRADE_TRACKING_SPREADSHEET.md): manual trade log template

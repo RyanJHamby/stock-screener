@@ -35,9 +35,11 @@ Buy signals trigger only for Phase 2 stocks that pass 7 of 8:
 ## Design choices
 
 1. **Cache-first.** yfinance is rate limited, so the scan runs at about 1 request per
-   second. Fundamentals change quarterly, so they are stored in Git as JSON with a
-   `fetched_at` timestamp and refreshed only when stale (more than 7 days old during
-   earnings windows, more than 90 days otherwise). Price data is always fetched fresh.
+   second. Fundamentals change quarterly, so with `--git-storage` they are saved as JSON in
+   `data/fundamentals_cache/` with a `fetched_at` timestamp. They are refreshed only when stale
+   (more than 7 days old during earnings windows, more than 90 days otherwise). Price data is
+   always fetched fresh. The saved files are not in Git: they are your provider's data. The
+   daily workflow keeps them in the GitHub Actions cache.
 2. **Confirmed uptrends only.** Buy signals come from Phase 2 stocks only.
 3. **Relative strength as a filter.** 20-day slope of the stock/SPY ratio. It decides Trend Template criterion 8 and is scored on a linear scale.
 4. **Linear formulas over buckets.** Scores interpolate smoothly instead of jumping at

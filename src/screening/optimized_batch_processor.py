@@ -22,6 +22,7 @@ import yfinance as yf
 from src.data.fetcher import YahooFinanceFetcher
 from src.data.fundamentals_fetcher import fetch_quarterly_financials, analyze_fundamentals_for_signal
 from src.data.git_storage_fetcher import GitStorageFetcher
+from src.data.sources import DataSources
 from ..screening.phase_indicators import classify_phase, calculate_relative_strength, detect_vcp_pattern
 
 logging.basicConfig(
@@ -41,7 +42,8 @@ class OptimizedBatchProcessor:
         max_workers: int = 3,  # Conservative: 3 workers
         rate_limit_delay: float = 0.5,  # 0.5 sec = 2 TPS per worker
         batch_size: int = 100,
-        use_git_storage: bool = False  # Use Git-based fundamental storage
+        use_git_storage: bool = False,  # Use Git-based fundamental storage
+        sources: Optional[DataSources] = None
     ):
         """Initialize optimized processor.
 
@@ -52,7 +54,9 @@ class OptimizedBatchProcessor:
             rate_limit_delay: Delay per worker (0.5 = 2 TPS)
             batch_size: Save progress frequency
             use_git_storage: Use Git-based storage for fundamentals (recommended)
+            sources: Where prices and fundamentals come from (default: Yahoo)
         """
+        self.sources = sources or DataSources()
         self.fetcher = YahooFinanceFetcher(cache_dir=cache_dir)
         self.git_fetcher = GitStorageFetcher() if use_git_storage else None
         self.use_git_storage = use_git_storage
@@ -150,16 +154,31 @@ class OptimizedBatchProcessor:
 
             self.last_request_time = time.time()
 
+    def _daily_bars(self, ticker: str, years: int) -> pd.DataFrame:
+        """Daily bars from the chosen source, or from Yahoo by default."""
+        if self.sources.prices:
+            return self.sources.prices.daily_bars(ticker, years)
+        if self.git_fetcher:
+            # Always fresh. Falls back to the 1-year request if this one is empty.
+            bars = yf.Ticker(ticker).history(period=f'{years}y', interval='1d')
+            return bars if not bars.empty else self.git_fetcher.fetch_price_fresh(ticker)
+        return self.fetcher.fetch_price_history(ticker, period=f'{years}y')
+
+    def _quarterly(self, ticker: str) -> Dict:
+        """Fundamentals from the chosen source, or from Yahoo by default."""
+        if self.sources.fundamentals:
+            return self.sources.fundamentals.quarterly(ticker)
+        if self.git_fetcher:
+            return self.git_fetcher.fetch_fundamentals_smart(ticker)
+        return fetch_quarterly_financials(ticker)
+
     def fetch_spy_data(self) -> bool:
         """Fetch SPY benchmark data."""
         try:
             logger.info("Fetching SPY data...")
             # Use 1 year for price data (not 2 years - 50% less data)
-            # Use same fetcher as stocks for consistency
-            if self.use_git_storage and self.git_fetcher:
-                spy_hist = self.git_fetcher.fetch_price_fresh('SPY')
-            else:
-                spy_hist = self.fetcher.fetch_price_history('SPY', period='1y')
+            # Use same source as stocks for consistency
+            spy_hist = self._daily_bars('SPY', years=1)
 
             if spy_hist.empty:
                 logger.error("Failed to fetch SPY data")
@@ -204,28 +223,9 @@ class OptimizedBatchProcessor:
 
             self.total_requests += 1
 
-            # Fetch price history (5 years to check drawdown, use last 1y for analysis)
-            # This is more efficient than two separate fetches
-            if self.use_git_storage and self.git_fetcher:
-                # Git fetcher only does 1y, fetch 5y for drawdown check first
-                import yfinance as yf
-                long_hist = yf.Ticker(ticker).history(period='5y', interval='1d')
-
-                if not long_hist.empty:
-                    # Use last 1 year for technical analysis
-                    price_data = long_hist.tail(252) if len(long_hist) > 252 else long_hist
-                else:
-                    # Fallback to git fetcher if 5y fails
-                    price_data = self.git_fetcher.fetch_price_fresh(ticker)
-                    long_hist = price_data
-            else:
-                # Regular fetcher - fetch 5y once
-                long_hist = self.fetcher.fetch_price_history(ticker, period='5y')
-                if not long_hist.empty:
-                    # Use last 1 year for technical analysis
-                    price_data = long_hist.tail(252) if len(long_hist) > 252 else long_hist
-                else:
-                    price_data = pd.DataFrame()
+            # 5 years for the drawdown check. The analysis uses the last year.
+            long_hist = self._daily_bars(ticker, years=5)
+            price_data = long_hist.tail(252)
 
             if price_data.empty or len(price_data) < 200:
                 self.filtered_count += 1
@@ -293,11 +293,7 @@ class OptimizedBatchProcessor:
             fundamental_analysis = {}
 
             if phase in [1, 2]:
-                # Use Git-based storage if enabled
-                if self.use_git_storage and self.git_fetcher:
-                    quarterly_data = self.git_fetcher.fetch_fundamentals_smart(ticker)
-                else:
-                    quarterly_data = fetch_quarterly_financials(ticker)
+                quarterly_data = self._quarterly(ticker)
                 fundamental_analysis = analyze_fundamentals_for_signal(quarterly_data)
 
             return {

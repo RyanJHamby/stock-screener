@@ -14,10 +14,9 @@ public repositories.
    permissions**, tick **Allow GitHub Actions to create and approve pull requests**, and save.
    This is off by default.
 4. **Run it once.** In the **Actions** tab, select the workflow and click **Run workflow**. A full
-   scan takes about an hour.
+   scan takes about an hour. Your first one takes longer, because it has no saved fundamentals.
 
-When it finishes, the report is in a pull request named `chore: update fundamental cache and
-daily scan`, and in the run's `screening-results` download.
+When it finishes, the report is in a pull request named `chore: daily scan`, and in the run's `screening-results` download.
 
 ## Merge the results
 
