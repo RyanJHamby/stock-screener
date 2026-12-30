@@ -7,6 +7,10 @@ permissions:
   contents: read
 jobs:
   run:
+    strategy:
+      fail-fast: false
+      matrix:
+        script: [ranking, profitability]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -18,7 +22,6 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: pip install -q -r requirements.txt
-      - run: python scripts/backtest_ranking.py
-      - run: python scripts/backtest_profitability.py
+      - run: python scripts/backtest_${{ matrix.script }}.py
         env:
-          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+          SEC_CONTACT: ${{ matrix.script == 'profitability' && secrets.SEC_CONTACT || '' }}

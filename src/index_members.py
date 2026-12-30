@@ -1,6 +1,7 @@
 """S&P 500 members today or on a past date, read from the Wikipedia page and its old versions."""
 
 import io
+import time
 from typing import List, Optional, Set
 
 import pandas as pd
@@ -15,7 +16,13 @@ def page_tables(day: Optional[pd.Timestamp] = None) -> List[pd.DataFrame]:
     """The page's tables now, or as they stood at the end of `day`."""
 
     def get(path, params):
-        response = requests.get(SITE + path, params=params, headers=HEADERS, timeout=60)
+        for attempt in range(6):
+            time.sleep(0.5)
+            response = requests.get(SITE + path, params=params, headers=HEADERS, timeout=60)
+            if response.status_code != 429:
+                break
+            wait = response.headers.get("Retry-After", "")
+            time.sleep(min(int(wait), 120) if wait.isdigit() else 5 * 2**attempt)
         response.raise_for_status()
         return response
 
