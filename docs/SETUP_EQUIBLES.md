@@ -23,19 +23,25 @@ It changes the snapshot text only. Scores and picks still come from yfinance dat
 
 ## What changes in the snapshot
 
-- Revenue, diluted EPS, gross margin and inventory come from the filings.
+- Revenue, diluted EPS, gross margin and inventory come from the filings when available.
 - Operating margin and net margin are added, each with its change from the previous quarter.
-- A last line names the fiscal quarter and the date it was filed.
+- Each metric line is tagged `[Equibles]` or `[yfinance]` so mixed snapshots show which source each figure came from.
+- A closing line names the Equibles fiscal quarter and filing date.
 
 Example lines for AMD:
 
 ```
-✓ EPS: STRONG growth (YoY: +94.7%, QoQ: +5.8%)
+✓ Revenue: ACCELERATING strongly (YoY: +44.7%, QoQ: +16.0%) [Equibles]
+  QoQ Trend (last 4Q): +11.1% → -0.2% → +12.5% → +16.0%
+✓ EPS: STRONG growth (YoY: +94.7%, QoQ: +5.8%) [Equibles]
   QoQ Trend (last 4Q): N/A → N/A → +64.3% → +5.8%
-• Margins: Stable/slightly up (53.9%, +0.1pp QoQ)
-• Operating margin: 21.2% (+3.9pp QoQ)
-• Net margin: 18.2% (-1.8pp QoQ)
-  Filing figures: FY2026 Q3, filed 2026-11-04 (Equibles)
+• Margins: Stable/slightly up (53.9%, +0.1pp QoQ) [Equibles]
+• Operating margin: 21.2% (+3.9pp QoQ) [Equibles]
+• Net margin: 18.2% (-1.8pp QoQ) [Equibles]
+⚠ Inventory: BUILDING (+35.4% QoQ, ratio: 0.86) [Equibles]
+  → Potential demand weakness or production ramp
+  Note: Detailed breakdown (raw/WIP/finished) not available via API
+  Equibles filing: FY2026 Q3, filed 2026-11-04
 ```
 
 ## When yfinance is used instead

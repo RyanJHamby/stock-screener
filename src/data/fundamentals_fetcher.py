@@ -176,6 +176,14 @@ def create_fundamental_snapshot(ticker: str, quarterly_data: Dict) -> str:
     snapshot += f"FUNDAMENTAL SNAPSHOT - {ticker}\n"
     snapshot += f"{'='*60}\n"
 
+    is_equibles = quarterly_data.get('data_source') == 'equibles'
+    equibles_fields = set(quarterly_data.get('equibles_fields', ()))
+
+    def source_tag(field: str) -> str:
+        if not is_equibles:
+            return ""
+        return " [Equibles]" if field in equibles_fields else " [yfinance]"
+
     # Revenue analysis with QoQ trend
     yoy = quarterly_data.get('revenue_yoy_change')
     qoq = quarterly_data.get('revenue_qoq_change')
@@ -186,14 +194,15 @@ def create_fundamental_snapshot(ticker: str, quarterly_data: Dict) -> str:
     if yoy is not None:
         # Handle QoQ being None (missing data)
         qoq_str = f"{qoq:+.1f}%" if qoq is not None else "N/A"
+        rev_src = source_tag('revenue')
         if yoy > 20:
-            snapshot += f"✓ Revenue: ACCELERATING strongly (YoY: +{yoy:.1f}%, QoQ: {qoq_str})\n"
+            snapshot += f"✓ Revenue: ACCELERATING strongly (YoY: +{yoy:.1f}%, QoQ: {qoq_str}){rev_src}\n"
         elif yoy > 10:
-            snapshot += f"✓ Revenue: Growing well (YoY: +{yoy:.1f}%, QoQ: {qoq_str})\n"
+            snapshot += f"✓ Revenue: Growing well (YoY: +{yoy:.1f}%, QoQ: {qoq_str}){rev_src}\n"
         elif yoy > 0:
-            snapshot += f"• Revenue: Modest growth (YoY: +{yoy:.1f}%, QoQ: {qoq_str})\n"
+            snapshot += f"• Revenue: Modest growth (YoY: +{yoy:.1f}%, QoQ: {qoq_str}){rev_src}\n"
         else:
-            snapshot += f"✗ Revenue: DETERIORATING (YoY: {yoy:.1f}%, QoQ: {qoq_str})\n"
+            snapshot += f"✗ Revenue: DETERIORATING (YoY: {yoy:.1f}%, QoQ: {qoq_str}){rev_src}\n"
     else:
         snapshot += "• Revenue: Data not available\n"
 
@@ -225,14 +234,15 @@ def create_fundamental_snapshot(ticker: str, quarterly_data: Dict) -> str:
     if eps_yoy is not None:
         # Handle QoQ being None (missing data)
         eps_qoq_str = f"{eps_qoq:+.1f}%" if eps_qoq is not None else "N/A"
+        eps_src = source_tag('eps')
         if eps_yoy > 25:
-            snapshot += f"✓ EPS: STRONG growth (YoY: +{eps_yoy:.1f}%, QoQ: {eps_qoq_str})\n"
+            snapshot += f"✓ EPS: STRONG growth (YoY: +{eps_yoy:.1f}%, QoQ: {eps_qoq_str}){eps_src}\n"
         elif eps_yoy > 10:
-            snapshot += f"✓ EPS: Growing (YoY: +{eps_yoy:.1f}%, QoQ: {eps_qoq_str})\n"
+            snapshot += f"✓ EPS: Growing (YoY: +{eps_yoy:.1f}%, QoQ: {eps_qoq_str}){eps_src}\n"
         elif eps_yoy > 0:
-            snapshot += f"• EPS: Slight growth (YoY: +{eps_yoy:.1f}%, QoQ: {eps_qoq_str})\n"
+            snapshot += f"• EPS: Slight growth (YoY: +{eps_yoy:.1f}%, QoQ: {eps_qoq_str}){eps_src}\n"
         else:
-            snapshot += f"✗ EPS: DECLINING (YoY: {eps_yoy:.1f}%, QoQ: {eps_qoq_str})\n"
+            snapshot += f"✗ EPS: DECLINING (YoY: {eps_yoy:.1f}%, QoQ: {eps_qoq_str}){eps_src}\n"
     else:
         snapshot += "• EPS: Data not available\n"
 
@@ -258,45 +268,49 @@ def create_fundamental_snapshot(ticker: str, quarterly_data: Dict) -> str:
     if 'gross_margin' in quarterly_data:
         margin = quarterly_data['gross_margin']
         margin_change = quarterly_data.get('margin_change', 0)
+        margin_src = source_tag('gross_margin')
 
         if margin_change > 1:
-            snapshot += f"✓ Margins: EXPANDING ({margin:.1f}%, +{margin_change:.1f}pp QoQ)\n"
+            snapshot += f"✓ Margins: EXPANDING ({margin:.1f}%, +{margin_change:.1f}pp QoQ){margin_src}\n"
         elif margin_change > 0:
-            snapshot += f"• Margins: Stable/slightly up ({margin:.1f}%, +{margin_change:.1f}pp QoQ)\n"
+            snapshot += f"• Margins: Stable/slightly up ({margin:.1f}%, +{margin_change:.1f}pp QoQ){margin_src}\n"
         elif margin_change > -1:
-            snapshot += f"• Margins: Flat ({margin:.1f}%, {margin_change:.1f}pp QoQ)\n"
+            snapshot += f"• Margins: Flat ({margin:.1f}%, {margin_change:.1f}pp QoQ){margin_src}\n"
         else:
-            snapshot += f"✗ Margins: CONTRACTING ({margin:.1f}%, {margin_change:.1f}pp QoQ)\n"
+            snapshot += f"✗ Margins: CONTRACTING ({margin:.1f}%, {margin_change:.1f}pp QoQ){margin_src}\n"
 
     # Lines only the --use-equibles data carries
-    if quarterly_data.get('data_source') == 'equibles':
+    if is_equibles:
         for label, key in (('Operating margin', 'operating_margin'), ('Net margin', 'net_margin')):
             # yfinance fills operating_margin too, but without a change
-            if f'{key}_change' in quarterly_data:
-                snapshot += f"• {label}: {quarterly_data[key]:.1f}% ({quarterly_data[f'{key}_change']:+.1f}pp QoQ)\n"
-        snapshot += f"  Filing figures: {quarterly_data['fiscal_period']}, filed {quarterly_data['filed_date']} (Equibles)\n"
+            if key in equibles_fields and f'{key}_change' in quarterly_data:
+                snapshot += f"• {label}: {quarterly_data[key]:.1f}% ({quarterly_data[f'{key}_change']:+.1f}pp QoQ) [Equibles]\n"
 
     # Inventory analysis
     inv_change = quarterly_data.get('inventory_qoq_change')
     inv_to_sales = quarterly_data.get('inventory_to_sales_ratio', 0)
 
     if inv_change is not None:
+        inv_src = source_tag('inventory')
         if inv_change > 10:
-            snapshot += f"⚠ Inventory: BUILDING (+{inv_change:.1f}% QoQ, ratio: {inv_to_sales:.2f})\n"
+            snapshot += f"⚠ Inventory: BUILDING (+{inv_change:.1f}% QoQ, ratio: {inv_to_sales:.2f}){inv_src}\n"
             snapshot += "  → Potential demand weakness or production ramp\n"
         elif inv_change > 5:
-            snapshot += f"• Inventory: Moderate build (+{inv_change:.1f}% QoQ, ratio: {inv_to_sales:.2f})\n"
+            snapshot += f"• Inventory: Moderate build (+{inv_change:.1f}% QoQ, ratio: {inv_to_sales:.2f}){inv_src}\n"
         elif inv_change > 0:
-            snapshot += f"• Inventory: Slight increase (+{inv_change:.1f}% QoQ, ratio: {inv_to_sales:.2f})\n"
+            snapshot += f"• Inventory: Slight increase (+{inv_change:.1f}% QoQ, ratio: {inv_to_sales:.2f}){inv_src}\n"
         elif inv_change > -5:
-            snapshot += f"• Inventory: Slight draw ({inv_change:.1f}% QoQ, ratio: {inv_to_sales:.2f})\n"
+            snapshot += f"• Inventory: Slight draw ({inv_change:.1f}% QoQ, ratio: {inv_to_sales:.2f}){inv_src}\n"
         else:
-            snapshot += f"✓ Inventory: DRAWING ({inv_change:.1f}% QoQ, ratio: {inv_to_sales:.2f})\n"
+            snapshot += f"✓ Inventory: DRAWING ({inv_change:.1f}% QoQ, ratio: {inv_to_sales:.2f}){inv_src}\n"
             snapshot += "  → Strong demand signal\n"
     # Don't show anything if inventory data missing - many companies don't track inventory
 
         if not quarterly_data.get('inventory_breakdown_available', False):
             snapshot += "  Note: Detailed breakdown (raw/WIP/finished) not available via API\n"
+
+    if is_equibles:
+        snapshot += f"  Equibles filing: {quarterly_data['fiscal_period']}, filed {quarterly_data['filed_date']}\n"
 
     # Overall assessment
     snapshot += "\n"

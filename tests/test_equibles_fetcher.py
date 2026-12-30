@@ -180,9 +180,35 @@ def test_snapshots_change_without_touching_scores(api, fetcher):
     )
 
     assert [(s["ticker"], s["score"]) for s in signals] == [("AMD", 90), ("JPM", 80)]
-    assert "• Net margin: 18.2% (" in signals[0]["fundamental_snapshot"]
-    assert "FY2026 Q3, filed 2026-11-04" in signals[0]["fundamental_snapshot"]
+    amd_snap = signals[0]["fundamental_snapshot"]
+    assert (
+        "✓ Revenue: ACCELERATING strongly (YoY: +44.7%, QoQ: +16.0%) [Equibles]"
+        in amd_snap
+    )
+    assert "✓ EPS: STRONG growth (YoY: +94.7%, QoQ: +5.8%) [Equibles]" in amd_snap
+    assert "• Margins: Stable/slightly up (53.9%, +0.1pp QoQ) [Equibles]" in amd_snap
+    assert "• Operating margin: 21.2% (+3.9pp QoQ) [Equibles]" in amd_snap
+    assert "• Net margin: 18.2% (-1.8pp QoQ) [Equibles]" in amd_snap
+    assert "⚠ Inventory: BUILDING (+35.4% QoQ, ratio: 0.86) [Equibles]" in amd_snap
+    assert "  Equibles filing: FY2026 Q3, filed 2026-11-04" in amd_snap
+    assert amd_snap.index("Inventory:") < amd_snap.index("Equibles filing:")
+
+    jpm_snap = signals[1]["fundamental_snapshot"]
+    assert "• Margins: Stable/slightly up (55.5%, +0.5pp QoQ) [yfinance]" in jpm_snap
+    assert "• Inventory: Moderate build (+7.8% QoQ, ratio: 0.88) [yfinance]" in jpm_snap
+    assert "• Net margin:" in jpm_snap and "[Equibles]" in jpm_snap
     assert analyses[1]["quarterly_data"] == yfinance_data("AMD")
+
+
+def test_fourth_quarter_snapshot_labels_yfinance_eps(api, fetcher):
+    enhanced = fetcher.enhance("AAPL", yfinance_data("AAPL"))
+    snapshot = EnhancedFundamentalsFetcher().create_snapshot(
+        "AAPL", quarterly_data=enhanced
+    )
+
+    assert "EPS: Slight growth (YoY: +4.4%, QoQ: +3.3%) [yfinance]" in snapshot
+    assert "• Net margin:" in snapshot
+    assert "Equibles filing: FY2026 Q4, filed " in snapshot
 
 
 def test_yfinance_snapshot_is_unchanged():
@@ -193,6 +219,7 @@ def test_yfinance_snapshot_is_unchanged():
     assert "Net margin" not in snapshot
     assert "Operating margin" not in snapshot
     assert "Equibles" not in snapshot
+    assert "[yfinance]" not in snapshot
 
 
 def test_flag_cannot_be_combined_with_fmp(monkeypatch, capsys):

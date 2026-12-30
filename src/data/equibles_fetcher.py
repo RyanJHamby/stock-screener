@@ -133,16 +133,22 @@ class EquiblesFetcher:
 
         previous = _previous_quarter(latest)
         latest_revenue = latest_point["value"]
-        figures = {
+        equibles_fields: List[str] = []
+        figures: Dict[str, Any] = {
             "ticker": ticker,
             "data_source": "equibles",
             "filed_date": latest_point["filedDate"],
             "fiscal_period": latest,
-            **self._growth_fields("revenue", revenue, latest),
-            **self._growth_fields(
-                "eps", self._fetch_quarters(ticker, "eps-diluted"), latest
-            ),
         }
+
+        for name, quarters in (
+            ("revenue", revenue),
+            ("eps", self._fetch_quarters(ticker, "eps-diluted")),
+        ):
+            growth = self._growth_fields(name, quarters, latest)
+            if growth:
+                figures.update(growth)
+                equibles_fields.append(name)
 
         for concept, field, change_field in (
             ("net-income", "net_margin", "net_margin_change"),
@@ -159,6 +165,7 @@ class EquiblesFetcher:
             if len(margins) == 2:
                 figures[field] = margins[latest]
                 figures[change_field] = margins[latest] - margins[previous]
+                equibles_fields.append(field)
 
         # A balance has one entry per date, so match it on the quarter-end date.
         # The one at the fiscal year end is in the annual list.
@@ -173,11 +180,14 @@ class EquiblesFetcher:
             figures["inventory_qoq_change"] = round(
                 _change(latest_inventory, previous_inventory), 2
             )
-            if latest_revenue:
-                figures["inventory_to_sales_ratio"] = round(
-                    latest_inventory / latest_revenue, 3
-                )
+            figures["inventory_to_sales_ratio"] = (
+                round(latest_inventory / latest_revenue, 3) if latest_revenue else 0
+            )
+            equibles_fields.append("inventory")
 
+        if not equibles_fields:
+            return {}
+        figures["equibles_fields"] = equibles_fields
         return figures
 
     @staticmethod
