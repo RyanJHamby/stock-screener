@@ -216,10 +216,10 @@ after 0.10% costs, with SPY at 14.2% a year, a Sharpe ratio of 0.83 and a worst 
 
 | Places | Equal | Ranked | Worst drop, equal | Random among the strongest, 5% to 95% | Random members, median |
 |---|---|---|---|---|---|
-| 1 | 0.5% | 0.5% | -49% | -2.9% to 7.8% | 9.8% |
+| 1 | 0.5% | 0.5% | -49% | -2.8% to 7.8% | 9.8% |
 | 3 | 10.3% | 6.9% | -25% | 5.5% to 12.7% | 10.6% |
 | **5 (default)** | **9.8%** | 10.7% | -28% | 6.2% to 11.7% | 11.3% |
-| 10 | 8.9% | 10.0% | -28% | 6.4% to 9.1% | 12.3% |
+| 10 | 8.9% | 10.0% | -28% | 6.3% to 9.1% | 12.2% |
 | 20 | 8.9% | 8.9% | -29% | 8.3% to 9.3% | 11.8% |
 
 The last two columns are for equal weights.
@@ -231,7 +231,9 @@ The last two columns are for equal weights.
 - Positions lasted a median of 169 trading sessions, from 25 to 645 for the middle 80%.
 - An account with 80% in SPY and 20% in the default returned 13.4% a year, against 14.2% for SPY
   alone. Its worst drop was -32%, against -34%.
-- Limiting buys to profitable companies gave 7.2% to 12.3% a year, so that failed at every size too.
+- Limiting buys to profitable companies gave 7.2% to 12.4% a year, so that failed at every size too.
+- These figures are from a second run. The first counted no prices as missing, which set the
+  survivorship penalty to zero. It had already failed at every size.
 
 ## Live record
 

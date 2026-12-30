@@ -1,0 +1,4185 @@
+{
+ "data_through": "2026-12-30",
+ "missing_prices": 0.09771840364302424,
+ "development": {
+  "spy": {
+   "cagr": 0.07019420154920497,
+   "volatility": 0.19954781882677383,
+   "sharpe": 0.4396730907132301,
+   "max_drawdown": -0.5518943788832523,
+   "information_ratio": 0.0,
+   "years_ahead_of_spy": "0/11",
+   "excess_90": [
+    0.0,
+    0.0
+   ]
+  },
+  "breakout/trail10/spy": {
+   "average_information_ratio": 0.03700711888474638,
+   "sizes": {
+    "3": {
+     "cagr": 0.05926468839654775,
+     "volatility": 0.2320457747874625,
+     "sharpe": 0.3640322648374705,
+     "max_drawdown": -0.5715765694334791,
+     "information_ratio": -0.03376713359329448,
+     "years_ahead_of_spy": "5/11",
+     "excess_90": [
+      -0.06589304064822624,
+      0.05762660347268006
+     ],
+     "trades": 78,
+     "days_without_a_pick": 0.18027456647398843
+    },
+    "5": {
+     "cagr": 0.07927629736705599,
+     "volatility": 0.2197210383679684,
+     "sharpe": 0.45705527033357546,
+     "max_drawdown": -0.5668944083182562,
+     "information_ratio": 0.11882083910118,
+     "years_ahead_of_spy": "7/11",
+     "excess_90": [
+      -0.03568515020375043,
+      0.056170073496377024
+     ],
+     "trades": 115,
+     "days_without_a_pick": 0.157514450867052
+    },
+    "10": {
+     "cagr": 0.07123864706342253,
+     "volatility": 0.20841150311072867,
+     "sharpe": 0.43436057903370623,
+     "max_drawdown": -0.5873502901711762,
+     "information_ratio": 0.025967651146353618,
+     "years_ahead_of_spy": "4/11",
+     "excess_90": [
+      -0.03291173393368832,
+      0.03661303498699157
+     ],
+     "trades": 208,
+     "days_without_a_pick": 0.157514450867052
+    }
+   }
+  },
+  "breakout/trail10/cash": {
+   "average_information_ratio": -0.11907018358399286,
+   "sizes": {
+    "3": {
+     "cagr": 0.05394184101555699,
+     "volatility": 0.1616445191181131,
+     "sharpe": 0.4059116642501308,
+     "max_drawdown": -0.2801413602844989,
+     "information_ratio": -0.11349288280831289,
+     "years_ahead_of_spy": "5/11",
+     "excess_90": [
+      -0.10993403562505039,
+      0.058228481156270835
+     ],
+     "trades": 78,
+     "days_without_a_pick": 0.18027456647398843
+    },
+    "5": {
+     "cagr": 0.0709443428667107,
+     "volatility": 0.13979306982871567,
+     "sharpe": 0.5603925961345598,
+     "max_drawdown": -0.24473263460460404,
+     "information_ratio": -0.05476773452479275,
+     "years_ahead_of_spy": "6/11",
+     "excess_90": [
+      -0.08727830253668119,
+      0.06118035668559352
+     ],
+     "trades": 115,
+     "days_without_a_pick": 0.157514450867052
+    },
+    "10": {
+     "cagr": 0.04935521847323776,
+     "volatility": 0.11582781377720282,
+     "sharpe": 0.47402019659073885,
+     "max_drawdown": -0.24931142374499604,
+     "information_ratio": -0.18894993341887295,
+     "years_ahead_of_spy": "2/11",
+     "excess_90": [
+      -0.1051176418528289,
+      0.030095159824190722
+     ],
+     "trades": 208,
+     "days_without_a_pick": 0.157514450867052
+    }
+   }
+  },
+  "breakout/trail20/spy": {
+   "average_information_ratio": 0.30929832669133045,
+   "sizes": {
+    "3": {
+     "cagr": 0.09232576325511621,
+     "volatility": 0.22706165472148337,
+     "sharpe": 0.5023729754511115,
+     "max_drawdown": -0.6009726962179253,
+     "information_ratio": 0.2087124897369378,
+     "years_ahead_of_spy": "7/11",
+     "excess_90": [
+      -0.03395434798988766,
+      0.08448934602978027
+     ],
+     "trades": 19,
+     "days_without_a_pick": 0.085621387283237
+    },
+    "5": {
+     "cagr": 0.09324724577852805,
+     "volatility": 0.21506920021813253,
+     "sharpe": 0.522014400105772,
+     "max_drawdown": -0.6038096735156195,
+     "information_ratio": 0.23566861801479547,
+     "years_ahead_of_spy": "7/11",
+     "excess_90": [
+      -0.028224361278923103,
+      0.0735917443931481
+     ],
+     "trades": 33,
+     "days_without_a_pick": 0.08345375722543352
+    },
+    "10": {
+     "cagr": 0.11281219831064093,
+     "volatility": 0.20664970520910111,
+     "sharpe": 0.6205678698820167,
+     "max_drawdown": -0.5979366948088843,
+     "information_ratio": 0.483513872322258,
+     "years_ahead_of_spy": "6/11",
+     "excess_90": [
+      -0.0018576157226984542,
+      0.08167525257155575
+     ],
+     "trades": 62,
+     "days_without_a_pick": 0.07008670520231214
+    }
+   }
+  },
+  "breakout/trail20/cash": {
+   "average_information_ratio": 0.16343639629156428,
+   "sizes": {
+    "3": {
+     "cagr": 0.10366898107418687,
+     "volatility": 0.16882602211808698,
+     "sharpe": 0.6688740390852815,
+     "max_drawdown": -0.390670753368645,
+     "information_ratio": 0.12799169823027234,
+     "years_ahead_of_spy": "8/11",
+     "excess_90": [
+      -0.05720749801070543,
+      0.10011171486178327
+     ],
+     "trades": 19,
+     "days_without_a_pick": 0.085621387283237
+    },
+    "5": {
+     "cagr": 0.10727316488078942,
+     "volatility": 0.15440007011582166,
+     "sharpe": 0.7373922276484531,
+     "max_drawdown": -0.37486166425985123,
+     "information_ratio": 0.14312875390538418,
+     "years_ahead_of_spy": "7/11",
+     "excess_90": [
+      -0.051339384493779894,
+      0.09760066872496871
+     ],
+     "trades": 33,
+     "days_without_a_pick": 0.08345375722543352
+    },
+    "10": {
+     "cagr": 0.12225160660699608,
+     "volatility": 0.13983968302342178,
+     "sharpe": 0.8949681855391808,
+     "max_drawdown": -0.33422550803479845,
+     "information_ratio": 0.2191887367390364,
+     "years_ahead_of_spy": "8/11",
+     "excess_90": [
+      -0.03462194757878897,
+      0.10592898739243299
+     ],
+     "trades": 62,
+     "days_without_a_pick": 0.07008670520231214
+    }
+   }
+  },
+  "breakout/trend/spy": {
+   "average_information_ratio": 0.1242836381833935,
+   "sizes": {
+    "3": {
+     "cagr": 0.08370713319034495,
+     "volatility": 0.24775306968746125,
+     "sharpe": 0.44844959506181986,
+     "max_drawdown": -0.5887885050965957,
+     "information_ratio": 0.15624572537371278,
+     "years_ahead_of_spy": "5/11",
+     "excess_90": [
+      -0.04936630460100479,
+      0.09353518490738258
+     ],
+     "trades": 133,
+     "days_without_a_pick": 0.21820809248554912
+    },
+    "5": {
+     "cagr": 0.08467562822450114,
+     "volatility": 0.22776482957866692,
+     "sharpe": 0.4708351441194277,
+     "max_drawdown": -0.5749494727739415,
+     "information_ratio": 0.1708748931514058,
+     "years_ahead_of_spy": "4/11",
+     "excess_90": [
+      -0.03072678667617515,
+      0.07030375316022391
+     ],
+     "trades": 213,
+     "days_without_a_pick": 0.20881502890173412
+    },
+    "10": {
+     "cagr": 0.07177060230227483,
+     "volatility": 0.21288990927629559,
+     "sharpe": 0.4320143670775652,
+     "max_drawdown": -0.5631376658086076,
+     "information_ratio": 0.045730296025061894,
+     "years_ahead_of_spy": "4/11",
+     "excess_90": [
+      -0.0298280945726012,
+      0.038845616845911465
+     ],
+     "trades": 360,
+     "days_without_a_pick": 0.1976156069364162
+    }
+   }
+  },
+  "breakout/trend/cash": {
+   "average_information_ratio": -0.1601504447230904,
+   "sizes": {
+    "3": {
+     "cagr": 0.06861984011048028,
+     "volatility": 0.1748920785571139,
+     "sharpe": 0.46719398661604045,
+     "max_drawdown": -0.30920891566461617,
+     "information_ratio": -0.031678850933993724,
+     "years_ahead_of_spy": "4/11",
+     "excess_90": [
+      -0.10380014057245707,
+      0.08502642363873171
+     ],
+     "trades": 133,
+     "days_without_a_pick": 0.21820809248554912
+    },
+    "5": {
+     "cagr": 0.05391598203684489,
+     "volatility": 0.1414161004787373,
+     "sharpe": 0.4423399519808838,
+     "max_drawdown": -0.23820487886239072,
+     "information_ratio": -0.13064572289668097,
+     "years_ahead_of_spy": "3/11",
+     "excess_90": [
+      -0.10875607846896827,
+      0.052825063203098675
+     ],
+     "trades": 213,
+     "days_without_a_pick": 0.20881502890173412
+    },
+    "10": {
+     "cagr": 0.024060117074928833,
+     "volatility": 0.10535258889967902,
+     "sharpe": 0.2785326958910839,
+     "max_drawdown": -0.17222227790149192,
+     "information_ratio": -0.31812676033859655,
+     "years_ahead_of_spy": "3/11",
+     "excess_90": [
+      -0.13267034591480617,
+      0.011252626014735766
+     ],
+     "trades": 360,
+     "days_without_a_pick": 0.1976156069364162
+    }
+   }
+  },
+  "breakout/time/spy": {
+   "average_information_ratio": 0.046280781719673904,
+   "sizes": {
+    "3": {
+     "cagr": 0.09403123277805858,
+     "volatility": 0.2494045861099619,
+     "sharpe": 0.48503438837684,
+     "max_drawdown": -0.5801586154399492,
+     "information_ratio": 0.22474521100810205,
+     "years_ahead_of_spy": "7/11",
+     "excess_90": [
+      -0.0388194840150673,
+      0.09646949357501793
+     ],
+     "trades": 122,
+     "days_without_a_pick": 0.1629335260115607
+    },
+    "5": {
+     "cagr": 0.06878441610880759,
+     "volatility": 0.2301458235643466,
+     "sharpe": 0.4041237816161222,
+     "max_drawdown": -0.5763832825353756,
+     "information_ratio": 0.04019377315612291,
+     "years_ahead_of_spy": "5/11",
+     "excess_90": [
+      -0.05089250322333132,
+      0.05614836629274915
+     ],
+     "trades": 191,
+     "days_without_a_pick": 0.1510115606936416
+    },
+    "10": {
+     "cagr": 0.056856614442743814,
+     "volatility": 0.21743250465832017,
+     "sharpe": 0.36301390355447105,
+     "max_drawdown": -0.5791475794297546,
+     "information_ratio": -0.12609663900520324,
+     "years_ahead_of_spy": "5/11",
+     "excess_90": [
+      -0.047166604740897504,
+      0.02560114275654177
+     ],
+     "trades": 330,
+     "days_without_a_pick": 0.15209537572254336
+    }
+   }
+  },
+  "breakout/time/cash": {
+   "average_information_ratio": -0.09295349227628073,
+   "sizes": {
+    "3": {
+     "cagr": 0.0984740606920409,
+     "volatility": 0.1854490165519085,
+     "sharpe": 0.599338076572621,
+     "max_drawdown": -0.4103466902352265,
+     "information_ratio": 0.10547417410943681,
+     "years_ahead_of_spy": "7/11",
+     "excess_90": [
+      -0.06917156983405037,
+      0.10596128123364128
+     ],
+     "trades": 122,
+     "days_without_a_pick": 0.1629335260115607
+    },
+    "5": {
+     "cagr": 0.0561544000023404,
+     "volatility": 0.15381320596953532,
+     "sharpe": 0.43228271636231375,
+     "max_drawdown": -0.3408637624389055,
+     "information_ratio": -0.11613781917729343,
+     "years_ahead_of_spy": "5/11",
+     "excess_90": [
+      -0.10287274588998745,
+      0.052404951791173444
+     ],
+     "trades": 191,
+     "days_without_a_pick": 0.1510115606936416
+    },
+    "10": {
+     "cagr": 0.03324952753090127,
+     "volatility": 0.1257405360061641,
+     "sharpe": 0.32313789985671876,
+     "max_drawdown": -0.25357444758427783,
+     "information_ratio": -0.2681968317609856,
+     "years_ahead_of_spy": "2/11",
+     "excess_90": [
+      -0.1200979398059237,
+      0.020922586973514665
+     ],
+     "trades": 330,
+     "days_without_a_pick": 0.15209537572254336
+    }
+   }
+  },
+  "breakout/gradual/spy": {
+   "average_information_ratio": 0.3005736570128652,
+   "sizes": {
+    "3": {
+     "cagr": 0.08512902717494253,
+     "volatility": 0.2132058426707103,
+     "sharpe": 0.48973678307153934,
+     "max_drawdown": -0.5925633606192005,
+     "information_ratio": 0.1790281372915634,
+     "years_ahead_of_spy": "7/11",
+     "excess_90": [
+      -0.028359716774842402,
+      0.0595135777877089
+     ],
+     "trades": 19,
+     "days_without_a_pick": 0.085621387283237
+    },
+    "5": {
+     "cagr": 0.08854257656624509,
+     "volatility": 0.2066362428342754,
+     "sharpe": 0.5138507383765768,
+     "max_drawdown": -0.579640183035225,
+     "information_ratio": 0.23834194899259553,
+     "years_ahead_of_spy": "7/11",
+     "excess_90": [
+      -0.018243130847855834,
+      0.0540780694113052
+     ],
+     "trades": 33,
+     "days_without_a_pick": 0.08345375722543352
+    },
+    "10": {
+     "cagr": 0.10161285554405719,
+     "volatility": 0.20110194629818867,
+     "sharpe": 0.5817522663569581,
+     "max_drawdown": -0.5753197205168409,
+     "information_ratio": 0.48435088475443666,
+     "years_ahead_of_spy": "7/11",
+     "excess_90": [
+      -0.0004745024659789747,
+      0.05740033395051452
+     ],
+     "trades": 62,
+     "days_without_a_pick": 0.07008670520231214
+    }
+   }
+  },
+  "breakout/gradual/cash": {
+   "average_information_ratio": 0.005798092304156396,
+   "sizes": {
+    "3": {
+     "cagr": 0.08735772626444782,
+     "volatility": 0.1250248379539213,
+     "sharpe": 0.7325205125281052,
+     "max_drawdown": -0.3126546830600667,
+     "information_ratio": 0.016199068310408148,
+     "years_ahead_of_spy": "7/11",
+     "excess_90": [
+      -0.06741089739128826,
+      0.07241614548295756
+     ],
+     "trades": 19,
+     "days_without_a_pick": 0.085621387283237
+    },
+    "5": {
+     "cagr": 0.08165443359890734,
+     "volatility": 0.11534545397121192,
+     "sharpe": 0.7383465711320033,
+     "max_drawdown": -0.26598183660500785,
+     "information_ratio": -0.0204541650844042,
+     "years_ahead_of_spy": "6/11",
+     "excess_90": [
+      -0.07305521188770026,
+      0.06274325583653284
+     ],
+     "trades": 33,
+     "days_without_a_pick": 0.08345375722543352
+    },
+    "10": {
+     "cagr": 0.09110331424901208,
+     "volatility": 0.10081356525006469,
+     "sharpe": 0.9154682998472544,
+     "max_drawdown": -0.2345097235801431,
+     "information_ratio": 0.02164937368646524,
+     "years_ahead_of_spy": "5/11",
+     "excess_90": [
+      -0.06329182568238559,
+      0.0674899201642413
+     ],
+     "trades": 62,
+     "days_without_a_pick": 0.07008670520231214
+    }
+   }
+  },
+  "pullback/trail10/spy": {
+   "average_information_ratio": -0.03830931275035038,
+   "sizes": {
+    "3": {
+     "cagr": 0.045274730254644346,
+     "volatility": 0.22875330978102218,
+     "sharpe": 0.3079477703806583,
+     "max_drawdown": -0.6175691279349452,
+     "information_ratio": -0.14195247893835997,
+     "years_ahead_of_spy": "6/11",
+     "excess_90": [
+      -0.08951817574288591,
+      0.04882251412074443
+     ],
+     "trades": 88,
+     "days_without_a_pick": 0.11054913294797687
+    },
+    "5": {
+     "cagr": 0.05465657258663881,
+     "volatility": 0.21627328589191128,
+     "sharpe": 0.3541445001925394,
+     "max_drawdown": -0.5904404634880985,
+     "information_ratio": -0.11986176888330367,
+     "years_ahead_of_spy": "6/11",
+     "excess_90": [
+      -0.07191197387702317,
+      0.041974908657479
+     ],
+     "trades": 135,
+     "days_without_a_pick": 0.10838150289017341
+    },
+    "10": {
+     "cagr": 0.08128914806255039,
+     "volatility": 0.20642549705541674,
+     "sharpe": 0.48177636943780033,
+     "max_drawdown": -0.5690139907866043,
+     "information_ratio": 0.1468863095706125,
+     "years_ahead_of_spy": "7/11",
+     "excess_90": [
+      -0.034824487805034186,
+      0.05084821227634782
+     ],
+     "trades": 225,
+     "days_without_a_pick": 0.09465317919075145
+    }
+   }
+  },
+  "pullback/trail10/cash": {
+   "average_information_ratio": -0.07138471542886782,
+   "sizes": {
+    "3": {
+     "cagr": 0.05172794879693665,
+     "volatility": 0.16960198021177486,
+     "sharpe": 0.38245567322229046,
+     "max_drawdown": -0.36957117182376553,
+     "information_ratio": -0.12138530489367283,
+     "years_ahead_of_spy": "5/11",
+     "excess_90": [
+      -0.11506555355241022,
+      0.062341910059486756
+     ],
+     "trades": 88,
+     "days_without_a_pick": 0.11054913294797687
+    },
+    "5": {
+     "cagr": 0.06109057654083383,
+     "volatility": 0.14946624556436916,
+     "sharpe": 0.4716675334852728,
+     "max_drawdown": -0.26188556917876815,
+     "information_ratio": -0.10041470272062142,
+     "years_ahead_of_spy": "6/11",
+     "excess_90": [
+      -0.10145247311976485,
+      0.058714834655267514
+     ],
+     "trades": 135,
+     "days_without_a_pick": 0.10838150289017341
+    },
+    "10": {
+     "cagr": 0.08492136993943666,
+     "volatility": 0.12991717491686677,
+     "sharpe": 0.6925590342527836,
+     "max_drawdown": -0.18271214968548966,
+     "information_ratio": 0.007645861327690782,
+     "years_ahead_of_spy": "6/11",
+     "excess_90": [
+      -0.07163728190172339,
+      0.06760397308650776
+     ],
+     "trades": 225,
+     "days_without_a_pick": 0.09465317919075145
+    }
+   }
+  },
+  "pullback/trail20/spy": {
+   "average_information_ratio": 0.19296651017593522,
+   "sizes": {
+    "3": {
+     "cagr": 0.08395716263133068,
+     "volatility": 0.23055100838298284,
+     "sharpe": 0.46487436584266645,
+     "max_drawdown": -0.5385897929653416,
+     "information_ratio": 0.14332369899926745,
+     "years_ahead_of_spy": "6/11",
+     "excess_90": [
+      -0.05371422235317873,
+      0.08340960714628147
+     ],
+     "trades": 23,
+     "days_without_a_pick": 0.06502890173410404
+    },
+    "5": {
+     "cagr": 0.0919980549118602,
+     "volatility": 0.22124313886601144,
+     "sharpe": 0.508347829977661,
+     "max_drawdown": -0.5361281536351308,
+     "information_ratio": 0.2150529798216197,
+     "years_ahead_of_spy": "6/11",
+     "excess_90": [
+      -0.034542269547249836,
+      0.07812091978333618
+     ],
+     "trades": 35,
+     "days_without_a_pick": 0.05852601156069364
+    },
+    "10": {
+     "cagr": 0.08978261469404392,
+     "volatility": 0.20395923579539507,
+     "sharpe": 0.5234390142276545,
+     "max_drawdown": -0.5412405957241032,
+     "information_ratio": 0.2205228517069185,
+     "years_ahead_of_spy": "6/11",
+     "excess_90": [
+      -0.026396506674373144,
+      0.058168353051138016
+     ],
+     "trades": 60,
+     "days_without_a_pick": 0.05852601156069364
+    }
+   }
+  },
+  "pullback/trail20/cash": {
+   "average_information_ratio": 0.09020154976786017,
+   "sizes": {
+    "3": {
+     "cagr": 0.08373841953661709,
+     "volatility": 0.17911633280096897,
+     "sharpe": 0.5386741205733636,
+     "max_drawdown": -0.2805440799728981,
+     "information_ratio": 0.04176577761908702,
+     "years_ahead_of_spy": "4/11",
+     "excess_90": [
+      -0.07901352978570388,
+      0.08988310933982675
+     ],
+     "trades": 23,
+     "days_without_a_pick": 0.06502890173410404
+    },
+    "5": {
+     "cagr": 0.09978708041758377,
+     "volatility": 0.1675262256054837,
+     "sharpe": 0.6517381667614723,
+     "max_drawdown": -0.2425304968043286,
+     "information_ratio": 0.11701058759672957,
+     "years_ahead_of_spy": "5/11",
+     "excess_90": [
+      -0.05971803434562102,
+      0.0960429100755065
+     ],
+     "trades": 35,
+     "days_without_a_pick": 0.05852601156069364
+    },
+    "10": {
+     "cagr": 0.10099358607688291,
+     "volatility": 0.14401841072191218,
+     "sharpe": 0.7402714867497291,
+     "max_drawdown": -0.21619991163067287,
+     "information_ratio": 0.11182828408776395,
+     "years_ahead_of_spy": "7/11",
+     "excess_90": [
+      -0.05268604650808227,
+      0.08169592641595563
+     ],
+     "trades": 60,
+     "days_without_a_pick": 0.05852601156069364
+    }
+   }
+  },
+  "pullback/trend/spy": {
+   "average_information_ratio": 0.218355389523908,
+   "sizes": {
+    "3": {
+     "cagr": 0.07165217927250667,
+     "volatility": 0.2572404597777193,
+     "sharpe": 0.3978182732185201,
+     "max_drawdown": -0.6044092669244072,
+     "information_ratio": 0.08892701380493347,
+     "years_ahead_of_spy": "4/11",
+     "excess_90": [
+      -0.06817380611899745,
+      0.09067242669795349
+     ],
+     "trades": 244,
+     "days_without_a_pick": 0.18208092485549132
+    },
+    "5": {
+     "cagr": 0.08663290330386086,
+     "volatility": 0.2401323951968351,
+     "sharpe": 0.4661896696560917,
+     "max_drawdown": -0.5933317821052524,
+     "information_ratio": 0.18815456003363795,
+     "years_ahead_of_spy": "4/11",
+     "excess_90": [
+      -0.04077504581413552,
+      0.08462737973891062
+     ],
+     "trades": 387,
+     "days_without_a_pick": 0.17666184971098267
+    },
+    "10": {
+     "cagr": 0.10225206487297522,
+     "volatility": 0.22206924502330452,
+     "sharpe": 0.5494950002201006,
+     "max_drawdown": -0.5723183473443507,
+     "information_ratio": 0.3779845947331527,
+     "years_ahead_of_spy": "7/11",
+     "excess_90": [
+      -0.012997538109840072,
+      0.07719453608260866
+     ],
+     "trades": 708,
+     "days_without_a_pick": 0.17196531791907516
+    }
+   }
+  },
+  "pullback/trend/cash": {
+   "average_information_ratio": -0.08372109797200931,
+   "sizes": {
+    "3": {
+     "cagr": 0.03999808620629475,
+     "volatility": 0.19642848951277767,
+     "sharpe": 0.2982652148373009,
+     "max_drawdown": -0.4495457176394474,
+     "information_ratio": -0.13639453816857475,
+     "years_ahead_of_spy": "3/11",
+     "excess_90": [
+      -0.13741606971538642,
+      0.06424862874261662
+     ],
+     "trades": 244,
+     "days_without_a_pick": 0.18208092485549132
+    },
+    "5": {
+     "cagr": 0.06261756289801412,
+     "volatility": 0.1700051263417073,
+     "sharpe": 0.44260292452984534,
+     "max_drawdown": -0.3919407378076871,
+     "information_ratio": -0.06634884311514931,
+     "years_ahead_of_spy": "4/11",
+     "excess_90": [
+      -0.10635332517650091,
+      0.06835525796326786
+     ],
+     "trades": 387,
+     "days_without_a_pick": 0.17666184971098267
+    },
+    "10": {
+     "cagr": 0.07299889225103717,
+     "volatility": 0.13557614624687725,
+     "sharpe": 0.5877280847404431,
+     "max_drawdown": -0.269206922185656,
+     "information_ratio": -0.048419912632303885,
+     "years_ahead_of_spy": "4/11",
+     "excess_90": [
+      -0.08668435069733296,
+      0.06385464650418315
+     ],
+     "trades": 708,
+     "days_without_a_pick": 0.17196531791907516
+    }
+   }
+  },
+  "pullback/time/spy": {
+   "average_information_ratio": 0.178149328682616,
+   "sizes": {
+    "3": {
+     "cagr": 0.06839462541845687,
+     "volatility": 0.2508151133223843,
+     "sharpe": 0.3893957808846068,
+     "max_drawdown": -0.6746239629734133,
+     "information_ratio": 0.06188227646977506,
+     "years_ahead_of_spy": "7/11",
+     "excess_90": [
+      -0.07035420056892336,
+      0.08380783821165563
+     ],
+     "trades": 142,
+     "days_without_a_pick": 0.11921965317919075
+    },
+    "5": {
+     "cagr": 0.08973279077066687,
+     "volatility": 0.23588613555851204,
+     "sharpe": 0.48232343659309085,
+     "max_drawdown": -0.6439989450651501,
+     "information_ratio": 0.21165482152490833,
+     "years_ahead_of_spy": "7/11",
+     "excess_90": [
+      -0.03905351492978355,
+      0.08707256149405408
+     ],
+     "trades": 227,
+     "days_without_a_pick": 0.11524566473988439
+    },
+    "10": {
+     "cagr": 0.09133129720502375,
+     "volatility": 0.22129522755340383,
+     "sharpe": 0.5056203966299045,
+     "max_drawdown": -0.5926737310567254,
+     "information_ratio": 0.2609108880531646,
+     "years_ahead_of_spy": "7/11",
+     "excess_90": [
+      -0.024461141485247896,
+      0.07157661588423926
+     ],
+     "trades": 416,
+     "days_without_a_pick": 0.10404624277456648
+    }
+   }
+  },
+  "pullback/time/cash": {
+   "average_information_ratio": 0.027136542973337143,
+   "sizes": {
+    "3": {
+     "cagr": 0.06477680625220694,
+     "volatility": 0.19504680794546603,
+     "sharpe": 0.419759844750285,
+     "max_drawdown": -0.4849709584773223,
+     "information_ratio": -0.03258874930398257,
+     "years_ahead_of_spy": "6/11",
+     "excess_90": [
+      -0.10550348329144918,
+      0.08731191818554843
+     ],
+     "trades": 142,
+     "days_without_a_pick": 0.11921965317919075
+    },
+    "5": {
+     "cagr": 0.08962635775634964,
+     "volatility": 0.17397998140128101,
+     "sharpe": 0.5806562178839944,
+     "max_drawdown": -0.3997582939435155,
+     "information_ratio": 0.06452296742548574,
+     "years_ahead_of_spy": "7/11",
+     "excess_90": [
+      -0.07482597182292573,
+      0.09779347348476229
+     ],
+     "trades": 227,
+     "days_without_a_pick": 0.11524566473988439
+    },
+    "10": {
+     "cagr": 0.09003818136531416,
+     "volatility": 0.14898778938812918,
+     "sharpe": 0.6534162657046737,
+     "max_drawdown": -0.2714019136660629,
+     "information_ratio": 0.04947541079850825,
+     "years_ahead_of_spy": "4/11",
+     "excess_90": [
+      -0.06754136496707722,
+      0.08213072147655431
+     ],
+     "trades": 416,
+     "days_without_a_pick": 0.10404624277456648
+    }
+   }
+  },
+  "pullback/gradual/spy": {
+   "average_information_ratio": 0.07901222064357627,
+   "sizes": {
+    "3": {
+     "cagr": 0.07353180174843721,
+     "volatility": 0.21419895104114742,
+     "sharpe": 0.43829556944875997,
+     "max_drawdown": -0.5455495950940389,
+     "information_ratio": 0.05783872340999467,
+     "years_ahead_of_spy": "5/11",
+     "excess_90": [
+      -0.0432742457038431,
+      0.04791846614870142
+     ],
+     "trades": 23,
+     "days_without_a_pick": 0.06502890173410404
+    },
+    "5": {
+     "cagr": 0.07407994398431872,
+     "volatility": 0.20775799304149617,
+     "sharpe": 0.44778362303463065,
+     "max_drawdown": -0.5392657946563764,
+     "information_ratio": 0.058419707608362806,
+     "years_ahead_of_spy": "6/11",
+     "excess_90": [
+      -0.03433962728486971,
+      0.03944438898673594
+     ],
+     "trades": 35,
+     "days_without_a_pick": 0.05852601156069364
+    },
+    "10": {
+     "cagr": 0.07846395868957434,
+     "volatility": 0.19900391376977256,
+     "sharpe": 0.47899369087387733,
+     "max_drawdown": -0.5458343930689233,
+     "information_ratio": 0.12077823091237132,
+     "years_ahead_of_spy": "5/11",
+     "excess_90": [
+      -0.022776865851009666,
+      0.03236606748208494
+     ],
+     "trades": 60,
+     "days_without_a_pick": 0.05852601156069364
+    }
+   }
+  },
+  "pullback/gradual/cash": {
+   "average_information_ratio": -0.15602552781429443,
+   "sizes": {
+    "3": {
+     "cagr": 0.05050080627510911,
+     "volatility": 0.12383513602804523,
+     "sharpe": 0.4598799119431978,
+     "max_drawdown": -0.2366273926757232,
+     "information_ratio": -0.18016137903588636,
+     "years_ahead_of_spy": "4/11",
+     "excess_90": [
+      -0.10710564706150252,
+      0.04018276408725298
+     ],
+     "trades": 23,
+     "days_without_a_pick": 0.06502890173410404
+    },
+    "5": {
+     "cagr": 0.05709341935314094,
+     "volatility": 0.11457568658002357,
+     "sharpe": 0.5419929339766055,
+     "max_drawdown": -0.1885745186493072,
+     "information_ratio": -0.158268658301945,
+     "years_ahead_of_spy": "3/11",
+     "excess_90": [
+      -0.09676422576118844,
+      0.041066719070984595
+     ],
+     "trades": 35,
+     "days_without_a_pick": 0.05852601156069364
+    },
+    "10": {
+     "cagr": 0.0647005434253316,
+     "volatility": 0.09988383019670549,
+     "sharpe": 0.6777270034396814,
+     "max_drawdown": -0.15936533871339886,
+     "information_ratio": -0.12964654610505194,
+     "years_ahead_of_spy": "5/11",
+     "excess_90": [
+      -0.08623578434508442,
+      0.04095104936949044
+     ],
+     "trades": 60,
+     "days_without_a_pick": 0.05852601156069364
+    }
+   }
+  }
+ },
+ "selected": "breakout/trail20/spy",
+ "default": "5/equal",
+ "held_out": {
+  "1/equal": {
+   "slice": {
+    "cagr": 0.005136538462236162,
+    "volatility": 0.2501646673471016,
+    "sharpe": 0.14649455831584607,
+    "max_drawdown": -0.4904409206968591,
+    "information_ratio": -0.4900491492921175,
+    "years_ahead_of_spy": "3/11",
+    "excess_90": [
+     -0.22636373371317034,
+     -0.0017640191675106947
+    ]
+   },
+   "slice_high_cost": {
+    "cagr": 0.0019743818251096723,
+    "volatility": 0.2501996102771048,
+    "sharpe": 0.13392036155031106,
+    "max_drawdown": -0.49425496850273165,
+    "information_ratio": -0.5036042080638826,
+    "years_ahead_of_spy": "3/11",
+    "excess_90": [
+     -0.23004571349952438,
+     -0.004375900347780704
+    ]
+   },
+   "spy": {
+    "cagr": 0.14174709056502777,
+    "volatility": 0.17825294407517972,
+    "sharpe": 0.8331935065604419,
+    "max_drawdown": -0.3371725657675002,
+    "information_ratio": 0.0,
+    "years_ahead_of_spy": "0/11",
+    "excess_90": [
+     0.0,
+     0.0
+    ]
+   },
+   "account_80_20": {
+    "cagr": 0.11783533100296206,
+    "volatility": 0.1717873113739139,
+    "sharpe": 0.7347143429080467,
+    "max_drawdown": -0.32117948065265567,
+    "information_ratio": -0.4813748075023192,
+    "years_ahead_of_spy": "3/11",
+    "excess_90": [
+     -0.04540303488797615,
+     0.0004855531997701873
+    ]
+   },
+   "penalised_cagr": -0.004635301902066263,
+   "days_without_a_pick": 0.0694645441389291,
+   "trades": {
+    "trades": 11,
+    "won": 0.2727272727272727,
+    "median_gain": -0.056186822841632345,
+    "mean_gain": -0.016851816005219122,
+    "days_held_10_50_90": [
+     73.0,
+     167.0,
+     467.0
+    ],
+    "reached_10pct": 9,
+    "kept_of_best_gain": -0.17257435987115963,
+    "top_trades": [
+     [
+      "TGT",
+      0.294
+     ],
+     [
+      "LLY",
+      0.221
+     ],
+     [
+      "NI",
+      0.12
+     ]
+    ]
+   },
+   "random_among_strongest": {
+    "annual_return_5_50_95": [
+     -0.0284,
+     0.0393,
+     0.0782
+    ],
+    "worst_drop_5_50_95": [
+     -0.6436,
+     -0.4904,
+     -0.4904
+    ],
+    "share_ahead_of_spy": 0.0
+   },
+   "random_members": {
+    "annual_return_5_50_95": [
+     -0.0212,
+     0.098,
+     0.2358
+    ],
+    "worst_drop_5_50_95": [
+     -0.698,
+     -0.4688,
+     -0.3164
+    ]
+   },
+   "yearly": {
+    "2016": {
+     "slice": -0.0309,
+     "SPY": 0.12
+    },
+    "2017": {
+     "slice": 0.1985,
+     "SPY": 0.2171
+    },
+    "2018": {
+     "slice": -0.3358,
+     "SPY": -0.0457
+    },
+    "2019": {
+     "slice": 0.0837,
+     "SPY": 0.3122
+    },
+    "2020": {
+     "slice": 0.0133,
+     "SPY": 0.1833
+    },
+    "2021": {
+     "slice": 0.3291,
+     "SPY": 0.2873
+    },
+    "2022": {
+     "slice": 0.0281,
+     "SPY": -0.1818
+    },
+    "2023": {
+     "slice": -0.2812,
+     "SPY": 0.2618
+    },
+    "2024": {
+     "slice": 0.2725,
+     "SPY": 0.2489
+    },
+    "2025": {
+     "slice": 0.1681,
+     "SPY": 0.1772
+    },
+    "2026": {
+     "slice": -0.1447,
+     "SPY": 0.0845
+    }
+   },
+   "checks": {
+    "beats_spy": false,
+    "beats_spy_high_cost": false,
+    "sharpe": false,
+    "beats_spy_after_survivorship_penalty": false,
+    "not_a_few_lucky_picks": false,
+    "beats_random_members": false,
+    "neighbors_beat_spy": false
+   },
+   "edge_established": false,
+   "passed": false
+  },
+  "3/equal": {
+   "slice": {
+    "cagr": 0.10303073836071786,
+    "volatility": 0.19071922413567535,
+    "sharpe": 0.6099159002487305,
+    "max_drawdown": -0.24982396050159317,
+    "information_ratio": -0.21537037342889162,
+    "years_ahead_of_spy": "4/11",
+    "excess_90": [
+     -0.1023109432541596,
+     0.03713702699295356
+    ]
+   },
+   "slice_high_cost": {
+    "cagr": 0.100416491847106,
+    "volatility": 0.19063150800036768,
+    "sharpe": 0.5976606684190607,
+    "max_drawdown": -0.2505223445377107,
+    "information_ratio": -0.2314337294180778,
+    "years_ahead_of_spy": "4/11",
+    "excess_90": [
+     -0.10485996711765629,
+     0.03480264772191255
+    ]
+   },
+   "spy": {
+    "cagr": 0.14174709056502777,
+    "volatility": 0.17825294407517972,
+    "sharpe": 0.8331935065604419,
+    "max_drawdown": -0.3371725657675002,
+    "information_ratio": 0.0,
+    "years_ahead_of_spy": "0/11",
+    "excess_90": [
+     0.0,
+     0.0
+    ]
+   },
+   "account_80_20": {
+    "cagr": 0.1352252329649004,
+    "volatility": 0.17045733848218234,
+    "sharpe": 0.8296832970969871,
+    "max_drawdown": -0.31826233006549964,
+    "information_ratio": -0.23283841106973013,
+    "years_ahead_of_spy": "4/11",
+    "excess_90": [
+     -0.021131328153957102,
+     0.00713829001622379
+    ]
+   },
+   "penalised_cagr": 0.09325889799641543,
+   "days_without_a_pick": 0.01881331403762663,
+   "trades": {
+    "trades": 27,
+    "won": 0.4074074074074074,
+    "median_gain": -0.05289119597671521,
+    "mean_gain": 0.10071237398793455,
+    "days_held_10_50_90": [
+     27.4,
+     167.0,
+     578.8000000000003
+    ],
+    "reached_10pct": 19,
+    "kept_of_best_gain": 0.20782341111523345,
+    "top_trades": [
+     [
+      "FICO",
+      1.087
+     ],
+     [
+      "HWM",
+      0.831
+     ],
+     [
+      "MCK",
+      0.769
+     ]
+    ]
+   },
+   "random_among_strongest": {
+    "annual_return_5_50_95": [
+     0.0549,
+     0.0904,
+     0.1266
+    ],
+    "worst_drop_5_50_95": [
+     -0.3128,
+     -0.2498,
+     -0.2498
+    ],
+    "share_ahead_of_spy": 0.02
+   },
+   "random_members": {
+    "annual_return_5_50_95": [
+     0.0597,
+     0.1058,
+     0.1791
+    ],
+    "worst_drop_5_50_95": [
+     -0.4625,
+     -0.3481,
+     -0.2884
+    ]
+   },
+   "yearly": {
+    "2016": {
+     "slice": 0.068,
+     "SPY": 0.12
+    },
+    "2017": {
+     "slice": 0.2498,
+     "SPY": 0.2171
+    },
+    "2018": {
+     "slice": -0.0523,
+     "SPY": -0.0457
+    },
+    "2019": {
+     "slice": 0.1658,
+     "SPY": 0.3122
+    },
+    "2020": {
+     "slice": -0.0729,
+     "SPY": 0.1833
+    },
+    "2021": {
+     "slice": 0.1777,
+     "SPY": 0.2873
+    },
+    "2022": {
+     "slice": -0.0,
+     "SPY": -0.1818
+    },
+    "2023": {
+     "slice": 0.0881,
+     "SPY": 0.2618
+    },
+    "2024": {
+     "slice": 0.3296,
+     "SPY": 0.2489
+    },
+    "2025": {
+     "slice": 0.2642,
+     "SPY": 0.1772
+    },
+    "2026": {
+     "slice": -0.0044,
+     "SPY": 0.0845
+    }
+   },
+   "checks": {
+    "beats_spy": false,
+    "beats_spy_high_cost": false,
+    "sharpe": false,
+    "beats_spy_after_survivorship_penalty": false,
+    "not_a_few_lucky_picks": false,
+    "beats_random_members": false,
+    "neighbors_beat_spy": false
+   },
+   "edge_established": false,
+   "passed": false
+  },
+  "5/equal": {
+   "slice": {
+    "cagr": 0.09814119256113507,
+    "volatility": 0.1742955443717317,
+    "sharpe": 0.6245993632611421,
+    "max_drawdown": -0.28412475034368456,
+    "information_ratio": -0.3136686689365392,
+    "years_ahead_of_spy": "4/11",
+    "excess_90": [
+     -0.10423769377946407,
+     0.02493387281006461
+    ]
+   },
+   "slice_high_cost": {
+    "cagr": 0.09574863306356618,
+    "volatility": 0.17422191905162904,
+    "sharpe": 0.6122695721236162,
+    "max_drawdown": -0.28538842512785745,
+    "information_ratio": -0.3310220039841518,
+    "years_ahead_of_spy": "4/11",
+    "excess_90": [
+     -0.10639022487591719,
+     0.022955035431328565
+    ]
+   },
+   "spy": {
+    "cagr": 0.14174709056502777,
+    "volatility": 0.17825294407517972,
+    "sharpe": 0.8331935065604419,
+    "max_drawdown": -0.3371725657675002,
+    "information_ratio": 0.0,
+    "years_ahead_of_spy": "0/11",
+    "excess_90": [
+     0.0,
+     0.0
+    ]
+   },
+   "account_80_20": {
+    "cagr": 0.1338130451329682,
+    "volatility": 0.16993879877247825,
+    "sharpe": 0.8243635776775162,
+    "max_drawdown": -0.3248551986023459,
+    "information_ratio": -0.3299444949461166,
+    "years_ahead_of_spy": "4/11",
+    "excess_90": [
+     -0.02135753937700184,
+     0.004580286949821146
+    ]
+   },
+   "penalised_cagr": 0.08836935219683265,
+   "days_without_a_pick": 0.01881331403762663,
+   "trades": {
+    "trades": 42,
+    "won": 0.42857142857142855,
+    "median_gain": -0.039653362200455955,
+    "mean_gain": 0.08306721070658744,
+    "days_held_10_50_90": [
+     25.1,
+     169.0,
+     644.7999999999998
+    ],
+    "reached_10pct": 28,
+    "kept_of_best_gain": 0.2143622804489161,
+    "top_trades": [
+     [
+      "FICO",
+      1.087
+     ],
+     [
+      "HWM",
+      0.9
+     ],
+     [
+      "MCK",
+      0.769
+     ]
+    ]
+   },
+   "random_among_strongest": {
+    "annual_return_5_50_95": [
+     0.0616,
+     0.0886,
+     0.1169
+    ],
+    "worst_drop_5_50_95": [
+     -0.3069,
+     -0.2859,
+     -0.2841
+    ],
+    "share_ahead_of_spy": 0.0
+   },
+   "random_members": {
+    "annual_return_5_50_95": [
+     0.0763,
+     0.1127,
+     0.1622
+    ],
+    "worst_drop_5_50_95": [
+     -0.4022,
+     -0.333,
+     -0.2884
+    ]
+   },
+   "yearly": {
+    "2016": {
+     "slice": 0.0759,
+     "SPY": 0.12
+    },
+    "2017": {
+     "slice": 0.1754,
+     "SPY": 0.2171
+    },
+    "2018": {
+     "slice": 0.0443,
+     "SPY": -0.0457
+    },
+    "2019": {
+     "slice": 0.1434,
+     "SPY": 0.3122
+    },
+    "2020": {
+     "slice": -0.0077,
+     "SPY": 0.1833
+    },
+    "2021": {
+     "slice": 0.1833,
+     "SPY": 0.2873
+    },
+    "2022": {
+     "slice": -0.0745,
+     "SPY": -0.1818
+    },
+    "2023": {
+     "slice": 0.0588,
+     "SPY": 0.2618
+    },
+    "2024": {
+     "slice": 0.2468,
+     "SPY": 0.2489
+    },
+    "2025": {
+     "slice": 0.1844,
+     "SPY": 0.1772
+    },
+    "2026": {
+     "slice": 0.0883,
+     "SPY": 0.0845
+    }
+   },
+   "checks": {
+    "beats_spy": false,
+    "beats_spy_high_cost": false,
+    "sharpe": false,
+    "beats_spy_after_survivorship_penalty": false,
+    "not_a_few_lucky_picks": false,
+    "beats_random_members": false,
+    "neighbors_beat_spy": false
+   },
+   "edge_established": false,
+   "passed": false
+  },
+  "10/equal": {
+   "slice": {
+    "cagr": 0.0892875478353441,
+    "volatility": 0.17191976868827735,
+    "sharpe": 0.5837268302349361,
+    "max_drawdown": -0.28125929809019523,
+    "information_ratio": -0.4455973397440946,
+    "years_ahead_of_spy": "3/11",
+    "excess_90": [
+     -0.10446004287656964,
+     0.003470802383357299
+    ]
+   },
+   "slice_high_cost": {
+    "cagr": 0.08690802953611443,
+    "volatility": 0.17185342455172847,
+    "sharpe": 0.5711607681842076,
+    "max_drawdown": -0.28253410376965027,
+    "information_ratio": -0.4658997735652719,
+    "years_ahead_of_spy": "3/11",
+    "excess_90": [
+     -0.10672782329615514,
+     0.0013833658720221451
+    ]
+   },
+   "spy": {
+    "cagr": 0.14174709056502777,
+    "volatility": 0.17825294407517972,
+    "sharpe": 0.8331935065604419,
+    "max_drawdown": -0.3371725657675002,
+    "information_ratio": 0.0,
+    "years_ahead_of_spy": "0/11",
+    "excess_90": [
+     0.0,
+     0.0
+    ]
+   },
+   "account_80_20": {
+    "cagr": 0.13166121391605468,
+    "volatility": 0.17159476610799254,
+    "sharpe": 0.8069815613543198,
+    "max_drawdown": -0.3247410564258839,
+    "information_ratio": -0.4629709551853587,
+    "years_ahead_of_spy": "3/11",
+    "excess_90": [
+     -0.021204796819335014,
+     0.0003872380257607609
+    ]
+   },
+   "penalised_cagr": 0.07951570747104167,
+   "days_without_a_pick": 0.01881331403762663,
+   "trades": {
+    "trades": 88,
+    "won": 0.4431818181818182,
+    "median_gain": -0.029454782247306854,
+    "mean_gain": 0.06728598881657104,
+    "days_held_10_50_90": [
+     25.700000000000003,
+     164.0,
+     565.5999999999997
+    ],
+    "reached_10pct": 57,
+    "kept_of_best_gain": 0.22090114978259873,
+    "top_trades": [
+     [
+      "NVDA",
+      1.287
+     ],
+     [
+      "FICO",
+      1.087
+     ],
+     [
+      "LLY",
+      0.988
+     ]
+    ]
+   },
+   "random_among_strongest": {
+    "annual_return_5_50_95": [
+     0.0634,
+     0.0763,
+     0.0908
+    ],
+    "worst_drop_5_50_95": [
+     -0.2894,
+     -0.2814,
+     -0.2739
+    ],
+    "share_ahead_of_spy": 0.0
+   },
+   "random_members": {
+    "annual_return_5_50_95": [
+     0.0777,
+     0.1221,
+     0.1556
+    ],
+    "worst_drop_5_50_95": [
+     -0.3569,
+     -0.3251,
+     -0.2849
+    ]
+   },
+   "yearly": {
+    "2016": {
+     "slice": 0.0269,
+     "SPY": 0.12
+    },
+    "2017": {
+     "slice": 0.1855,
+     "SPY": 0.2171
+    },
+    "2018": {
+     "slice": -0.0181,
+     "SPY": -0.0457
+    },
+    "2019": {
+     "slice": 0.2047,
+     "SPY": 0.3122
+    },
+    "2020": {
+     "slice": 0.0653,
+     "SPY": 0.1833
+    },
+    "2021": {
+     "slice": 0.1258,
+     "SPY": 0.2873
+    },
+    "2022": {
+     "slice": -0.1186,
+     "SPY": -0.1818
+    },
+    "2023": {
+     "slice": 0.1021,
+     "SPY": 0.2618
+    },
+    "2024": {
+     "slice": 0.2988,
+     "SPY": 0.2489
+    },
+    "2025": {
+     "slice": 0.1146,
+     "SPY": 0.1772
+    },
+    "2026": {
+     "slice": 0.0521,
+     "SPY": 0.0845
+    }
+   },
+   "checks": {
+    "beats_spy": false,
+    "beats_spy_high_cost": false,
+    "sharpe": false,
+    "beats_spy_after_survivorship_penalty": false,
+    "not_a_few_lucky_picks": false,
+    "beats_random_members": false,
+    "neighbors_beat_spy": false
+   },
+   "edge_established": false,
+   "passed": false
+  },
+  "20/equal": {
+   "slice": {
+    "cagr": 0.08867377909320084,
+    "volatility": 0.17256228716329453,
+    "sharpe": 0.5789403101728147,
+    "max_drawdown": -0.28828440311684755,
+    "information_ratio": -0.4843195147090597,
+    "years_ahead_of_spy": "3/11",
+    "excess_90": [
+     -0.09675619191965958,
+     -0.0012092847844383631
+    ]
+   },
+   "slice_high_cost": {
+    "cagr": 0.08636276672372123,
+    "volatility": 0.17251210464273709,
+    "sharpe": 0.566739711971185,
+    "max_drawdown": -0.28935484487111507,
+    "information_ratio": -0.5054139628715422,
+    "years_ahead_of_spy": "3/11",
+    "excess_90": [
+     -0.09927867730964919,
+     -0.0032395943699240135
+    ]
+   },
+   "spy": {
+    "cagr": 0.14174709056502777,
+    "volatility": 0.17825294407517972,
+    "sharpe": 0.8331935065604419,
+    "max_drawdown": -0.3371725657675002,
+    "information_ratio": 0.0,
+    "years_ahead_of_spy": "0/11",
+    "excess_90": [
+     0.0,
+     0.0
+    ]
+   },
+   "account_80_20": {
+    "cagr": 0.1313743203839981,
+    "volatility": 0.1724909729469294,
+    "sharpe": 0.8022093507939115,
+    "max_drawdown": -0.32601707448666173,
+    "information_ratio": -0.5039723439201839,
+    "years_ahead_of_spy": "3/11",
+    "excess_90": [
+     -0.019807552825051207,
+     -0.0006307970370572377
+    ]
+   },
+   "penalised_cagr": 0.07890193872889842,
+   "days_without_a_pick": 0.01881331403762663,
+   "trades": {
+    "trades": 164,
+    "won": 0.45121951219512196,
+    "median_gain": -0.02559113318061962,
+    "mean_gain": 0.06280241495559674,
+    "days_held_10_50_90": [
+     29.3,
+     161.5,
+     679.0000000000005
+    ],
+    "reached_10pct": 114,
+    "kept_of_best_gain": 0.21550922926745925,
+    "top_trades": [
+     [
+      "NVDA",
+      1.287
+     ],
+     [
+      "FICO",
+      1.087
+     ],
+     [
+      "LLY",
+      0.988
+     ]
+    ]
+   },
+   "random_among_strongest": {
+    "annual_return_5_50_95": [
+     0.0826,
+     0.0877,
+     0.0934
+    ],
+    "worst_drop_5_50_95": [
+     -0.2969,
+     -0.2902,
+     -0.2883
+    ],
+    "share_ahead_of_spy": 0.0
+   },
+   "random_members": {
+    "annual_return_5_50_95": [
+     0.0916,
+     0.1177,
+     0.1457
+    ],
+    "worst_drop_5_50_95": [
+     -0.3452,
+     -0.3212,
+     -0.3021
+    ]
+   },
+   "yearly": {
+    "2016": {
+     "slice": 0.0024,
+     "SPY": 0.12
+    },
+    "2017": {
+     "slice": 0.182,
+     "SPY": 0.2171
+    },
+    "2018": {
+     "slice": -0.0252,
+     "SPY": -0.0457
+    },
+    "2019": {
+     "slice": 0.2299,
+     "SPY": 0.3122
+    },
+    "2020": {
+     "slice": 0.171,
+     "SPY": 0.1833
+    },
+    "2021": {
+     "slice": 0.1626,
+     "SPY": 0.2873
+    },
+    "2022": {
+     "slice": -0.1644,
+     "SPY": -0.1818
+    },
+    "2023": {
+     "slice": 0.1095,
+     "SPY": 0.2618
+    },
+    "2024": {
+     "slice": 0.2716,
+     "SPY": 0.2489
+    },
+    "2025": {
+     "slice": 0.1081,
+     "SPY": 0.1772
+    },
+    "2026": {
+     "slice": 0.0053,
+     "SPY": 0.0845
+    }
+   },
+   "checks": {
+    "beats_spy": false,
+    "beats_spy_high_cost": false,
+    "sharpe": false,
+    "beats_spy_after_survivorship_penalty": false,
+    "not_a_few_lucky_picks": false,
+    "beats_random_members": false,
+    "neighbors_beat_spy": false
+   },
+   "edge_established": false,
+   "passed": false
+  },
+  "1/ranked": {
+   "slice": {
+    "cagr": 0.005136538462236162,
+    "volatility": 0.2501646673471016,
+    "sharpe": 0.14649455831584607,
+    "max_drawdown": -0.4904409206968591,
+    "information_ratio": -0.4900491492921175,
+    "years_ahead_of_spy": "3/11",
+    "excess_90": [
+     -0.22636373371317034,
+     -0.0017640191675106947
+    ]
+   },
+   "slice_high_cost": {
+    "cagr": 0.0019743818251096723,
+    "volatility": 0.2501996102771048,
+    "sharpe": 0.13392036155031106,
+    "max_drawdown": -0.49425496850273165,
+    "information_ratio": -0.5036042080638826,
+    "years_ahead_of_spy": "3/11",
+    "excess_90": [
+     -0.23004571349952438,
+     -0.004375900347780704
+    ]
+   },
+   "spy": {
+    "cagr": 0.14174709056502777,
+    "volatility": 0.17825294407517972,
+    "sharpe": 0.8331935065604419,
+    "max_drawdown": -0.3371725657675002,
+    "information_ratio": 0.0,
+    "years_ahead_of_spy": "0/11",
+    "excess_90": [
+     0.0,
+     0.0
+    ]
+   },
+   "account_80_20": {
+    "cagr": 0.11783533100296206,
+    "volatility": 0.1717873113739139,
+    "sharpe": 0.7347143429080467,
+    "max_drawdown": -0.32117948065265567,
+    "information_ratio": -0.4813748075023192,
+    "years_ahead_of_spy": "3/11",
+    "excess_90": [
+     -0.04540303488797615,
+     0.0004855531997701873
+    ]
+   },
+   "penalised_cagr": -0.004635301902066263,
+   "days_without_a_pick": 0.0694645441389291,
+   "trades": {
+    "trades": 11,
+    "won": 0.2727272727272727,
+    "median_gain": -0.056186822841632345,
+    "mean_gain": -0.016851816005219122,
+    "days_held_10_50_90": [
+     73.0,
+     167.0,
+     467.0
+    ],
+    "reached_10pct": 9,
+    "kept_of_best_gain": -0.17257435987115963,
+    "top_trades": [
+     [
+      "TGT",
+      0.294
+     ],
+     [
+      "LLY",
+      0.221
+     ],
+     [
+      "NI",
+      0.12
+     ]
+    ]
+   },
+   "random_among_strongest": {
+    "annual_return_5_50_95": [
+     -0.0284,
+     0.0393,
+     0.0782
+    ],
+    "worst_drop_5_50_95": [
+     -0.6436,
+     -0.4904,
+     -0.4904
+    ],
+    "share_ahead_of_spy": 0.0
+   },
+   "random_members": {
+    "annual_return_5_50_95": [
+     -0.0212,
+     0.098,
+     0.2358
+    ],
+    "worst_drop_5_50_95": [
+     -0.698,
+     -0.4688,
+     -0.3164
+    ]
+   },
+   "yearly": {
+    "2016": {
+     "slice": -0.0309,
+     "SPY": 0.12
+    },
+    "2017": {
+     "slice": 0.1985,
+     "SPY": 0.2171
+    },
+    "2018": {
+     "slice": -0.3358,
+     "SPY": -0.0457
+    },
+    "2019": {
+     "slice": 0.0837,
+     "SPY": 0.3122
+    },
+    "2020": {
+     "slice": 0.0133,
+     "SPY": 0.1833
+    },
+    "2021": {
+     "slice": 0.3291,
+     "SPY": 0.2873
+    },
+    "2022": {
+     "slice": 0.0281,
+     "SPY": -0.1818
+    },
+    "2023": {
+     "slice": -0.2812,
+     "SPY": 0.2618
+    },
+    "2024": {
+     "slice": 0.2725,
+     "SPY": 0.2489
+    },
+    "2025": {
+     "slice": 0.1681,
+     "SPY": 0.1772
+    },
+    "2026": {
+     "slice": -0.1447,
+     "SPY": 0.0845
+    }
+   },
+   "checks": {
+    "beats_spy": false,
+    "beats_spy_high_cost": false,
+    "sharpe": false,
+    "beats_spy_after_survivorship_penalty": false,
+    "not_a_few_lucky_picks": false,
+    "beats_random_members": false,
+    "neighbors_beat_spy": false
+   },
+   "edge_established": false,
+   "passed": false
+  },
+  "3/ranked": {
+   "slice": {
+    "cagr": 0.06928589817012565,
+    "volatility": 0.1892831218964013,
+    "sharpe": 0.4490096066853998,
+    "max_drawdown": -0.26644436193930876,
+    "information_ratio": -0.40832292364991707,
+    "years_ahead_of_spy": "3/11",
+    "excess_90": [
+     -0.13745686341058225,
+     0.009395633155074816
+    ]
+   },
+   "slice_high_cost": {
+    "cagr": 0.06675001728600449,
+    "volatility": 0.18918148555149686,
+    "sharpe": 0.43659936350878453,
+    "max_drawdown": -0.2673296361114301,
+    "information_ratio": -0.4238680432321183,
+    "years_ahead_of_spy": "3/11",
+    "excess_90": [
+     -0.1397656443847151,
+     0.0072261800090429335
+    ]
+   },
+   "spy": {
+    "cagr": 0.14174709056502777,
+    "volatility": 0.17825294407517972,
+    "sharpe": 0.8331935065604419,
+    "max_drawdown": -0.3371725657675002,
+    "information_ratio": 0.0,
+    "years_ahead_of_spy": "0/11",
+    "excess_90": [
+     0.0,
+     0.0
+    ]
+   },
+   "account_80_20": {
+    "cagr": 0.12879429704568457,
+    "volatility": 0.16914834536022336,
+    "sharpe": 0.801218078357588,
+    "max_drawdown": -0.32179051739581743,
+    "information_ratio": -0.41150379143077725,
+    "years_ahead_of_spy": "3/11",
+    "excess_90": [
+     -0.027671508422121092,
+     0.0019044336682001758
+    ]
+   },
+   "penalised_cagr": 0.05951405780582322,
+   "days_without_a_pick": 0.01881331403762663,
+   "trades": {
+    "trades": 27,
+    "won": 0.4074074074074074,
+    "median_gain": -0.05289119597671521,
+    "mean_gain": 0.10071237398793455,
+    "days_held_10_50_90": [
+     27.4,
+     167.0,
+     578.8000000000003
+    ],
+    "reached_10pct": 19,
+    "kept_of_best_gain": 0.20782341111523345,
+    "top_trades": [
+     [
+      "FICO",
+      1.087
+     ],
+     [
+      "HWM",
+      0.831
+     ],
+     [
+      "MCK",
+      0.769
+     ]
+    ]
+   },
+   "random_among_strongest": {
+    "annual_return_5_50_95": [
+     0.0482,
+     0.0824,
+     0.1221
+    ],
+    "worst_drop_5_50_95": [
+     -0.3721,
+     -0.2664,
+     -0.2459
+    ],
+    "share_ahead_of_spy": 0.02
+   },
+   "random_members": {
+    "annual_return_5_50_95": [
+     0.0439,
+     0.1027,
+     0.1862
+    ],
+    "worst_drop_5_50_95": [
+     -0.4691,
+     -0.3583,
+     -0.2982
+    ]
+   },
+   "yearly": {
+    "2016": {
+     "slice": 0.0258,
+     "SPY": 0.12
+    },
+    "2017": {
+     "slice": 0.2664,
+     "SPY": 0.2171
+    },
+    "2018": {
+     "slice": -0.1164,
+     "SPY": -0.0457
+    },
+    "2019": {
+     "slice": 0.1432,
+     "SPY": 0.3122
+    },
+    "2020": {
+     "slice": -0.0613,
+     "SPY": 0.1833
+    },
+    "2021": {
+     "slice": 0.1533,
+     "SPY": 0.2873
+    },
+    "2022": {
+     "slice": 0.0484,
+     "SPY": -0.1818
+    },
+    "2023": {
+     "slice": -0.0179,
+     "SPY": 0.2618
+    },
+    "2024": {
+     "slice": 0.2227,
+     "SPY": 0.2489
+    },
+    "2025": {
+     "slice": 0.2017,
+     "SPY": 0.1772
+    },
+    "2026": {
+     "slice": -0.03,
+     "SPY": 0.0845
+    }
+   },
+   "checks": {
+    "beats_spy": false,
+    "beats_spy_high_cost": false,
+    "sharpe": false,
+    "beats_spy_after_survivorship_penalty": false,
+    "not_a_few_lucky_picks": false,
+    "beats_random_members": false,
+    "neighbors_beat_spy": false
+   },
+   "edge_established": false,
+   "passed": false
+  },
+  "5/ranked": {
+   "slice": {
+    "cagr": 0.10710727493352756,
+    "volatility": 0.18418757270117203,
+    "sharpe": 0.6448623158169825,
+    "max_drawdown": -0.2660638696337777,
+    "information_ratio": -0.21007458842086008,
+    "years_ahead_of_spy": "6/11",
+    "excess_90": [
+     -0.09782283764546305,
+     0.038173232346486
+    ]
+   },
+   "slice_high_cost": {
+    "cagr": 0.10459325116862872,
+    "volatility": 0.184097014829604,
+    "sharpe": 0.6327388653487517,
+    "max_drawdown": -0.2670552899250642,
+    "information_ratio": -0.2262722096654401,
+    "years_ahead_of_spy": "6/11",
+    "excess_90": [
+     -0.0999170258510028,
+     0.03578422492844542
+    ]
+   },
+   "spy": {
+    "cagr": 0.14174709056502777,
+    "volatility": 0.17825294407517972,
+    "sharpe": 0.8331935065604419,
+    "max_drawdown": -0.3371725657675002,
+    "information_ratio": 0.0,
+    "years_ahead_of_spy": "0/11",
+    "excess_90": [
+     0.0,
+     0.0
+    ]
+   },
+   "account_80_20": {
+    "cagr": 0.13603025271754432,
+    "volatility": 0.1700704778560994,
+    "sharpe": 0.8353459511143944,
+    "max_drawdown": -0.3211607428908554,
+    "information_ratio": -0.22293713668407472,
+    "years_ahead_of_spy": "6/11",
+    "excess_90": [
+     -0.01987341871638834,
+     0.0074140774515912755
+    ]
+   },
+   "penalised_cagr": 0.09733543456922514,
+   "days_without_a_pick": 0.01881331403762663,
+   "trades": {
+    "trades": 43,
+    "won": 0.4418604651162791,
+    "median_gain": -0.0264155284241967,
+    "mean_gain": 0.10636963080688767,
+    "days_held_10_50_90": [
+     25.8,
+     171.0,
+     631.6000000000006
+    ],
+    "reached_10pct": 30,
+    "kept_of_best_gain": 0.23868164797518807,
+    "top_trades": [
+     [
+      "FICO",
+      1.087
+     ],
+     [
+      "ANET",
+      0.979
+     ],
+     [
+      "HWM",
+      0.831
+     ]
+    ]
+   },
+   "random_among_strongest": {
+    "annual_return_5_50_95": [
+     0.0599,
+     0.0875,
+     0.1263
+    ],
+    "worst_drop_5_50_95": [
+     -0.2819,
+     -0.2676,
+     -0.2578
+    ],
+    "share_ahead_of_spy": 0.0
+   },
+   "random_members": {
+    "annual_return_5_50_95": [
+     0.068,
+     0.1104,
+     0.1611
+    ],
+    "worst_drop_5_50_95": [
+     -0.4197,
+     -0.3382,
+     -0.2864
+    ]
+   },
+   "yearly": {
+    "2016": {
+     "slice": 0.0473,
+     "SPY": 0.12
+    },
+    "2017": {
+     "slice": 0.2225,
+     "SPY": 0.2171
+    },
+    "2018": {
+     "slice": -0.0218,
+     "SPY": -0.0457
+    },
+    "2019": {
+     "slice": 0.1285,
+     "SPY": 0.3122
+    },
+    "2020": {
+     "slice": -0.0161,
+     "SPY": 0.1833
+    },
+    "2021": {
+     "slice": 0.1652,
+     "SPY": 0.2873
+    },
+    "2022": {
+     "slice": -0.0093,
+     "SPY": -0.1818
+    },
+    "2023": {
+     "slice": 0.0303,
+     "SPY": 0.2618
+    },
+    "2024": {
+     "slice": 0.3475,
+     "SPY": 0.2489
+    },
+    "2025": {
+     "slice": 0.2484,
+     "SPY": 0.1772
+    },
+    "2026": {
+     "slice": 0.0972,
+     "SPY": 0.0845
+    }
+   },
+   "checks": {
+    "beats_spy": false,
+    "beats_spy_high_cost": false,
+    "sharpe": false,
+    "beats_spy_after_survivorship_penalty": false,
+    "not_a_few_lucky_picks": false,
+    "beats_random_members": false,
+    "neighbors_beat_spy": false
+   },
+   "edge_established": false,
+   "passed": false
+  },
+  "10/ranked": {
+   "slice": {
+    "cagr": 0.09989970462422026,
+    "volatility": 0.1698869959409833,
+    "sharpe": 0.6457596714830253,
+    "max_drawdown": -0.2815418111177467,
+    "information_ratio": -0.3320709440850405,
+    "years_ahead_of_spy": "4/11",
+    "excess_90": [
+     -0.0968626726633685,
+     0.018300743900164958
+    ]
+   },
+   "slice_high_cost": {
+    "cagr": 0.09746302270252238,
+    "volatility": 0.16980159613819698,
+    "sharpe": 0.6329379820011735,
+    "max_drawdown": -0.2829656575184769,
+    "information_ratio": -0.35115232438159744,
+    "years_ahead_of_spy": "4/11",
+    "excess_90": [
+     -0.09912638406573898,
+     0.0160413316632425
+    ]
+   },
+   "spy": {
+    "cagr": 0.14174709056502777,
+    "volatility": 0.17825294407517972,
+    "sharpe": 0.8331935065604419,
+    "max_drawdown": -0.3371725657675002,
+    "information_ratio": 0.0,
+    "years_ahead_of_spy": "0/11",
+    "excess_90": [
+     0.0,
+     0.0
+    ]
+   },
+   "account_80_20": {
+    "cagr": 0.1341938250908432,
+    "volatility": 0.1701623980397953,
+    "sharpe": 0.8254872038973405,
+    "max_drawdown": -0.3245618163930615,
+    "information_ratio": -0.340765881155471,
+    "years_ahead_of_spy": "4/11",
+    "excess_90": [
+     -0.01984592778842964,
+     0.0033225441048072824
+    ]
+   },
+   "penalised_cagr": 0.09012786425991784,
+   "days_without_a_pick": 0.01881331403762663,
+   "trades": {
+    "trades": 83,
+    "won": 0.4457831325301205,
+    "median_gain": -0.019317395351340694,
+    "mean_gain": 0.07643192502026783,
+    "days_held_10_50_90": [
+     30.80000000000001,
+     170.0,
+     519.3999999999999
+    ],
+    "reached_10pct": 57,
+    "kept_of_best_gain": 0.20455103882944367,
+    "top_trades": [
+     [
+      "NVDA",
+      1.287
+     ],
+     [
+      "FICO",
+      1.087
+     ],
+     [
+      "LLY",
+      0.988
+     ]
+    ]
+   },
+   "random_among_strongest": {
+    "annual_return_5_50_95": [
+     0.0638,
+     0.0835,
+     0.101
+    ],
+    "worst_drop_5_50_95": [
+     -0.2905,
+     -0.278,
+     -0.268
+    ],
+    "share_ahead_of_spy": 0.0
+   },
+   "random_members": {
+    "annual_return_5_50_95": [
+     0.0817,
+     0.1141,
+     0.1615
+    ],
+    "worst_drop_5_50_95": [
+     -0.3654,
+     -0.3295,
+     -0.2925
+    ]
+   },
+   "yearly": {
+    "2016": {
+     "slice": 0.0352,
+     "SPY": 0.12
+    },
+    "2017": {
+     "slice": 0.1824,
+     "SPY": 0.2171
+    },
+    "2018": {
+     "slice": -0.0142,
+     "SPY": -0.0457
+    },
+    "2019": {
+     "slice": 0.1602,
+     "SPY": 0.3122
+    },
+    "2020": {
+     "slice": 0.04,
+     "SPY": 0.1833
+    },
+    "2021": {
+     "slice": 0.1093,
+     "SPY": 0.2873
+    },
+    "2022": {
+     "slice": -0.0824,
+     "SPY": -0.1818
+    },
+    "2023": {
+     "slice": 0.0663,
+     "SPY": 0.2618
+    },
+    "2024": {
+     "slice": 0.3577,
+     "SPY": 0.2489
+    },
+    "2025": {
+     "slice": 0.1421,
+     "SPY": 0.1772
+    },
+    "2026": {
+     "slice": 0.1597,
+     "SPY": 0.0845
+    }
+   },
+   "checks": {
+    "beats_spy": false,
+    "beats_spy_high_cost": false,
+    "sharpe": false,
+    "beats_spy_after_survivorship_penalty": false,
+    "not_a_few_lucky_picks": false,
+    "beats_random_members": false,
+    "neighbors_beat_spy": false
+   },
+   "edge_established": false,
+   "passed": false
+  },
+  "20/ranked": {
+   "slice": {
+    "cagr": 0.08945179387989177,
+    "volatility": 0.1715025342579655,
+    "sharpe": 0.5855867165415315,
+    "max_drawdown": -0.27962786253636096,
+    "information_ratio": -0.4578770961653444,
+    "years_ahead_of_spy": "3/11",
+    "excess_90": [
+     -0.10012933611732926,
+     0.0024264037538040085
+    ]
+   },
+   "slice_high_cost": {
+    "cagr": 0.08695291103222669,
+    "volatility": 0.17139793348765736,
+    "sharpe": 0.5724404987250138,
+    "max_drawdown": -0.28069453057157046,
+    "information_ratio": -0.4797436382984966,
+    "years_ahead_of_spy": "3/11",
+    "excess_90": [
+     -0.10269773804249023,
+     0.000324129428394906
+    ]
+   },
+   "spy": {
+    "cagr": 0.14174709056502777,
+    "volatility": 0.17825294407517972,
+    "sharpe": 0.8331935065604419,
+    "max_drawdown": -0.3371725657675002,
+    "information_ratio": 0.0,
+    "years_ahead_of_spy": "0/11",
+    "excess_90": [
+     0.0,
+     0.0
+    ]
+   },
+   "account_80_20": {
+    "cagr": 0.13165520248172502,
+    "volatility": 0.1718040845609733,
+    "sharpe": 0.8061646023954214,
+    "max_drawdown": -0.3244621863224295,
+    "information_ratio": -0.4750597711816997,
+    "years_ahead_of_spy": "3/11",
+    "excess_90": [
+     -0.020488199112898415,
+     2.3404835108210687e-05
+    ]
+   },
+   "penalised_cagr": 0.07967995351558935,
+   "days_without_a_pick": 0.01881331403762663,
+   "trades": {
+    "trades": 156,
+    "won": 0.4358974358974359,
+    "median_gain": -0.038360940262114784,
+    "mean_gain": 0.05479695773778017,
+    "days_held_10_50_90": [
+     30.5,
+     149.0,
+     673.0
+    ],
+    "reached_10pct": 108,
+    "kept_of_best_gain": 0.2073341737908817,
+    "top_trades": [
+     [
+      "NVDA",
+      1.287
+     ],
+     [
+      "FICO",
+      1.087
+     ],
+     [
+      "LLY",
+      0.988
+     ]
+    ]
+   },
+   "random_among_strongest": {
+    "annual_return_5_50_95": [
+     0.0816,
+     0.0878,
+     0.0951
+    ],
+    "worst_drop_5_50_95": [
+     -0.2974,
+     -0.2851,
+     -0.2766
+    ],
+    "share_ahead_of_spy": 0.0
+   },
+   "random_members": {
+    "annual_return_5_50_95": [
+     0.0858,
+     0.1133,
+     0.1402
+    ],
+    "worst_drop_5_50_95": [
+     -0.3518,
+     -0.3211,
+     -0.2977
+    ]
+   },
+   "yearly": {
+    "2016": {
+     "slice": 0.0094,
+     "SPY": 0.12
+    },
+    "2017": {
+     "slice": 0.1909,
+     "SPY": 0.2171
+    },
+    "2018": {
+     "slice": -0.0248,
+     "SPY": -0.0457
+    },
+    "2019": {
+     "slice": 0.209,
+     "SPY": 0.3122
+    },
+    "2020": {
+     "slice": 0.1222,
+     "SPY": 0.1833
+    },
+    "2021": {
+     "slice": 0.148,
+     "SPY": 0.2873
+    },
+    "2022": {
+     "slice": -0.1336,
+     "SPY": -0.1818
+    },
+    "2023": {
+     "slice": 0.0765,
+     "SPY": 0.2618
+    },
+    "2024": {
+     "slice": 0.2907,
+     "SPY": 0.2489
+    },
+    "2025": {
+     "slice": 0.092,
+     "SPY": 0.1772
+    },
+    "2026": {
+     "slice": 0.0662,
+     "SPY": 0.0845
+    }
+   },
+   "checks": {
+    "beats_spy": false,
+    "beats_spy_high_cost": false,
+    "sharpe": false,
+    "beats_spy_after_survivorship_penalty": false,
+    "not_a_few_lucky_picks": false,
+    "beats_random_members": false,
+    "neighbors_beat_spy": false
+   },
+   "edge_established": false,
+   "passed": false
+  }
+ },
+ "held_out_profitable": {
+  "1/equal": {
+   "slice": {
+    "cagr": 0.08885435970434363,
+    "volatility": 0.251219582994594,
+    "sharpe": 0.4649920955724988,
+    "max_drawdown": -0.3972411427522621,
+    "information_ratio": -0.14805645271725645,
+    "years_ahead_of_spy": "2/11",
+    "excess_90": [
+     -0.1386056618444851,
+     0.06996141332563804
+    ]
+   },
+   "slice_high_cost": {
+    "cagr": 0.0872147147827047,
+    "volatility": 0.2512028993908593,
+    "sharpe": 0.45900619379994156,
+    "max_drawdown": -0.39814618608146324,
+    "information_ratio": -0.15509522080640523,
+    "years_ahead_of_spy": "2/11",
+    "excess_90": [
+     -0.14039678689057752,
+     0.06899593608924438
+    ]
+   },
+   "spy": {
+    "cagr": 0.14174709056502777,
+    "volatility": 0.17825294407517972,
+    "sharpe": 0.8331935065604419,
+    "max_drawdown": -0.3371725657675002,
+    "information_ratio": 0.0,
+    "years_ahead_of_spy": "0/11",
+    "excess_90": [
+     0.0,
+     0.0
+    ]
+   },
+   "account_80_20": {
+    "cagr": 0.13386347688118372,
+    "volatility": 0.17503514385833868,
+    "sharpe": 0.8057204706056865,
+    "max_drawdown": -0.3501053960169468,
+    "information_ratio": -0.1693614355696593,
+    "years_ahead_of_spy": "2/11",
+    "excess_90": [
+     -0.029654212129422073,
+     0.014022620718023215
+    ]
+   },
+   "penalised_cagr": 0.07908251934004121,
+   "days_without_a_pick": 0.13314037626628075,
+   "trades": {
+    "trades": 5,
+    "won": 0.6,
+    "median_gain": 0.061919815378432386,
+    "mean_gain": 0.09548812751801147,
+    "days_held_10_50_90": [
+     217.2,
+     277.0,
+     602.4
+    ],
+    "reached_10pct": 5,
+    "kept_of_best_gain": 0.18669362573765286,
+    "top_trades": [
+     [
+      "MKC",
+      0.275
+     ],
+     [
+      "LLY",
+      0.221
+     ],
+     [
+      "LW",
+      0.062
+     ]
+    ]
+   },
+   "random_among_strongest": {
+    "annual_return_5_50_95": [
+     -0.0117,
+     0.0825,
+     0.1296
+    ],
+    "worst_drop_5_50_95": [
+     -0.6182,
+     -0.3972,
+     -0.3972
+    ],
+    "share_ahead_of_spy": 0.0
+   },
+   "random_members": {
+    "annual_return_5_50_95": [
+     0.0028,
+     0.0976,
+     0.1922
+    ],
+    "worst_drop_5_50_95": [
+     -0.7135,
+     -0.4679,
+     -0.3115
+    ]
+   },
+   "yearly": {
+    "2016": {
+     "slice": -0.0299,
+     "SPY": 0.12
+    },
+    "2017": {
+     "slice": 0.1134,
+     "SPY": 0.2171
+    },
+    "2018": {
+     "slice": 0.3901,
+     "SPY": -0.0457
+    },
+    "2019": {
+     "slice": 0.0008,
+     "SPY": 0.3122
+    },
+    "2020": {
+     "slice": 0.0438,
+     "SPY": 0.1833
+    },
+    "2021": {
+     "slice": 0.1301,
+     "SPY": 0.2873
+    },
+    "2022": {
+     "slice": -0.1881,
+     "SPY": -0.1818
+    },
+    "2023": {
+     "slice": 0.021,
+     "SPY": 0.2618
+    },
+    "2024": {
+     "slice": 0.1935,
+     "SPY": 0.2489
+    },
+    "2025": {
+     "slice": 0.1491,
+     "SPY": 0.1772
+    },
+    "2026": {
+     "slice": 0.2624,
+     "SPY": 0.0845
+    }
+   },
+   "checks": {
+    "beats_spy": false,
+    "beats_spy_high_cost": false,
+    "sharpe": false,
+    "beats_spy_after_survivorship_penalty": false,
+    "not_a_few_lucky_picks": false,
+    "beats_random_members": false,
+    "neighbors_beat_spy": false
+   },
+   "edge_established": false,
+   "passed": false
+  },
+  "3/equal": {
+   "slice": {
+    "cagr": 0.07394830996444446,
+    "volatility": 0.21079869505484117,
+    "sharpe": 0.44466430516379174,
+    "max_drawdown": -0.3614590859760076,
+    "information_ratio": -0.372453330063109,
+    "years_ahead_of_spy": "5/11",
+    "excess_90": [
+     -0.1286411522555077,
+     0.0180029230079777
+    ]
+   },
+   "slice_high_cost": {
+    "cagr": 0.0715167578059217,
+    "volatility": 0.21071616869197066,
+    "sharpe": 0.4339987807452666,
+    "max_drawdown": -0.36594340187156227,
+    "information_ratio": -0.38793539443532593,
+    "years_ahead_of_spy": "5/11",
+    "excess_90": [
+     -0.13097526106723464,
+     0.01549434388310254
+    ]
+   },
+   "spy": {
+    "cagr": 0.14174709056502777,
+    "volatility": 0.17825294407517972,
+    "sharpe": 0.8331935065604419,
+    "max_drawdown": -0.3371725657675002,
+    "information_ratio": 0.0,
+    "years_ahead_of_spy": "0/11",
+    "excess_90": [
+     0.0,
+     0.0
+    ]
+   },
+   "account_80_20": {
+    "cagr": 0.12925052616393207,
+    "volatility": 0.17569336494900567,
+    "sharpe": 0.7801249162162756,
+    "max_drawdown": -0.34212836067823305,
+    "information_ratio": -0.3864204623882794,
+    "years_ahead_of_spy": "5/11",
+    "excess_90": [
+     -0.0263541120761981,
+     0.002865894401085302
+    ]
+   },
+   "penalised_cagr": 0.06417646960014203,
+   "days_without_a_pick": 0.10600578871201158,
+   "trades": {
+    "trades": 26,
+    "won": 0.4230769230769231,
+    "median_gain": -0.06845589499310306,
+    "mean_gain": 0.045317780858903145,
+    "days_held_10_50_90": [
+     49.0,
+     193.0,
+     520.0
+    ],
+    "reached_10pct": 19,
+    "kept_of_best_gain": 0.18090484119283465,
+    "top_trades": [
+     [
+      "LLY",
+      0.988
+     ],
+     [
+      "ANET",
+      0.979
+     ],
+     [
+      "MKC",
+      0.275
+     ]
+    ]
+   },
+   "random_among_strongest": {
+    "annual_return_5_50_95": [
+     0.0269,
+     0.0647,
+     0.0846
+    ],
+    "worst_drop_5_50_95": [
+     -0.3898,
+     -0.3446,
+     -0.3347
+    ],
+    "share_ahead_of_spy": 0.0
+   },
+   "random_members": {
+    "annual_return_5_50_95": [
+     0.0521,
+     0.1093,
+     0.1563
+    ],
+    "worst_drop_5_50_95": [
+     -0.4396,
+     -0.3446,
+     -0.2828
+    ]
+   },
+   "yearly": {
+    "2016": {
+     "slice": -0.0505,
+     "SPY": 0.12
+    },
+    "2017": {
+     "slice": 0.2482,
+     "SPY": 0.2171
+    },
+    "2018": {
+     "slice": 0.049,
+     "SPY": -0.0457
+    },
+    "2019": {
+     "slice": 0.1295,
+     "SPY": 0.3122
+    },
+    "2020": {
+     "slice": -0.0282,
+     "SPY": 0.1833
+    },
+    "2021": {
+     "slice": 0.0843,
+     "SPY": 0.2873
+    },
+    "2022": {
+     "slice": -0.1737,
+     "SPY": -0.1818
+    },
+    "2023": {
+     "slice": 0.25,
+     "SPY": 0.2618
+    },
+    "2024": {
+     "slice": 0.3026,
+     "SPY": 0.2489
+    },
+    "2025": {
+     "slice": -0.0425,
+     "SPY": 0.1772
+    },
+    "2026": {
+     "slice": 0.1473,
+     "SPY": 0.0845
+    }
+   },
+   "checks": {
+    "beats_spy": false,
+    "beats_spy_high_cost": false,
+    "sharpe": false,
+    "beats_spy_after_survivorship_penalty": false,
+    "not_a_few_lucky_picks": false,
+    "beats_random_members": false,
+    "neighbors_beat_spy": false
+   },
+   "edge_established": false,
+   "passed": false
+  },
+  "5/equal": {
+   "slice": {
+    "cagr": 0.09123442605119103,
+    "volatility": 0.20593023369982344,
+    "sharpe": 0.527628291399064,
+    "max_drawdown": -0.3490361459806923,
+    "information_ratio": -0.3267034445034519,
+    "years_ahead_of_spy": "4/11",
+    "excess_90": [
+     -0.09890039494917054,
+     0.017786740393635373
+    ]
+   },
+   "slice_high_cost": {
+    "cagr": 0.08857226979130739,
+    "volatility": 0.2058653974687599,
+    "sharpe": 0.5158638983587905,
+    "max_drawdown": -0.3500098860008093,
+    "information_ratio": -0.3467967399103115,
+    "years_ahead_of_spy": "4/11",
+    "excess_90": [
+     -0.10119399154145568,
+     0.015475092312168863
+    ]
+   },
+   "spy": {
+    "cagr": 0.14174709056502777,
+    "volatility": 0.17825294407517972,
+    "sharpe": 0.8331935065604419,
+    "max_drawdown": -0.3371725657675002,
+    "information_ratio": 0.0,
+    "years_ahead_of_spy": "0/11",
+    "excess_90": [
+     0.0,
+     0.0
+    ]
+   },
+   "account_80_20": {
+    "cagr": 0.13206525297499527,
+    "volatility": 0.17765370771912883,
+    "sharpe": 0.7874869528269939,
+    "max_drawdown": -0.3397065798348907,
+    "information_ratio": -0.35228038334069117,
+    "years_ahead_of_spy": "4/11",
+    "excess_90": [
+     -0.020445927109449938,
+     0.0028573557816667077
+    ]
+   },
+   "penalised_cagr": 0.0814625856868886,
+   "days_without_a_pick": 0.1052821997105644,
+   "trades": {
+    "trades": 45,
+    "won": 0.4666666666666667,
+    "median_gain": -0.010433209470942284,
+    "mean_gain": 0.05741493753705163,
+    "days_held_10_50_90": [
+     49.2,
+     195.0,
+     462.00000000000006
+    ],
+    "reached_10pct": 35,
+    "kept_of_best_gain": 0.18090484119283465,
+    "top_trades": [
+     [
+      "LLY",
+      0.988
+     ],
+     [
+      "ANET",
+      0.979
+     ],
+     [
+      "AVGO",
+      0.709
+     ]
+    ]
+   },
+   "random_among_strongest": {
+    "annual_return_5_50_95": [
+     0.0849,
+     0.0912,
+     0.0918
+    ],
+    "worst_drop_5_50_95": [
+     -0.349,
+     -0.349,
+     -0.349
+    ],
+    "share_ahead_of_spy": 0.0
+   },
+   "random_members": {
+    "annual_return_5_50_95": [
+     0.0652,
+     0.1116,
+     0.1493
+    ],
+    "worst_drop_5_50_95": [
+     -0.3956,
+     -0.3292,
+     -0.2792
+    ]
+   },
+   "yearly": {
+    "2016": {
+     "slice": -0.0072,
+     "SPY": 0.12
+    },
+    "2017": {
+     "slice": 0.2729,
+     "SPY": 0.2171
+    },
+    "2018": {
+     "slice": -0.0063,
+     "SPY": -0.0457
+    },
+    "2019": {
+     "slice": 0.1633,
+     "SPY": 0.3122
+    },
+    "2020": {
+     "slice": 0.0181,
+     "SPY": 0.1833
+    },
+    "2021": {
+     "slice": 0.2435,
+     "SPY": 0.2873
+    },
+    "2022": {
+     "slice": -0.1674,
+     "SPY": -0.1818
+    },
+    "2023": {
+     "slice": 0.1545,
+     "SPY": 0.2618
+    },
+    "2024": {
+     "slice": 0.2935,
+     "SPY": 0.2489
+    },
+    "2025": {
+     "slice": 0.0762,
+     "SPY": 0.1772
+    },
+    "2026": {
+     "slice": 0.0528,
+     "SPY": 0.0845
+    }
+   },
+   "checks": {
+    "beats_spy": false,
+    "beats_spy_high_cost": false,
+    "sharpe": false,
+    "beats_spy_after_survivorship_penalty": false,
+    "not_a_few_lucky_picks": false,
+    "beats_random_members": false,
+    "neighbors_beat_spy": false
+   },
+   "edge_established": false,
+   "passed": false
+  },
+  "10/equal": {
+   "slice": {
+    "cagr": 0.12153969793870423,
+    "volatility": 0.19955568352288522,
+    "sharpe": 0.6751152143804664,
+    "max_drawdown": -0.34016188047184226,
+    "information_ratio": -0.1481210521602697,
+    "years_ahead_of_spy": "4/11",
+    "excess_90": [
+     -0.058556777992719834,
+     0.030804392939713196
+    ]
+   },
+   "slice_high_cost": {
+    "cagr": 0.11903599521338304,
+    "volatility": 0.19948204942876793,
+    "sharpe": 0.6640861040090259,
+    "max_drawdown": -0.3411373425950167,
+    "information_ratio": -0.17229717173096423,
+    "years_ahead_of_spy": "4/11",
+    "excess_90": [
+     -0.060888684325817136,
+     0.028215376431677083
+    ]
+   },
+   "spy": {
+    "cagr": 0.14174709056502777,
+    "volatility": 0.17825294407517972,
+    "sharpe": 0.8331935065604419,
+    "max_drawdown": -0.3371725657675002,
+    "information_ratio": 0.0,
+    "years_ahead_of_spy": "0/11",
+    "excess_90": [
+     0.0,
+     0.0
+    ]
+   },
+   "account_80_20": {
+    "cagr": 0.13810005246561463,
+    "volatility": 0.179044555107462,
+    "sharpe": 0.8124439606722703,
+    "max_drawdown": -0.33778869292982416,
+    "information_ratio": -0.15728711299872852,
+    "years_ahead_of_spy": "4/11",
+    "excess_90": [
+     -0.012425995963615903,
+     0.0061604387489984265
+    ]
+   },
+   "penalised_cagr": 0.1117678575744018,
+   "days_without_a_pick": 0.08827785817655572,
+   "trades": {
+    "trades": 83,
+    "won": 0.46987951807228917,
+    "median_gain": -0.010433209470942284,
+    "mean_gain": 0.08550577475039722,
+    "days_held_10_50_90": [
+     43.80000000000001,
+     177.0,
+     437.6
+    ],
+    "reached_10pct": 63,
+    "kept_of_best_gain": 0.18090484119283465,
+    "top_trades": [
+     [
+      "NVDA",
+      2.581
+     ],
+     [
+      "LLY",
+      0.988
+     ],
+     [
+      "ANET",
+      0.979
+     ]
+    ]
+   },
+   "random_among_strongest": {
+    "annual_return_5_50_95": [
+     0.1194,
+     0.1218,
+     0.1255
+    ],
+    "worst_drop_5_50_95": [
+     -0.3402,
+     -0.3402,
+     -0.3402
+    ],
+    "share_ahead_of_spy": 0.0
+   },
+   "random_members": {
+    "annual_return_5_50_95": [
+     0.0784,
+     0.1111,
+     0.1582
+    ],
+    "worst_drop_5_50_95": [
+     -0.3542,
+     -0.3147,
+     -0.2632
+    ]
+   },
+   "yearly": {
+    "2016": {
+     "slice": 0.0245,
+     "SPY": 0.12
+    },
+    "2017": {
+     "slice": 0.2244,
+     "SPY": 0.2171
+    },
+    "2018": {
+     "slice": -0.0406,
+     "SPY": -0.0457
+    },
+    "2019": {
+     "slice": 0.2156,
+     "SPY": 0.3122
+    },
+    "2020": {
+     "slice": 0.096,
+     "SPY": 0.1833
+    },
+    "2021": {
+     "slice": 0.2522,
+     "SPY": 0.2873
+    },
+    "2022": {
+     "slice": -0.1999,
+     "SPY": -0.1818
+    },
+    "2023": {
+     "slice": 0.2335,
+     "SPY": 0.2618
+    },
+    "2024": {
+     "slice": 0.4586,
+     "SPY": 0.2489
+    },
+    "2025": {
+     "slice": 0.0999,
+     "SPY": 0.1772
+    },
+    "2026": {
+     "slice": 0.1069,
+     "SPY": 0.0845
+    }
+   },
+   "checks": {
+    "beats_spy": false,
+    "beats_spy_high_cost": false,
+    "sharpe": false,
+    "beats_spy_after_survivorship_penalty": false,
+    "not_a_few_lucky_picks": false,
+    "beats_random_members": true,
+    "neighbors_beat_spy": false
+   },
+   "edge_established": false,
+   "passed": false
+  },
+  "20/equal": {
+   "slice": {
+    "cagr": 0.12400732387724855,
+    "volatility": 0.18559844430238207,
+    "sharpe": 0.723161444056876,
+    "max_drawdown": -0.3423976608243493,
+    "information_ratio": -0.24723184823966624,
+    "years_ahead_of_spy": "3/11",
+    "excess_90": [
+     -0.04230799375950414,
+     0.012506091014453153
+    ]
+   },
+   "slice_high_cost": {
+    "cagr": 0.12209013051135953,
+    "volatility": 0.18553136933878117,
+    "sharpe": 0.7141541978664429,
+    "max_drawdown": -0.34333272080069943,
+    "information_ratio": -0.27699601306494465,
+    "years_ahead_of_spy": "3/11",
+    "excess_90": [
+     -0.043926348527489806,
+     0.010877143008624466
+    ]
+   },
+   "spy": {
+    "cagr": 0.14174709056502777,
+    "volatility": 0.17825294407517972,
+    "sharpe": 0.8331935065604419,
+    "max_drawdown": -0.3371725657675002,
+    "information_ratio": 0.0,
+    "years_ahead_of_spy": "0/11",
+    "excess_90": [
+     0.0,
+     0.0
+    ]
+   },
+   "account_80_20": {
+    "cagr": 0.13835771295523558,
+    "volatility": 0.1782921515641332,
+    "sharpe": 0.8163915403365672,
+    "max_drawdown": -0.33823844839602346,
+    "information_ratio": -0.24825138753746778,
+    "years_ahead_of_spy": "3/11",
+    "excess_90": [
+     -0.008694075638840454,
+     0.0026052881393484797
+    ]
+   },
+   "penalised_cagr": 0.11423548351294613,
+   "days_without_a_pick": 0.04015918958031838,
+   "trades": {
+    "trades": 124,
+    "won": 0.3951612903225806,
+    "median_gain": -0.048084776942370844,
+    "mean_gain": 0.03848784545990045,
+    "days_held_10_50_90": [
+     34.3,
+     147.5,
+     391.3
+    ],
+    "reached_10pct": 84,
+    "kept_of_best_gain": 0.1347677219444674,
+    "top_trades": [
+     [
+      "NVDA",
+      2.581
+     ],
+     [
+      "LLY",
+      0.988
+     ],
+     [
+      "ANET",
+      0.979
+     ]
+    ]
+   },
+   "random_among_strongest": {
+    "annual_return_5_50_95": [
+     0.124,
+     0.124,
+     0.124
+    ],
+    "worst_drop_5_50_95": [
+     -0.3425,
+     -0.3424,
+     -0.3424
+    ],
+    "share_ahead_of_spy": 0.0
+   },
+   "random_members": {
+    "annual_return_5_50_95": [
+     0.0864,
+     0.1091,
+     0.1402
+    ],
+    "worst_drop_5_50_95": [
+     -0.3392,
+     -0.3117,
+     -0.2858
+    ]
+   },
+   "yearly": {
+    "2016": {
+     "slice": 0.0718,
+     "SPY": 0.12
+    },
+    "2017": {
+     "slice": 0.2186,
+     "SPY": 0.2171
+    },
+    "2018": {
+     "slice": -0.0716,
+     "SPY": -0.0457
+    },
+    "2019": {
+     "slice": 0.2635,
+     "SPY": 0.3122
+    },
+    "2020": {
+     "slice": 0.1405,
+     "SPY": 0.1833
+    },
+    "2021": {
+     "slice": 0.2538,
+     "SPY": 0.2873
+    },
+    "2022": {
+     "slice": -0.2161,
+     "SPY": -0.1818
+    },
+    "2023": {
+     "slice": 0.2437,
+     "SPY": 0.2618
+    },
+    "2024": {
+     "slice": 0.3797,
+     "SPY": 0.2489
+    },
+    "2025": {
+     "slice": 0.1114,
+     "SPY": 0.1772
+    },
+    "2026": {
+     "slice": 0.1007,
+     "SPY": 0.0845
+    }
+   },
+   "checks": {
+    "beats_spy": false,
+    "beats_spy_high_cost": false,
+    "sharpe": false,
+    "beats_spy_after_survivorship_penalty": false,
+    "not_a_few_lucky_picks": false,
+    "beats_random_members": true,
+    "neighbors_beat_spy": false
+   },
+   "edge_established": false,
+   "passed": false
+  },
+  "1/ranked": {
+   "slice": {
+    "cagr": 0.08885435970434363,
+    "volatility": 0.251219582994594,
+    "sharpe": 0.4649920955724988,
+    "max_drawdown": -0.3972411427522621,
+    "information_ratio": -0.14805645271725645,
+    "years_ahead_of_spy": "2/11",
+    "excess_90": [
+     -0.1386056618444851,
+     0.06996141332563804
+    ]
+   },
+   "slice_high_cost": {
+    "cagr": 0.0872147147827047,
+    "volatility": 0.2512028993908593,
+    "sharpe": 0.45900619379994156,
+    "max_drawdown": -0.39814618608146324,
+    "information_ratio": -0.15509522080640523,
+    "years_ahead_of_spy": "2/11",
+    "excess_90": [
+     -0.14039678689057752,
+     0.06899593608924438
+    ]
+   },
+   "spy": {
+    "cagr": 0.14174709056502777,
+    "volatility": 0.17825294407517972,
+    "sharpe": 0.8331935065604419,
+    "max_drawdown": -0.3371725657675002,
+    "information_ratio": 0.0,
+    "years_ahead_of_spy": "0/11",
+    "excess_90": [
+     0.0,
+     0.0
+    ]
+   },
+   "account_80_20": {
+    "cagr": 0.13386347688118372,
+    "volatility": 0.17503514385833868,
+    "sharpe": 0.8057204706056865,
+    "max_drawdown": -0.3501053960169468,
+    "information_ratio": -0.1693614355696593,
+    "years_ahead_of_spy": "2/11",
+    "excess_90": [
+     -0.029654212129422073,
+     0.014022620718023215
+    ]
+   },
+   "penalised_cagr": 0.07908251934004121,
+   "days_without_a_pick": 0.13314037626628075,
+   "trades": {
+    "trades": 5,
+    "won": 0.6,
+    "median_gain": 0.061919815378432386,
+    "mean_gain": 0.09548812751801147,
+    "days_held_10_50_90": [
+     217.2,
+     277.0,
+     602.4
+    ],
+    "reached_10pct": 5,
+    "kept_of_best_gain": 0.18669362573765286,
+    "top_trades": [
+     [
+      "MKC",
+      0.275
+     ],
+     [
+      "LLY",
+      0.221
+     ],
+     [
+      "LW",
+      0.062
+     ]
+    ]
+   },
+   "random_among_strongest": {
+    "annual_return_5_50_95": [
+     -0.0117,
+     0.0825,
+     0.1296
+    ],
+    "worst_drop_5_50_95": [
+     -0.6182,
+     -0.3972,
+     -0.3972
+    ],
+    "share_ahead_of_spy": 0.0
+   },
+   "random_members": {
+    "annual_return_5_50_95": [
+     0.0028,
+     0.0976,
+     0.1922
+    ],
+    "worst_drop_5_50_95": [
+     -0.7135,
+     -0.4679,
+     -0.3115
+    ]
+   },
+   "yearly": {
+    "2016": {
+     "slice": -0.0299,
+     "SPY": 0.12
+    },
+    "2017": {
+     "slice": 0.1134,
+     "SPY": 0.2171
+    },
+    "2018": {
+     "slice": 0.3901,
+     "SPY": -0.0457
+    },
+    "2019": {
+     "slice": 0.0008,
+     "SPY": 0.3122
+    },
+    "2020": {
+     "slice": 0.0438,
+     "SPY": 0.1833
+    },
+    "2021": {
+     "slice": 0.1301,
+     "SPY": 0.2873
+    },
+    "2022": {
+     "slice": -0.1881,
+     "SPY": -0.1818
+    },
+    "2023": {
+     "slice": 0.021,
+     "SPY": 0.2618
+    },
+    "2024": {
+     "slice": 0.1935,
+     "SPY": 0.2489
+    },
+    "2025": {
+     "slice": 0.1491,
+     "SPY": 0.1772
+    },
+    "2026": {
+     "slice": 0.2624,
+     "SPY": 0.0845
+    }
+   },
+   "checks": {
+    "beats_spy": false,
+    "beats_spy_high_cost": false,
+    "sharpe": false,
+    "beats_spy_after_survivorship_penalty": false,
+    "not_a_few_lucky_picks": false,
+    "beats_random_members": false,
+    "neighbors_beat_spy": false
+   },
+   "edge_established": false,
+   "passed": false
+  },
+  "3/ranked": {
+   "slice": {
+    "cagr": 0.07168724336204191,
+    "volatility": 0.22136023052742587,
+    "sharpe": 0.4245855724004393,
+    "max_drawdown": -0.36463019318007805,
+    "information_ratio": -0.34337976961031924,
+    "years_ahead_of_spy": "4/11",
+    "excess_90": [
+     -0.13254025301962843,
+     0.019802848968693724
+    ]
+   },
+   "slice_high_cost": {
+    "cagr": 0.06906835381266885,
+    "volatility": 0.22126291409203902,
+    "sharpe": 0.41361794786370676,
+    "max_drawdown": -0.3655812693015247,
+    "information_ratio": -0.3589354642049152,
+    "years_ahead_of_spy": "4/11",
+    "excess_90": [
+     -0.1353396609854395,
+     0.01769512984643034
+    ]
+   },
+   "spy": {
+    "cagr": 0.14174709056502777,
+    "volatility": 0.17825294407517972,
+    "sharpe": 0.8331935065604419,
+    "max_drawdown": -0.3371725657675002,
+    "information_ratio": 0.0,
+    "years_ahead_of_spy": "0/11",
+    "excess_90": [
+     0.0,
+     0.0
+    ]
+   },
+   "account_80_20": {
+    "cagr": 0.12934348032151144,
+    "volatility": 0.17670718871934676,
+    "sharpe": 0.7771190471255882,
+    "max_drawdown": -0.3431052835478976,
+    "information_ratio": -0.35026804267786615,
+    "years_ahead_of_spy": "4/11",
+    "excess_90": [
+     -0.026740290141517273,
+     0.0035421703125431358
+    ]
+   },
+   "penalised_cagr": 0.06191540299773948,
+   "days_without_a_pick": 0.10600578871201158,
+   "trades": {
+    "trades": 26,
+    "won": 0.4230769230769231,
+    "median_gain": -0.06845589499310312,
+    "mean_gain": 0.045317780858903145,
+    "days_held_10_50_90": [
+     49.0,
+     193.0,
+     520.0
+    ],
+    "reached_10pct": 19,
+    "kept_of_best_gain": 0.18090484119283404,
+    "top_trades": [
+     [
+      "LLY",
+      0.988
+     ],
+     [
+      "ANET",
+      0.979
+     ],
+     [
+      "MKC",
+      0.275
+     ]
+    ]
+   },
+   "random_among_strongest": {
+    "annual_return_5_50_95": [
+     0.0202,
+     0.0558,
+     0.0959
+    ],
+    "worst_drop_5_50_95": [
+     -0.4241,
+     -0.3515,
+     -0.3515
+    ],
+    "share_ahead_of_spy": 0.0
+   },
+   "random_members": {
+    "annual_return_5_50_95": [
+     0.0489,
+     0.1035,
+     0.1621
+    ],
+    "worst_drop_5_50_95": [
+     -0.4588,
+     -0.3534,
+     -0.2921
+    ]
+   },
+   "yearly": {
+    "2016": {
+     "slice": -0.0644,
+     "SPY": 0.12
+    },
+    "2017": {
+     "slice": 0.2119,
+     "SPY": 0.2171
+    },
+    "2018": {
+     "slice": 0.1374,
+     "SPY": -0.0457
+    },
+    "2019": {
+     "slice": 0.0848,
+     "SPY": 0.3122
+    },
+    "2020": {
+     "slice": -0.0286,
+     "SPY": 0.1833
+    },
+    "2021": {
+     "slice": 0.0674,
+     "SPY": 0.2873
+    },
+    "2022": {
+     "slice": -0.163,
+     "SPY": -0.1818
+    },
+    "2023": {
+     "slice": 0.1751,
+     "SPY": 0.2618
+    },
+    "2024": {
+     "slice": 0.4179,
+     "SPY": 0.2489
+    },
+    "2025": {
+     "slice": -0.056,
+     "SPY": 0.1772
+    },
+    "2026": {
+     "slice": 0.1191,
+     "SPY": 0.0845
+    }
+   },
+   "checks": {
+    "beats_spy": false,
+    "beats_spy_high_cost": false,
+    "sharpe": false,
+    "beats_spy_after_survivorship_penalty": false,
+    "not_a_few_lucky_picks": false,
+    "beats_random_members": false,
+    "neighbors_beat_spy": false
+   },
+   "edge_established": false,
+   "passed": false
+  },
+  "5/ranked": {
+   "slice": {
+    "cagr": 0.09102965871094781,
+    "volatility": 0.20988586211567078,
+    "sharpe": 0.5208669579408307,
+    "max_drawdown": -0.353576086592174,
+    "information_ratio": -0.2927084827372831,
+    "years_ahead_of_spy": "4/11",
+    "excess_90": [
+     -0.10432106157420441,
+     0.024725092756037768
+    ]
+   },
+   "slice_high_cost": {
+    "cagr": 0.08839326462142205,
+    "volatility": 0.20980728920467434,
+    "sharpe": 0.5094516918281373,
+    "max_drawdown": -0.35454536471994735,
+    "information_ratio": -0.31088936076491125,
+    "years_ahead_of_spy": "4/11",
+    "excess_90": [
+     -0.10682002473123668,
+     0.02243706567432044
+    ]
+   },
+   "spy": {
+    "cagr": 0.14174709056502777,
+    "volatility": 0.17825294407517972,
+    "sharpe": 0.8331935065604419,
+    "max_drawdown": -0.3371725657675002,
+    "information_ratio": 0.0,
+    "years_ahead_of_spy": "0/11",
+    "excess_90": [
+     0.0,
+     0.0
+    ]
+   },
+   "account_80_20": {
+    "cagr": 0.13239447315796515,
+    "volatility": 0.1772108854178317,
+    "sharpe": 0.7906518679494737,
+    "max_drawdown": -0.34071101033173423,
+    "information_ratio": -0.3102626081912966,
+    "years_ahead_of_spy": "4/11",
+    "excess_90": [
+     -0.021423566106419076,
+     0.0043859021168328296
+    ]
+   },
+   "penalised_cagr": 0.08125781834664539,
+   "days_without_a_pick": 0.1052821997105644,
+   "trades": {
+    "trades": 45,
+    "won": 0.4666666666666667,
+    "median_gain": -0.010433209470942284,
+    "mean_gain": 0.05741493753705165,
+    "days_held_10_50_90": [
+     49.2,
+     195.0,
+     462.00000000000006
+    ],
+    "reached_10pct": 35,
+    "kept_of_best_gain": 0.18090484119283465,
+    "top_trades": [
+     [
+      "LLY",
+      0.988
+     ],
+     [
+      "ANET",
+      0.979
+     ],
+     [
+      "AVGO",
+      0.709
+     ]
+    ]
+   },
+   "random_among_strongest": {
+    "annual_return_5_50_95": [
+     0.0684,
+     0.0785,
+     0.0971
+    ],
+    "worst_drop_5_50_95": [
+     -0.3536,
+     -0.3536,
+     -0.3483
+    ],
+    "share_ahead_of_spy": 0.0
+   },
+   "random_members": {
+    "annual_return_5_50_95": [
+     0.0578,
+     0.1153,
+     0.1626
+    ],
+    "worst_drop_5_50_95": [
+     -0.4088,
+     -0.3348,
+     -0.2765
+    ]
+   },
+   "yearly": {
+    "2016": {
+     "slice": -0.0368,
+     "SPY": 0.12
+    },
+    "2017": {
+     "slice": 0.24,
+     "SPY": 0.2171
+    },
+    "2018": {
+     "slice": 0.0622,
+     "SPY": -0.0457
+    },
+    "2019": {
+     "slice": 0.1261,
+     "SPY": 0.3122
+    },
+    "2020": {
+     "slice": 0.0179,
+     "SPY": 0.1833
+    },
+    "2021": {
+     "slice": 0.2468,
+     "SPY": 0.2873
+    },
+    "2022": {
+     "slice": -0.1973,
+     "SPY": -0.1818
+    },
+    "2023": {
+     "slice": 0.174,
+     "SPY": 0.2618
+    },
+    "2024": {
+     "slice": 0.3795,
+     "SPY": 0.2489
+    },
+    "2025": {
+     "slice": 0.0099,
+     "SPY": 0.1772
+    },
+    "2026": {
+     "slice": 0.0923,
+     "SPY": 0.0845
+    }
+   },
+   "checks": {
+    "beats_spy": false,
+    "beats_spy_high_cost": false,
+    "sharpe": false,
+    "beats_spy_after_survivorship_penalty": false,
+    "not_a_few_lucky_picks": false,
+    "beats_random_members": false,
+    "neighbors_beat_spy": false
+   },
+   "edge_established": false,
+   "passed": false
+  },
+  "10/ranked": {
+   "slice": {
+    "cagr": 0.10698795240094205,
+    "volatility": 0.19936910620343712,
+    "sharpe": 0.6101061734091221,
+    "max_drawdown": -0.34798430810466585,
+    "information_ratio": -0.2531745544766377,
+    "years_ahead_of_spy": "3/11",
+    "excess_90": [
+     -0.07890981991718835,
+     0.022183766031078307
+    ]
+   },
+   "slice_high_cost": {
+    "cagr": 0.10442916907346222,
+    "volatility": 0.1992841909585289,
+    "sharpe": 0.5986680054184516,
+    "max_drawdown": -0.3489809192976988,
+    "information_ratio": -0.275150470610137,
+    "years_ahead_of_spy": "3/11",
+    "excess_90": [
+     -0.0813031560243993,
+     0.01965693053657126
+    ]
+   },
+   "spy": {
+    "cagr": 0.14174709056502777,
+    "volatility": 0.17825294407517972,
+    "sharpe": 0.8331935065604419,
+    "max_drawdown": -0.3371725657675002,
+    "information_ratio": 0.0,
+    "years_ahead_of_spy": "0/11",
+    "excess_90": [
+     0.0,
+     0.0
+    ]
+   },
+   "account_80_20": {
+    "cagr": 0.13519815754184195,
+    "volatility": 0.17783303452713012,
+    "sharpe": 0.8024133669138797,
+    "max_drawdown": -0.33946774853544803,
+    "information_ratio": -0.2648184938522794,
+    "years_ahead_of_spy": "3/11",
+    "excess_90": [
+     -0.01660723355945187,
+     0.004274250428868462
+    ]
+   },
+   "penalised_cagr": 0.09721611203663963,
+   "days_without_a_pick": 0.08827785817655572,
+   "trades": {
+    "trades": 81,
+    "won": 0.4691358024691358,
+    "median_gain": -0.010433209470942284,
+    "mean_gain": 0.08081627627800271,
+    "days_held_10_50_90": [
+     51.0,
+     183.0,
+     438.0
+    ],
+    "reached_10pct": 61,
+    "kept_of_best_gain": 0.17712549504565603,
+    "top_trades": [
+     [
+      "NVDA",
+      2.581
+     ],
+     [
+      "LLY",
+      0.988
+     ],
+     [
+      "ANET",
+      0.979
+     ]
+    ]
+   },
+   "random_among_strongest": {
+    "annual_return_5_50_95": [
+     0.0942,
+     0.0988,
+     0.1089
+    ],
+    "worst_drop_5_50_95": [
+     -0.348,
+     -0.348,
+     -0.345
+    ],
+    "share_ahead_of_spy": 0.0
+   },
+   "random_members": {
+    "annual_return_5_50_95": [
+     0.0769,
+     0.1153,
+     0.1481
+    ],
+    "worst_drop_5_50_95": [
+     -0.3586,
+     -0.3173,
+     -0.2712
+    ]
+   },
+   "yearly": {
+    "2016": {
+     "slice": -0.0077,
+     "SPY": 0.12
+    },
+    "2017": {
+     "slice": 0.197,
+     "SPY": 0.2171
+    },
+    "2018": {
+     "slice": -0.0038,
+     "SPY": -0.0457
+    },
+    "2019": {
+     "slice": 0.1856,
+     "SPY": 0.3122
+    },
+    "2020": {
+     "slice": 0.0655,
+     "SPY": 0.1833
+    },
+    "2021": {
+     "slice": 0.2587,
+     "SPY": 0.2873
+    },
+    "2022": {
+     "slice": -0.1841,
+     "SPY": -0.1818
+    },
+    "2023": {
+     "slice": 0.1957,
+     "SPY": 0.2618
+    },
+    "2024": {
+     "slice": 0.3729,
+     "SPY": 0.2489
+    },
+    "2025": {
+     "slice": 0.0758,
+     "SPY": 0.1772
+    },
+    "2026": {
+     "slice": 0.1247,
+     "SPY": 0.0845
+    }
+   },
+   "checks": {
+    "beats_spy": false,
+    "beats_spy_high_cost": false,
+    "sharpe": false,
+    "beats_spy_after_survivorship_penalty": false,
+    "not_a_few_lucky_picks": false,
+    "beats_random_members": false,
+    "neighbors_beat_spy": false
+   },
+   "edge_established": false,
+   "passed": false
+  },
+  "20/ranked": {
+   "slice": {
+    "cagr": 0.11869384749641432,
+    "volatility": 0.1913415520386418,
+    "sharpe": 0.6823709694438305,
+    "max_drawdown": -0.34213822760376333,
+    "information_ratio": -0.23516278056616946,
+    "years_ahead_of_spy": "3/11",
+    "excess_90": [
+     -0.054154865210563174,
+     0.018965831301024635
+    ]
+   },
+   "slice_high_cost": {
+    "cagr": 0.11645322997689611,
+    "volatility": 0.19126773511799916,
+    "sharpe": 0.6720777940273513,
+    "max_drawdown": -0.34312993595436636,
+    "information_ratio": -0.26165945166979543,
+    "years_ahead_of_spy": "3/11",
+    "excess_90": [
+     -0.05621362687754345,
+     0.01688379035767276
+    ]
+   },
+   "spy": {
+    "cagr": 0.14174709056502777,
+    "volatility": 0.17825294407517972,
+    "sharpe": 0.8331935065604419,
+    "max_drawdown": -0.3371725657675002,
+    "information_ratio": 0.0,
+    "years_ahead_of_spy": "0/11",
+    "excess_90": [
+     0.0,
+     0.0
+    ]
+   },
+   "account_80_20": {
+    "cagr": 0.1374307073322829,
+    "volatility": 0.1784569217451091,
+    "sharpe": 0.8112315504217213,
+    "max_drawdown": -0.33819478740412745,
+    "information_ratio": -0.23700091400160656,
+    "years_ahead_of_spy": "3/11",
+    "excess_90": [
+     -0.011384880732179395,
+     0.003768676574630913
+    ]
+   },
+   "penalised_cagr": 0.10892200713211189,
+   "days_without_a_pick": 0.04015918958031838,
+   "trades": {
+    "trades": 117,
+    "won": 0.4188034188034188,
+    "median_gain": -0.033514872152009545,
+    "mean_gain": 0.05056900442014771,
+    "days_held_10_50_90": [
+     34.6,
+     150.0,
+     410.80000000000024
+    ],
+    "reached_10pct": 82,
+    "kept_of_best_gain": 0.16101006809074675,
+    "top_trades": [
+     [
+      "NVDA",
+      2.581
+     ],
+     [
+      "LLY",
+      0.988
+     ],
+     [
+      "ANET",
+      0.979
+     ]
+    ]
+   },
+   "random_among_strongest": {
+    "annual_return_5_50_95": [
+     0.1169,
+     0.1177,
+     0.1187
+    ],
+    "worst_drop_5_50_95": [
+     -0.3421,
+     -0.3419,
+     -0.3411
+    ],
+    "share_ahead_of_spy": 0.0
+   },
+   "random_members": {
+    "annual_return_5_50_95": [
+     0.087,
+     0.1089,
+     0.1401
+    ],
+    "worst_drop_5_50_95": [
+     -0.3428,
+     -0.313,
+     -0.2792
+    ]
+   },
+   "yearly": {
+    "2016": {
+     "slice": 0.0406,
+     "SPY": 0.12
+    },
+    "2017": {
+     "slice": 0.2158,
+     "SPY": 0.2171
+    },
+    "2018": {
+     "slice": -0.0395,
+     "SPY": -0.0457
+    },
+    "2019": {
+     "slice": 0.2326,
+     "SPY": 0.3122
+    },
+    "2020": {
+     "slice": 0.1089,
+     "SPY": 0.1833
+    },
+    "2021": {
+     "slice": 0.252,
+     "SPY": 0.2873
+    },
+    "2022": {
+     "slice": -0.2023,
+     "SPY": -0.1818
+    },
+    "2023": {
+     "slice": 0.2284,
+     "SPY": 0.2618
+    },
+    "2024": {
+     "slice": 0.4143,
+     "SPY": 0.2489
+    },
+    "2025": {
+     "slice": 0.074,
+     "SPY": 0.1772
+    },
+    "2026": {
+     "slice": 0.1056,
+     "SPY": 0.0845
+    }
+   },
+   "checks": {
+    "beats_spy": false,
+    "beats_spy_high_cost": false,
+    "sharpe": false,
+    "beats_spy_after_survivorship_penalty": false,
+    "not_a_few_lucky_picks": false,
+    "beats_random_members": true,
+    "neighbors_beat_spy": false
+   },
+   "edge_established": false,
+   "passed": false
+  }
+ },
+ "recommended": false
+}
