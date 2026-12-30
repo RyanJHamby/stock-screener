@@ -23,6 +23,7 @@ appear without a new version. A missing number is `null`.
 | Field | Meaning |
 |---|---|
 | `generated_at` | When the scan finished, ISO 8601 with a UTC offset |
+| `method` | What made the picks: `id`, `version` and `tested`. Scores are only comparable within one version |
 | `settings` | Every limit used. `name` is `minervini` for the defaults, otherwise `custom` |
 | `data_sources` | Which source supplied `stocks`, `prices` and `fundamentals` |
 | `stats` | `universe`, `analyzed`, `error_rate` (0 to 1) and `seconds` |
@@ -30,6 +31,12 @@ appear without a new version. A missing number is `null`.
 | `buys` | All buy signals, best score first |
 | `sells` | All sell signals, highest score first |
 | `rejected` | Phase 2 stocks that were not buys, with the `reason`. Empty when `buys_enabled` is false |
+
+| `phases` | Every analyzed ticker by trend phase: 1 base, 2 uptrend, 3 topping, 4 downtrend |
+| `previous` | The scan before this one: `generated_at`, `method`, `settings`, `universe`, and its `buys` and `sells` tickers. `null` if there was none |
+
+`method.tested` is `null` if the method was never tested. Otherwise it has `passed` (did it beat
+SPY), `period`, `annual_return`, `spy_annual_return`, `results` (a link) and `note`.
 
 Each entry in `buys` has:
 
