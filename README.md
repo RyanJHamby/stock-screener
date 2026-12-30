@@ -13,10 +13,16 @@ Not financial advice. See the [disclaimer](#disclaimer).
 
 ## Try it
 
+Requires Python 3.12+ and network access.
+
 ```bash
-pip install -r requirements.txt
-just scan-test      # small scan; needs network access
+git clone https://github.com/RyanJHamby/stock-screener.git && cd stock-screener && python3 quickstart.py
 ```
+
+This installs everything into `venv/`, scans 100 stocks and opens the results in your browser.
+On Windows, use `python` instead of `python3`.
+
+To get a scan every weekday without running anything yourself, [set up a fork](docs/GITHUB_ACTIONS_SETUP.md).
 
 ## What it does
 
@@ -28,9 +34,7 @@ just scan-test      # small scan; needs network access
 - Runs on GitHub Actions each weekday and commits the report to `data/daily_scans/`.
 - Optionally reads Robinhood positions (read-only) and recommends trailing stops.
 
-## Quick start
-
-Requires Python 3.12+.
+## Manual setup
 
 ```bash
 git clone https://github.com/RyanJHamby/stock-screener.git
@@ -38,13 +42,13 @@ cd stock-screener
 python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env          # optional; every setting in it is off by default
-just setup-check              # shows what is configured
-just scan-test                # small test-mode scan
-just scan                     # full market scan, conservative rate limits
-just dashboard                # local dashboard on port 5050
+python scripts/check_setup.py                 # shows what is configured
+python run_optimized_scan.py --test-mode      # small scan of 100 stocks
+python run_optimized_scan.py --conservative   # full market scan, about an hour
+python dashboard.py                           # local dashboard on port 5050
 ```
 
-Without `just`, the recipes are in the [justfile](justfile). Reports are written to
+If you use [just](https://github.com/casey/just), the [justfile](justfile) has short names for these. Reports are written to
 `data/daily_scans/`; the newest is `latest_optimized_scan.txt`.
 
 Run the tests with `pytest tests/ --ignore=tests/test_email_full.py`.

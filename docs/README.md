@@ -11,7 +11,7 @@ Extended reference for the stock screener. Start with the top-level [README](../
 
 ## Setup guides
 
-- [GitHub Actions setup](GITHUB_ACTIONS_SETUP.md): automate daily scans
+- [Nightly scan from a fork](GITHUB_ACTIONS_SETUP.md): run daily scans on GitHub Actions
 - [Cron job setup](SETUP_CRON_JOB.md): run locally on a schedule instead
 - [Robinhood setup](ROBINHOOD_SETUP.md): read-only position management
 - [FMP integration](SETUP_FMP.md): optional Financial Modeling Prep fundamentals
