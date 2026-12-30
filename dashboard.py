@@ -27,6 +27,10 @@ PROJECT_ROOT = Path(__file__).parent.resolve()
 SCAN_DIR = PROJECT_ROOT / "data" / "daily_scans"
 VENV_PYTHON = PROJECT_ROOT / "venv" / "bin" / "python"
 
+# This machine only. The dashboard has no login and can start scans, so it must not
+# be reachable from the network.
+HOST = "127.0.0.1"
+
 
 def parse_scan_file(filepath):
     """Parse a scan .txt file into structured data."""
@@ -668,7 +672,7 @@ def api_run_scan():
 
 
 def open_browser(port):
-    webbrowser.open(f"http://localhost:{port}")
+    webbrowser.open(f"http://{HOST}:{port}")
 
 
 if __name__ == "__main__":
@@ -690,5 +694,5 @@ if __name__ == "__main__":
     if not args.no_browser:
         Timer(1.5, open_browser, [args.port]).start()
 
-    print(f"\n  Dashboard running at http://localhost:{args.port}\n")
-    app.run(host="0.0.0.0", port=args.port, debug=False)
+    print(f"\n  Dashboard running at http://{HOST}:{args.port}\n")
+    app.run(host=HOST, port=args.port, debug=False)
