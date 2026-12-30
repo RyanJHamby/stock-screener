@@ -1,138 +1,67 @@
-# GitHub Actions Setup Guide
+# Run your own nightly scan from a fork
 
-This guide will help you set up automated daily stock screening that runs in the cloud and emails you the results.
+Your fork can scan the market every weekday on GitHub's servers and save each report to
+`data/daily_scans/`. It needs no API key and no server. Standard GitHub runners are free for
+public repositories.
 
-## Prerequisites
+## Set it up
 
-- GitHub repository for this project
-- Gmail account with App Password configured
-- The project pushed to GitHub
+1. **Fork** the [repository](https://github.com/RyanJHamby/stock-screener).
+2. **Turn on Actions.** Open the **Actions** tab of your fork and enable workflows. Then select
+   **Daily Stock Screening (Git-Based Storage)** and click **Enable workflow**. GitHub turns
+   scheduled workflows off in new forks.
+3. **Let the scan open pull requests.** Go to **Settings > Actions > General > Workflow
+   permissions**, tick **Allow GitHub Actions to create and approve pull requests**, and save.
+   This is off by default.
+4. **Run it once.** In the **Actions** tab, select the workflow and click **Run workflow**. A full
+   scan takes about an hour.
 
-## Step 1: Push Your Code to GitHub
+When it finishes, the report is in a pull request named `chore: update fundamental cache and
+daily scan`, and in the run's `screening-results` download.
 
-If you haven't already:
+## Merge the results
+
+By default, merge each scan pull request yourself. The run's `merge-results` job may show as
+failed until you do the setup below; the scan itself is not affected.
+
+To have scans merge by themselves once the tests pass:
+
+1. In **Settings > General**, tick **Allow auto-merge** and **Allow merge commits**.
+2. In **Settings > Rules > Rulesets**, add a branch ruleset for `main` that requires a pull
+   request with 0 approvals and requires the status check `test`.
+
+## Change the time
+
+Edit the `cron` line in `.github/workflows/daily_screening_git_storage.yml`. Times are in UTC, and
+GitHub can start scheduled runs late.
+
+```yaml
+- cron: '0 12 * * 1-5'   # 12:00 UTC, Monday to Friday
+```
+
+## Get updates from this repository
+
+Your fork and this repository both save scans under `data/`, so **Sync fork** can report
+conflicts. This merge keeps your side wherever the two conflict, including in any code you
+changed:
 
 ```bash
-git add .
-git commit -m "Add automated stock screening with GitHub Actions"
-git push origin main
+git remote add upstream https://github.com/RyanJHamby/stock-screener.git   # first time only
+git fetch upstream
+git switch -c sync-upstream
+git merge -X ours upstream/main
+git push -u origin sync-upstream
 ```
 
-## Step 2: Configure GitHub Secrets
+Then open a pull request from `sync-upstream` to `main` in your fork.
 
-GitHub secrets keep your sensitive information (like email passwords) secure and encrypted.
+## If something goes wrong
 
-1. **Go to your GitHub repository**
-   - Navigate to: `https://github.com/YOUR_USERNAME/stock-screener`
+| Problem | Fix |
+|---|---|
+| No scheduled runs | Repeat step 2. GitHub also pauses schedules in public repositories after 60 days without activity. |
+| "GitHub Actions is not permitted to create or approve pull requests" | Repeat step 3. |
+| Many errors or few stocks analyzed | Yahoo Finance is limiting requests. See [detecting rate limits](DETECTING_RATE_LIMITS.md). |
 
-2. **Access the Secrets settings**
-   - Click `Settings` (top menu)
-   - Click `Secrets and variables` → `Actions` (left sidebar)
-   - Click `New repository secret` button
-
-3. **Add the following secrets** (click "New repository secret" for each one):
-
-   | Secret Name | Value | Example |
-   |------------|-------|---------|
-   | `EMAIL_FROM` | Your Gmail address | `you@gmail.com` |
-   | `EMAIL_PASSWORD` | Your Gmail App Password | `xxxx xxxx xxxx xxxx` |
-   | `EMAIL_TO` | Recipient email address | `you@gmail.com` |
-
-   **Optional secrets** (if you want to customize):
-
-   | Secret Name | Value | Default |
-   |------------|-------|---------|
-   | `SCREENING_TICKERS` | Comma-separated list of tickers | `AAPL,MSFT,GOOGL,AMZN,META,JPM,BAC,WMT,JNJ,XOM` |
-   | `SCREENING_TOP_N` | Number of stocks to include in email | `10` |
-   | `SCREENING_MIN_SIGNAL` | Minimum buy signal score | `50` |
-
-## Step 3: Test the Workflow
-
-Before waiting for the scheduled run, test it manually:
-
-1. Go to the `Actions` tab in your GitHub repository
-2. Click on `Daily Stock Screening Email` workflow (left sidebar)
-3. Click `Run workflow` button (right side)
-4. Click the green `Run workflow` button in the dropdown
-5. Wait for the workflow to complete (usually 1-2 minutes)
-6. Check your email inbox!
-
-## Step 4: Configure the Schedule
-
-The workflow is currently set to run at **8:00 AM EST (1:00 PM UTC)** on weekdays.
-
-To change the schedule:
-
-1. Edit `.github/workflows/daily_screening.yml`
-2. Modify the cron expression on line 6:
-
-```yaml
-schedule:
-  # Current: 8am EST (13:00 UTC) on weekdays
-  - cron: '0 13 * * 1-5'
-```
-
-### Common Cron Schedule Examples
-
-```yaml
-# Every day at 9am UTC
-- cron: '0 9 * * *'
-
-# Every weekday at 8am EST (13:00 UTC)
-- cron: '0 13 * * 1-5'
-
-# Every Monday at 6am EST (11:00 UTC)
-- cron: '0 11 * * 1'
-
-# Every day at 8am PST (16:00 UTC)
-- cron: '0 16 * * *'
-```
-
-**Note**: GitHub Actions uses UTC time. Convert your local time to UTC:
-- EST = UTC - 5 hours
-- PST = UTC - 8 hours
-- Example: 8am EST = 13:00 UTC
-
-## How It Works
-
-1. **Scheduled Trigger**: GitHub Actions runs the workflow at the scheduled time
-2. **Fetch Data**: Downloads latest stock data from Yahoo Finance
-3. **Screen Stocks**: Analyzes fundamentals and technicals
-4. **Send Email**: Sends you an email with the top candidates
-5. **Store Artifacts**: Saves database and logs for 7 days (accessible in Actions tab)
-
-## Troubleshooting
-
-### Workflow fails with "Authentication failed"
-
-- Double-check your `EMAIL_FROM` and `EMAIL_PASSWORD` secrets
-- Make sure you're using a Gmail App Password, not your regular password
-- Verify the App Password doesn't have spaces in GitHub (e.g. `xxxxxxxxxxxxxxxxxxxx` — no spaces)
-
-### No email received
-
-- Check your spam folder
-- Check the workflow logs in the Actions tab for errors
-- Verify `EMAIL_TO` is set correctly
-- Test your email configuration locally first: `python test_email_full.py`
-
-### Workflow doesn't run on schedule
-
-- GitHub Actions may have up to 10-15 minute delays for scheduled workflows
-- Free tier has some limitations on concurrent runs
-- Check the Actions tab to see if it's queued or disabled
-
-### Want to add Slack notifications?
-
-Set the `SLACK_WEBHOOK_URL` secret with your Slack webhook URL.
-
-## Cost
-
-**Free!** GitHub Actions provides 2,000 minutes/month for free accounts. This workflow uses ~2 minutes per run, so you can run it daily without any cost.
-
-## Support
-
-If you encounter issues:
-1. Check the workflow logs in the Actions tab
-2. Run the test locally: `python test_email_full.py`
-3. Test your setup: `python -m src.notifications.scheduler test`
+The nightly workflow does not send email or Slack messages. To scan from your own computer
+instead, see [cron job setup](SETUP_CRON_JOB.md).
