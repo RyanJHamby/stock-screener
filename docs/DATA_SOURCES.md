@@ -7,7 +7,7 @@ the `[data]` table of [`scan_settings.toml`](../scan_settings.toml), or in your 
 |---|---|
 | `stocks` | `nasdaq` (default, all NASDAQ and NYSE stocks), `csv` |
 | `prices` | `yfinance` (default), `alpaca`, `csv` |
-| `fundamentals` | `yfinance` (default), `csv`, `none` |
+| `fundamentals` | `yfinance` (default), `fmp` ([setup](SETUP_FMP.md)), `csv`, `none` |
 
 Each report's JSON names the sources it used. You are responsible for following your provider's
 terms. yfinance describes the Yahoo API as [for personal use only](https://pypi.org/project/yfinance/).

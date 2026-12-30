@@ -1,5 +1,11 @@
 # Stock Screener Changelog
 
+## 2026-12-30 - FMP works again
+
+- `--use-fmp` now reaches FMP during a scan, highest scores first, and uses FMP's current API. It never did before. Not yet tried with a live key.
+- `fundamentals = "fmp"` in the settings file uses FMP for every stock.
+- FMP snapshots show missing figures as N/A instead of 0%, and name other currencies.
+
 ## 2026-12-30 - Daily check for people and agents
 
 - New `stock-signals` command and MCP server: top signals and why, changes since the last scan, and a check of your holdings. See docs/DAILY_CHECK.md.
