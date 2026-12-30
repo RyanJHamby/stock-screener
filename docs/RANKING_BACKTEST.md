@@ -1,6 +1,13 @@
 # Does a different ranking beat SPY?
 
-**Not from price alone.** None of the six price rankings beat SPY from 2016 to 2026.
+**Nothing here has passed, so nothing here is a recommendation.** From 2016 to 2026:
+
+| Question | Tested | Per year | SPY | Result |
+|---|---|---|---|---|
+| 1 | Six price rankings, 50 stocks (selected one) | 13.1% | 14.2% | Failed |
+| 1 | Trend Template price rules, up to 50 stocks | 9.3% | 14.2% | For reference |
+| 3 | The most profitable 30% of the S&P 500 | 16.6% | 14.2% | Promising, not a clean pass |
+| 4 | Swing trading 1 to 20 very strong stocks (default, 5) | 9.8% | 14.2% | Failed at every size |
 
 Each question's rules were committed to this file before its first run, and the results were added
 afterwards, pass or fail. Full figures are in [backtest/](backtest/). To rerun them:
@@ -8,6 +15,7 @@ afterwards, pass or fail. Full figures are in [backtest/](backtest/). To rerun t
 ```bash
 python scripts/backtest_ranking.py
 SEC_CONTACT=you@example.com python scripts/backtest_profitability.py
+SEC_CONTACT=you@example.com python scripts/backtest_swing.py
 ```
 
 ## First question: price rankings
@@ -200,3 +208,27 @@ The method is recommended only if the default passes. Also reported: the range a
 worst drop for the slice and for an account with 80% in SPY and the split reset each January, the
 share of days with no position, how long positions lasted, and how much of each winner's best gain
 was kept.
+
+### Result: failed at every size and weighting
+
+The rule selected on 2005 to 2015 was `breakout`, `trail20`, with unused money in SPY. From 2016 on,
+after 0.10% costs, with SPY at 14.2% a year, a Sharpe ratio of 0.83 and a worst drop of -34%:
+
+| Places | Equal | Ranked | Worst drop, equal | Random among the strongest, 5% to 95% | Random members, median |
+|---|---|---|---|---|---|
+| 1 | 0.5% | 0.5% | -49% | -2.9% to 7.8% | 9.8% |
+| 3 | 10.3% | 6.9% | -25% | 5.5% to 12.7% | 10.6% |
+| **5 (default)** | **9.8%** | 10.7% | -28% | 6.2% to 11.7% | 11.3% |
+| 10 | 8.9% | 10.0% | -28% | 6.4% to 9.1% | 12.3% |
+| 20 | 8.9% | 8.9% | -29% | 8.3% to 9.3% | 11.8% |
+
+The last two columns are for equal weights.
+
+- **The strong picks did worse than random ones.** At every size with equal weights, buying random
+  members with the same sell rule had a higher median return than buying the strongest breakouts.
+- **The sell rule didn't keep most of the gains.** At the default size, trades that got at least 10%
+  ahead kept a median 21% of their best gain. 43% of trades made money, and the median trade lost 4%.
+- Positions lasted a median of 169 trading sessions, from 25 to 645 for the middle 80%.
+- An account with 80% in SPY and 20% in the default returned 13.4% a year, against 14.2% for SPY
+  alone. Its worst drop was -32%, against -34%.
+- Limiting buys to profitable companies gave 7.2% to 12.3% a year, so that failed at every size too.

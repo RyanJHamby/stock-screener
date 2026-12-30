@@ -8,6 +8,7 @@ Extended reference for the stock screener. Start with the top-level [README](../
 - [Technical details](TECHNICAL_DETAILS.md): scoring and stop-loss, matched to the code
 - [Data sources](DATA_SOURCES.md): use your own files or Alpaca, or add a source
 - [Output format and settings](OUTPUT_FORMAT.md): JSON and CSV fields, and changing the limits
+- [Backtest results](RANKING_BACKTEST.md): what was tested against SPY, and what failed
 - [Position management](POSITION_MANAGEMENT.md): read-only Robinhood analysis and stop recommendations
 - [Roadmap](ROADMAP.md): ideas, none built
 

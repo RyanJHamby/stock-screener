@@ -25,3 +25,4 @@ jobs:
       - run: python scripts/backtest_${{ matrix.script }}.py
         env:
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+# rerun with missing prices counted

@@ -357,11 +357,14 @@ def main():
     data = download(set().union(*members.values()) | {"SPY"}, start="2003-06-01")
     market = build_market(data, members)
     spy_returns = pd.Series(market.spy_close, market.days).pct_change()
-    priced = set(market.names)
+    alive = pd.DataFrame(market.alive, market.days, market.names)
+    priced = set(alive.columns[alive.any()])
     recent = [
-        len(m & priced) / len(m) for d, m in members.items() if d >= pd.Timestamp(HELD_OUT[0])
+        1 - alive.loc[d, sorted(m & priced)].sum() / len(m)
+        for d, m in members.items()
+        if d >= pd.Timestamp(HELD_OUT[0])
     ]
-    missing = 1 - float(np.mean(recent))
+    missing = float(np.mean(recent))
 
     variants = {}
     for variant in product(ENTRIES, EXITS, IDLE):
