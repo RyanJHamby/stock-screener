@@ -20,6 +20,7 @@ In a clone, use `python -m stock_signals` in place of `stock-signals`:
 | `today --json` | The same, for scripts |
 | `check buy NKE --amount 500 --holdings my.csv` | Whether evidence supports a trade, and its effect on your account |
 | `stock NKE` | Everything the scan has on one stock, as JSON |
+| `experiment` | Baskets followed live against SPY. Records, not recommendations |
 | `mcp` | Runs the MCP server |
 
 `--scan` takes the path or URL of another scan, such as your fork's or your own
@@ -33,8 +34,8 @@ For Claude Code:
 claude mcp add stock-signals -- uvx --from "stock-signals[mcp] @ git+https://github.com/RyanJHamby/stock-screener" stock-signals mcp
 ```
 
-Other MCP clients can run the same command after `--`. There are three read-only tools:
-`daily_brief`, `check_trade` and `explain_stock`.
+Other MCP clients can run the same command after `--`. There are four read-only tools:
+`daily_brief`, `check_trade`, `explain_stock` and `live_experiments`.
 
 ## Check a trade first
 

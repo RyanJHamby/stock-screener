@@ -34,10 +34,16 @@ appear without a new version. A missing number is `null`.
 | `rejected` | Phase 2 stocks that were not buys, with the `reason`. Empty when `buys_enabled` is false |
 
 | `phases` | Every analyzed ticker by trend phase: 1 base, 2 uptrend, 3 topping, 4 downtrend |
+| `experiments` | Baskets followed live against SPY. Never recommendations. Empty unless the scan ran with `--experiments` |
 | `previous` | The scan before this one: `generated_at`, `method`, `settings`, `universe`, and its `buys` and `sells` tickers. `null` if there was none |
 
 `method.tested` is `null` if the method was never tested. Otherwise it has `passed` (did it beat
 SPY), `period`, `annual_return`, `spy_annual_return`, `results` (a link) and `note`.
+
+Each entry in `experiments` has `id`, `status`, `name`, `tested`, `started`, `basket_from` (when the
+newest basket was fixed), `weights`, `error` and `record`. The record has `from`, `through`,
+`sessions`, `return`, `spy_return`, `worst_drop` and `spy_worst_drop`, as fractions. It is `null`
+before the first day of returns, or if `error` says why it is missing.
 
 Each entry in `buys` has:
 

@@ -1,5 +1,12 @@
 # Stock Screener Changelog
 
+## 2026-12-30 - Follow the live experiment
+
+- `stock-signals experiment` and the `live_experiments` tool show the basket followed live against SPY. It is an experiment, not a recommendation, and `check` doesn't count it as support for a trade.
+- The scan's JSON has an `experiments` field, filled when the scan runs with `--experiments`.
+- `method.tested` has the backtest's figures and a link: 9.3% a year against 14.2% for SPY. `check` prints the link.
+- The live record stops with an error if a stock has no prices, instead of leaving it out.
+
 ## 2026-12-30 - Only finished trading days
 
 - The scan leaves out a trading day that isn't over. Before, a scan during market hours used that day's unfinished price and volume as if they were final. 62 of the 83 saved reports from September to December 2026 ran at least partly during market hours, so their signals can differ from what the closing prices would have given.

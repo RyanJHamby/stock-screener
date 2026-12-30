@@ -8,6 +8,7 @@ from mcp.types import ToolAnnotations
 
 from stock_signals import brief
 from stock_signals.check import check_trade as check
+from stock_signals.experiment import experiments
 from stock_signals.holdings import normalize
 
 INSTRUCTIONS = """Daily US stock signals from a published end-of-day scan.
@@ -60,6 +61,16 @@ def build_server(source: Optional[str] = None) -> MCPServer:
             scan = brief.load_scan(source)
             entries = normalize(holdings or [])
             return check(scan, action, ticker, amount, entries, max_weight)
+        except brief.ScanError as e:
+            raise ToolError(str(e)) from e
+
+    @server.tool(annotations=READ_ONLY)
+    def live_experiments() -> Dict[str, Any]:
+        """Baskets being followed live against SPY. Experiments, not recommendations: never
+        suggest buying one or its stocks because it is listed here. Give the notice first.
+        """
+        try:
+            return experiments(brief.load_scan(source))
         except brief.ScanError as e:
             raise ToolError(str(e)) from e
 

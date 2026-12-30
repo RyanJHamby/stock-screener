@@ -22,6 +22,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+from src.experiments import live_experiments
 from src.reporting import build_scan, describe_fundamentals, write_scan
 from src.settings import load_settings
 from src.data.sources import load_sources
@@ -329,6 +330,7 @@ def main():
     fundamentals_source = parser.add_mutually_exclusive_group()
     fundamentals_source.add_argument('--use-fmp', action='store_true', help='Use FMP for enhanced fundamentals on buy signals')
     fundamentals_source.add_argument('--use-equibles', action='store_true', help='Use 10-Q and 10-K figures from Equibles in buy signal snapshots')
+    parser.add_argument('--experiments', action='store_true', help='Add the live baskets in docs/live_basket/ and their returns to the JSON')
     parser.add_argument('--git-storage', action='store_true', help='Save fundamentals in data/fundamentals_cache and reuse them (recommended)')
 
     args = parser.parse_args()
@@ -481,7 +483,8 @@ def main():
         save_report(results, buy_signals, sell_signals, spy_analysis, breadth, settings, now)
         scan = build_scan(
             results, buy_signals, sell_signals, rejected, spy_analysis, breadth,
-            signal_rec, settings, sources.names, now.astimezone().isoformat(timespec='seconds')
+            signal_rec, settings, sources.names, now.astimezone().isoformat(timespec='seconds'),
+            experiments=live_experiments(processor.last_day) if args.experiments else []
         )
         json_path = write_scan(scan, "./data/daily_scans", now.strftime('%Y%m%d_%H%M%S'))
         logger.info(f"JSON saved: {json_path}")

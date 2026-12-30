@@ -68,8 +68,13 @@ def pick(now):
 def score(baskets, prices):
     """The record so far. Each basket is bought at the close of the first session after it was made.
 
-    Returns None until there is a day of returns.
+    Returns None until there is a day of returns. Raises an error if a stock has no prices,
+    because leaving it out would change the return.
     """
+    needed = {t for b in baskets for t in b["weights"]} | {"SPY"}
+    missing = sorted(t for t in needed if t not in prices or prices[t].isna().all())
+    if missing:
+        raise ValueError(f"no prices for {', '.join(missing)}")
     days = prices["SPY"].dropna().index
     prices = prices.reindex(days)
     picks = {}
