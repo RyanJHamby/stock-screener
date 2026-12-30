@@ -24,6 +24,18 @@ On Windows, use `python` instead of `python3`.
 
 To get a scan every weekday without running anything yourself, [set up a fork](docs/GITHUB_ACTIONS_SETUP.md).
 
+## Ask it every day, or let your agent
+
+Reads the newest published scan. Nothing to set up, no key, and your holdings stay on your computer.
+Needs [uv](https://docs.astral.sh/uv/).
+
+```bash
+uvx --from git+https://github.com/RyanJHamby/stock-screener stock-signals today --holdings AAPL,NKE
+```
+
+It shows the top signals and why, what changed since the last scan, and which holdings need a look.
+Add `--json` for scripts, or connect an agent such as Claude: [daily check guide](docs/DAILY_CHECK.md).
+
 ## What it does
 
 - Fetches the NASDAQ/NYSE universe and one year of daily prices (yfinance).

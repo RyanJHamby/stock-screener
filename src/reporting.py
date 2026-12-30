@@ -4,7 +4,7 @@ import csv
 import json
 import math
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 import numpy as np
 
@@ -13,6 +13,21 @@ from src.settings import Settings
 
 # Raise this when a field is renamed, removed or changes meaning. Adding is fine.
 SCHEMA_VERSION = 1
+
+# What made the picks, and how it did when tested. See docs/OUTPUT_FORMAT.md.
+METHOD = {
+    "id": "trend-template",
+    # The date the scoring last changed. Scores are only comparable within one.
+    "version": "2026-12-30",
+    "tested": {
+        "passed": False,
+        "period": None,
+        "annual_return": None,
+        "spy_annual_return": None,
+        "results": None,
+        "note": "A backtest of the price rules alone trailed SPY. Figures will follow.",
+    },
+}
 
 GROWTH_FIGURES = [
     "revenue_yoy_change",
@@ -105,6 +120,30 @@ def _sell(rank: int, signal: Dict) -> Dict:
     }
 
 
+def _phases(phase_results: List[Dict]) -> Dict[str, List[str]]:
+    """Tickers in each trend phase, so any scanned stock can be looked up."""
+    phases: Dict[str, List[str]] = {str(phase): [] for phase in range(1, 5)}
+    for result in phase_results:
+        phases.setdefault(str(result["phase"]), []).append(result["ticker"])
+    return {phase: sorted(tickers) for phase, tickers in phases.items()}
+
+
+def _summary(path: Path) -> Optional[Dict]:
+    """The lists of an earlier scan, or None if there is no readable one."""
+    try:
+        scan = json.loads(path.read_text(encoding="utf-8"))
+        return {
+            "generated_at": scan["generated_at"],
+            "method": scan.get("method"),
+            "settings": scan["settings"]["name"],
+            "universe": scan["stats"]["universe"],
+            "buys": [buy["ticker"] for buy in scan["buys"]],
+            "sells": [sell["ticker"] for sell in scan["sells"]],
+        }
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
 def build_scan(
     results: Dict,
     buy_signals: List[Dict],
@@ -122,6 +161,7 @@ def build_scan(
         {
             "schema_version": SCHEMA_VERSION,
             "generated_at": generated_at,
+            "method": METHOD,
             "settings": settings.to_dict(),
             "data_sources": data_sources,
             "stats": {
@@ -140,6 +180,7 @@ def build_scan(
             "buys": [_buy(i, s) for i, s in enumerate(buy_signals, 1)],
             "sells": [_sell(i, s) for i, s in enumerate(sell_signals, 1)],
             "rejected": rejected,
+            "phases": _phases(results["phase_results"]),
         }
     )
 
@@ -148,6 +189,8 @@ def write_scan(scan: Dict, output_dir: str, timestamp: str) -> Path:
     """Write the dated JSON, plus latest_scan.json and latest_buys.csv."""
     folder = Path(output_dir)
     folder.mkdir(parents=True, exist_ok=True)
+    # The last scan's lists, so one file is enough to see what changed.
+    scan = {**scan, "previous": _summary(folder / "latest_scan.json")}
     text = json.dumps(scan, indent=1, ensure_ascii=False, allow_nan=False) + "\n"
     path = folder / f"scan_{timestamp}.json"
     path.write_text(text, encoding="utf-8")

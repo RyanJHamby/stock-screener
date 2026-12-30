@@ -1,5 +1,12 @@
 # Stock Screener Changelog
 
+## 2026-12-30 - Daily check for people and agents
+
+- New `stock-signals` command and MCP server: top signals and why, changes since the last scan, and a check of your holdings. See docs/DAILY_CHECK.md.
+- The scan's JSON also has `method`, `phases` and `previous`. Everything that was there is unchanged.
+- `method.tested` says that a backtest of the price rules trailed SPY.
+- Tests now fail if an existing command, flag, file name or output field goes away.
+
 ## 2026-12-30 - Provider data is no longer published
 
 - `data/fundamentals_cache/` and `data/cache/` are out of the repository, because Yahoo's terms do not allow sharing its data. The daily workflow keeps the files in the GitHub Actions cache instead.
