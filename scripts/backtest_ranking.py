@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Backtest the ranking against SPY. The protocol is in docs/RANKING_BACKTEST.md.
 
-Usage: python scripts/backtest_ranking.py [--out data/ranking_backtest]
+Usage: python scripts/backtest_ranking.py [--out docs/backtest]
 Needs network access to Wikipedia, Yahoo Finance and Kenneth French's data library.
 """
 
@@ -323,7 +323,7 @@ def run(close, high, low, spy, members):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", default="data/ranking_backtest")
+    parser.add_argument("--out", default="docs/backtest")
     out = Path(parser.parse_args().out)
 
     calendar = fetch_prices(["SPY"])[0]["SPY"].dropna().index
@@ -337,7 +337,7 @@ def main():
     except Exception as error:  # an extra check, so report the failure and carry on
         report["french"] = {"error": repr(error)}
     out.mkdir(parents=True, exist_ok=True)
-    (out / "results.json").write_text(json.dumps(report, indent=1, allow_nan=False) + "\n")
+    (out / "ranking.json").write_text(json.dumps(report, indent=1, allow_nan=False) + "\n")
     print("RESULTS " + json.dumps(report))
 
 

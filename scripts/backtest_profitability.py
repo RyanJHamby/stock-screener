@@ -101,7 +101,7 @@ def run(closes, adjusted, splits, members, ids, known):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", default="data/ranking_backtest")
+    parser.add_argument("--out", default="docs/backtest")
     out = Path(parser.parse_args().out)
 
     calendar = fetch_prices(["SPY", "AAPL"])[0]["SPY"].dropna().index

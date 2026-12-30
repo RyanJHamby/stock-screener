@@ -1,6 +1,16 @@
-# Ranking backtest: protocol
+# Does a different ranking beat SPY?
 
-Written before the first run. The results go below the protocol, pass or fail.
+**Not from price alone.** None of the six price rankings beat SPY from 2016 to 2026.
+
+Each question's rules were committed to this file before its first run, and the results were added
+afterwards, pass or fail. Full figures are in [backtest/](backtest/). To rerun them:
+
+```bash
+python scripts/backtest_ranking.py
+SEC_CONTACT=you@example.com python scripts/backtest_profitability.py
+```
+
+## First question: price rankings
 
 **Question.** Can a simple monthly ranking of S&P 500 stocks beat SPY after costs?
 
@@ -48,6 +58,33 @@ edge is not statistically established, and the docs must say so.
 **Independent check.** Kenneth French's US portfolios (CRSP data, which includes delisted stocks):
 large-company winners against the whole market, over the same two periods and since 1927.
 
+### Result: failed
+
+Prices through 2026-12-30. Yearly returns after 0.10% costs:
+
+| | 2005 to 2015 | 2016 to 2026 | Sharpe, 2016 on | Worst drop, 2016 on |
+|---|---|---|---|---|
+| SPY | 7.0% | **14.2%** | 0.83 | -34% |
+| `mom` (selected) | 8.9% | 13.1% | 0.65 | -36% |
+| `mom_adj` | 7.6% | 11.7% | 0.64 | -37% |
+| `mom_adj_buffer` | 7.6% | 11.6% | 0.64 | -38% |
+| `mom_adj_trend` | 11.7% | 5.2% | 0.39 | -28% |
+| `lowvol` | 9.3% | 9.5% | 0.69 | -36% |
+| `mom_lowvol` | 7.4% | 9.4% | 0.65 | -35% |
+| `equal` | 11.9% | 12.7% | 0.75 | -40% |
+| `template` | 6.2% | 9.3% | 0.57 | -28% |
+
+- `mom` passed one of the five checks: it beat `equal`. It beat SPY in 4 of 11 years. The 90%
+  interval for its yearly excess return is -5.6 to +5.0 points.
+- **These figures flatter every stock strategy.** Yahoo has prices for only 62% of members in 2005,
+  80% in 2016 and 99% in 2026, most likely because the rest were later acquired or delisted.
+  `equal` beating SPY by 5 points a year before 2016 is largely this effect.
+- The rebuilt membership matches the page as it stood on the day for 499 of 503 stocks in 2025, 474
+  of 505 in 2017 and 400 of 500 in 2007. The differences weren't traced; renamed tickers are one likely cause.
+- `template` is not the daily scan. It has no fundamentals score and no stops, and rebalances monthly.
+- French's portfolios agree. Large winners returned 13.8% a year from 2016 to October 2026, against
+  14.6% for the market. Since 1927 they returned 13.5% against 10.3%.
+
 ## Second question: profitable companies
 
 Written after the first results and before this run. The long-hold screener in
@@ -57,6 +94,18 @@ large companies with high operating profitability test the central idea, with de
 
 It is worth building only if large, highly profitable companies beat the whole market in both
 periods, 2005 to 2015 and 2016 to today. These portfolios have no trading costs, so this is a low bar.
+
+### Result: worth building
+
+| Yearly return | Large, profitable | Whole market |
+|---|---|---|
+| July 1963 to October 2026 | 12.0% | 10.8% |
+| 2005 to 2015 | 9.0% | 7.4% |
+| 2016 to October 2026 | 16.5% | 14.6% |
+
+Real funds have not matched this. After fees, from January 2016 to December 2026, the quality ETFs
+QUAL and SPHQ returned 13.4% and 14.2% a year, against 14.3% for SPY (a one-off check on Yahoo
+prices, not part of the scripts).
 
 ## Third question: can it be done with real stocks?
 
@@ -72,3 +121,73 @@ Written before the first run. One fixed method, with nothing to choose or tune:
 
 The top holdings will often be the largest technology companies, so the test also reports the weight
 of the five largest.
+
+### Result: promising, not a clean pass
+
+| Yearly return after 0.10% costs | July 2011 on | 2016 on | Sharpe, 2016 on | Worst drop, 2016 on |
+|---|---|---|---|---|
+| Most profitable 30% | 15.8% | **16.6%** | 0.89 | -32% |
+| SPY | 13.6% | 14.2% | 0.83 | -34% |
+| Every member, equal weight | 13.0% | 13.1% | 0.78 | -39% |
+
+- Four of the five checks pass. It beat SPY in 7 of 11 years, and the 90% interval for its yearly
+  excess return is +0.2 to +4.8 points.
+- **The survivorship check depends on what counts as missing.** The script as first run also counted
+  companies whose filings it couldn't read, which gives 14.0% and fails. The written rule counts only
+  missing prices, which gives 15.7% and passes. The stricter answer stands, because choosing the
+  kinder one after seeing both would defeat the point.
+- It held Apple, Microsoft and Nvidia at up to 48% of the money, so part of the gain is large
+  technology companies doing well. The quality ETFs above, built on a similar idea, didn't beat SPY.
+
+## Fourth question: up to three very strong stocks
+
+Written before the first run. The goal is a swing trading slice: 20% of a Roth IRA, at most 3 stocks,
+bought only when very strong, with clear sells.
+
+**Pool.** S&P 500 members at the previous month's end. All decisions use closes, and all trades happen
+at the next session's open. Each new position gets a third of the slice, or the money left if less.
+
+**Strong enough** means all of these, on the same day:
+
+- SPY is above its 200-day average.
+- The stock passes the first seven Trend Template price rules.
+- Its `mom_adj` score is in the top 5% of the pool.
+- One entry signal: `breakout`, a 1-year high close on at least 1.4 times the 50-day average volume,
+  or `pullback`, a close back above the 10-day average after a close below it.
+
+If more stocks qualify than there are free places, the highest scores win. If none qualify, there is
+no pick, which is a normal result.
+
+**Sell rules**, one per variant. Nobody can call a peak in advance, so these give back part of a gain
+to find out it has ended:
+
+| Name | Sell when the close is |
+|---|---|
+| `trail10` | 10% below the highest close since buying |
+| `trail20` | 20% below the highest close since buying |
+| `trend` | below the 50-day average, or 10% below the purchase price |
+| `time` | the 60th since buying, or 10% below the purchase price |
+
+**Unused money** sits in SPY or in cash at 0%. That makes 2 entries x 4 exits x 2 = **16 variants**.
+
+**Costs.** 0.10% of every stock trade for spread and slippage, also 0.25%. No tax, as in a Roth IRA.
+Moving unused money in and out of SPY is free. A stock whose prices stop is sold at its last price.
+
+**Selection.** The variant with the best information ratio for the slice against SPY in 2005 to 2015
+is judged on 2016 on. The same variant is then judged once more with the pool cut to the most
+profitable 30% of companies from the third question. So the held-out period gets two looks here, and
+the earlier questions already used it. A narrow pass would therefore be weak evidence.
+
+**It passes only if the slice, from 2016 on:**
+
+1. returns more than SPY at 0.10% and at 0.25% costs,
+2. has a Sharpe ratio at least SPY's,
+3. still beats SPY after the survivorship penalty, counting missing prices only,
+4. beats SPY in at least 75% of 200 runs that pick at random among the 10 highest scores that qualify
+   (or all of them, if fewer), so the result doesn't rest on a few lucky picks, and
+5. beats the median of 200 runs that buy random members on days when SPY is above its 200-day average,
+   with the same sell rule. Those share the missing stocks.
+
+Also reported: the range across those runs, the worst drop for the slice and for an account with 80%
+in SPY and the split reset each January, the share of days with no position, and how much of each
+winner's best gain the sell rule kept.
