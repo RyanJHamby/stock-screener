@@ -15,3 +15,7 @@ scan:
 # local results dashboard on port 5050
 dashboard:
 	python dashboard.py
+
+# score past buy picks on real prices, into data/track_record/ (not committed)
+track-record:
+	python scripts/score_track_record.py
