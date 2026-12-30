@@ -1,0 +1,157 @@
+"""Machine-readable scan output: one JSON file per scan and a CSV of the buys."""
+
+import csv
+import json
+import math
+from pathlib import Path
+from typing import Any, Dict, List
+
+import numpy as np
+
+from src.data.fundamentals_fetcher import get_metric
+from src.settings import Settings
+
+# Raise this when a field is renamed, removed or changes meaning. Adding is fine.
+SCHEMA_VERSION = 1
+
+GROWTH_FIGURES = [
+    "revenue_yoy_change",
+    "revenue_qoq_change",
+    "eps_yoy_change",
+    "eps_qoq_change",
+    "inventory_qoq_change",
+]
+SCORE_PARTS = {
+    "trend": "trend_score",
+    "fundamentals": "fundamental_score",
+    "risk_reward": "rr_score",
+    "relative_strength": "rs_score",
+    "volume": "volume_score",
+    "entry": "entry_score",
+    "vcp": "vcp_bonus",
+}
+CSV_FIELDS = [
+    "rank",
+    "ticker",
+    "price",
+    "score",
+    "criteria_passed",
+    "rs_slope",
+    "stop_loss",
+    "target",
+    "risk_reward",
+    "breakout_price",
+]
+
+
+def _plain(value: Any) -> Any:
+    """Convert numpy values to Python ones, and NaN or infinity to None."""
+    if isinstance(value, dict):
+        return {str(k): _plain(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_plain(v) for v in value]
+    if isinstance(value, np.generic):
+        value = value.item()
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
+    return value
+
+
+def describe_fundamentals(data: Dict) -> Dict:
+    """Growth figures with their source, date and what is missing."""
+    data = data or {}
+    figures = {key: get_metric(data, key) for key in GROWTH_FIGURES}
+    return {
+        "source": data.get("data_source", "yfinance") if data else None,
+        "fetched_at": data.get("fetch_date"),
+        "figures": figures,
+        "missing": [key for key, value in figures.items() if value is None],
+    }
+
+
+def _buy(rank: int, signal: Dict) -> Dict:
+    details = signal["details"]
+    return {
+        "rank": rank,
+        "ticker": signal["ticker"],
+        "price": signal["price"],
+        "score": signal["score"],
+        "score_parts": {k: details.get(v) for k, v in SCORE_PARTS.items()},
+        "criteria_passed": signal["minervini_criteria_passed"],
+        "criteria": details["minervini_template"]["checks"],
+        "rs_slope": details.get("rs_slope"),
+        "stop_loss": signal["stop_loss"],
+        "target": details.get("reward_target"),
+        "risk_reward": signal["risk_reward_ratio"],
+        "breakout_price": signal["breakout_price"],
+        "entry_quality": signal["entry_quality"],
+        "vcp": details.get("vcp_data"),
+        "reasons": signal["reasons"],
+        "fundamentals": signal.get("fundamentals"),
+    }
+
+
+def _sell(rank: int, signal: Dict) -> Dict:
+    return {
+        "rank": rank,
+        "ticker": signal["ticker"],
+        "price": signal["price"],
+        "score": signal["score"],
+        "severity": signal["severity"],
+        "phase": signal["phase"],
+        "breakdown_level": signal["breakdown_level"],
+        "rs_slope": signal["details"].get("rs_slope"),
+        "reasons": signal["reasons"],
+    }
+
+
+def build_scan(
+    results: Dict,
+    buy_signals: List[Dict],
+    sell_signals: List[Dict],
+    rejected: List[Dict],
+    spy_analysis: Dict,
+    breadth: Dict,
+    signal_rec: Dict,
+    settings: Settings,
+    generated_at: str,
+) -> Dict:
+    """Everything one scan found, as plain JSON types. See docs/OUTPUT_FORMAT.md."""
+    return _plain(
+        {
+            "schema_version": SCHEMA_VERSION,
+            "generated_at": generated_at,
+            "settings": settings.to_dict(),
+            "stats": {
+                "universe": results["total_processed"],
+                "analyzed": results["total_analyzed"],
+                "error_rate": results["error_rate"],
+                "seconds": results["processing_time_seconds"],
+            },
+            "market": {
+                "regime": signal_rec["regime"],
+                "buys_enabled": signal_rec["should_generate_buys"],
+                "reasons": signal_rec["reasons"],
+                "spy": spy_analysis,
+                "breadth": breadth,
+            },
+            "buys": [_buy(i, s) for i, s in enumerate(buy_signals, 1)],
+            "sells": [_sell(i, s) for i, s in enumerate(sell_signals, 1)],
+            "rejected": rejected,
+        }
+    )
+
+
+def write_scan(scan: Dict, output_dir: str, timestamp: str) -> Path:
+    """Write the dated JSON, plus latest_scan.json and latest_buys.csv."""
+    folder = Path(output_dir)
+    folder.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(scan, indent=1, ensure_ascii=False, allow_nan=False) + "\n"
+    path = folder / f"scan_{timestamp}.json"
+    path.write_text(text, encoding="utf-8")
+    (folder / "latest_scan.json").write_text(text, encoding="utf-8")
+    with open(folder / "latest_buys.csv", "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, CSV_FIELDS, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(scan["buys"])
+    return path

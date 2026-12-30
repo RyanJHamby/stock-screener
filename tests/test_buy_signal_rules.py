@@ -5,12 +5,12 @@ import pandas as pd
 import pytest
 
 from src.screening.phase_indicators import (
-    MIN_RS_SLOPE,
     calculate_sma,
     classify_phase,
     validate_minervini_trend_template,
 )
-from src.screening.signal_engine import MIN_BUY_SCORE, score_buy_signal
+from src.screening.signal_engine import score_buy_signal
+from src.settings import DEFAULTS
 
 INDEX = pd.bdate_range(end="2026-12-24", periods=260)
 PRICE = 100.0
@@ -56,8 +56,8 @@ def buy_signal(prices, rs_series, fundamentals=None, **phase_changes):
 @pytest.mark.parametrize(
     "rs_slope, passes",
     [
-        (MIN_RS_SLOPE, True),
-        (MIN_RS_SLOPE - 0.001, False),
+        (DEFAULTS.min_rs_slope, True),
+        (DEFAULTS.min_rs_slope - 0.001, False),
         (-0.4, False),
         (None, False),
         (float("nan"), False),
@@ -127,4 +127,4 @@ def test_buy_flag_matches_the_published_cutoff(prices):
     ]
 
     assert [s["is_buy"] for s in signals] == [True, False]
-    assert all(s["is_buy"] == (s["score"] >= MIN_BUY_SCORE) for s in signals)
+    assert all(s["is_buy"] == (s["score"] >= DEFAULTS.min_buy_score) for s in signals)

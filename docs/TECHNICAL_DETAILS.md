@@ -32,7 +32,8 @@ Trend Template criterion 8 needs a slope of +0.15 or more. Missing relative stre
 | Entry quality (pivot-point proximity) | 5 |
 | VCP pattern bonus | +5 |
 
-A signal is a buy when the score is at least **60**.
+A signal is a buy when the score is at least **60**. This and the other limits here are the
+defaults in [scan_settings.toml](../scan_settings.toml).
 
 Risk/reward scoring: the target is 30% above the current price for Phase 2 stocks
 (breakout level +25% for Phase 1). An R/R below 2:1 scores 0. At 2:1 the score is 3,

@@ -1,5 +1,11 @@
 # Stock Screener Changelog
 
+## 2026-12-30 - JSON output and a settings file
+
+- Each scan also writes JSON (`latest_scan.json`) and a CSV of the buys. See docs/OUTPUT_FORMAT.md.
+- The scan's limits moved to `scan_settings.toml`. The defaults are unchanged.
+- Reports name their settings: "minervini" for the defaults, otherwise "custom".
+
 ## 2026-12-30 - Scoring follows the documented rules
 
 Scores and buy lists from before this change are not comparable with later ones.

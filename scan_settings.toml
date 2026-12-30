@@ -1,0 +1,13 @@
+# Limits for the scan. These are the defaults, named "minervini" in reports.
+# Change any of them and reports are labelled "custom", because the results are
+# no longer comparable with the published ones.
+
+min_price = 5.0          # skip stocks below this price, in dollars
+min_volume = 100000      # skip stocks below this 20-day average volume, in shares
+min_criteria = 7         # Trend Template criteria a buy must pass, out of 8
+min_rs_slope = 0.15      # relative strength needed for criterion 8, percent per day
+min_buy_score = 60       # lowest score that counts as a buy, out of 125
+min_stop_pct = 3.0       # closest a stop can be to the price, percent
+max_stop_pct = 10.0      # furthest a stop can be from the price, percent
+target_pct = 30.0        # assumed reward for risk/reward, percent above the price
+min_phase2_pct = 15.0    # share of stocks in Phase 2 needed before any buys are listed

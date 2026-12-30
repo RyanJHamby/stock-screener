@@ -45,7 +45,8 @@ just dashboard                # local dashboard on port 5050
 ```
 
 Without `just`, the recipes are in the [justfile](justfile). Reports are written to
-`data/daily_scans/`; the newest is `latest_optimized_scan.txt`.
+`data/daily_scans/`; the newest is `latest_optimized_scan.txt`, or `latest_scan.json` for scripts
+and agents ([format](docs/OUTPUT_FORMAT.md)).
 
 Run the tests with `pytest tests/ --ignore=tests/test_email_full.py`.
 
@@ -95,7 +96,10 @@ Only about half the universe is analyzed on a given run. These figures are read 
 
 ## Configuration
 
-All optional, set in `.env` (see [.env.example](.env.example)):
+The scan's limits, such as the lowest buy score, stop range and target, are in
+[scan_settings.toml](scan_settings.toml). Every report says which settings it used.
+
+Integrations are optional and set in `.env` (see [.env.example](.env.example)):
 
 | Setting | Purpose |
 |---|---|
