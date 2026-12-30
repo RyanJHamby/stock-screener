@@ -24,6 +24,7 @@ from pathlib import Path
 
 from src.reporting import build_scan, describe_fundamentals, write_scan
 from src.settings import load_settings
+from src.data.sources import load_sources
 from src.data.universe_fetcher import USStockUniverseFetcher
 from src.screening.optimized_batch_processor import OptimizedBatchProcessor
 from src.screening.benchmark import (
@@ -321,6 +322,7 @@ def main():
 
     try:
         settings = load_settings(args.settings, min_price=args.min_price, min_volume=args.min_volume)
+        sources = load_sources(args.settings)
     except (OSError, ValueError) as e:
         parser.error(f"settings: {e}")
     logger.info(f"Settings: {settings.name}")
@@ -334,6 +336,9 @@ def main():
         args.workers = 5
         args.delay = 0.3
         logger.warning("Aggressive mode: 5 workers, 0.3s delay (~17 TPS) - MAY HIT RATE LIMITS!")
+
+    if sources.local:
+        args.delay = 0.001
 
     effective_tps = args.workers / args.delay
     logger.info(f"Configuration: {args.workers} workers × {1/args.delay:.1f} TPS = ~{effective_tps:.1f} TPS effective")
@@ -351,9 +356,9 @@ def main():
 
     try:
         # Fetch universe
-        universe_fetcher = USStockUniverseFetcher()
+        logger.info(f"Data sources: {sources.names}")
         logger.info("Fetching stock universe...")
-        tickers = universe_fetcher.fetch_universe()
+        tickers = sources.stocks.symbols() if sources.stocks else USStockUniverseFetcher().fetch_universe()
 
         if not tickers:
             logger.error("Failed to fetch universe")
@@ -369,7 +374,8 @@ def main():
         processor = OptimizedBatchProcessor(
             max_workers=args.workers,
             rate_limit_delay=args.delay,
-            use_git_storage=args.git_storage
+            use_git_storage=args.git_storage,
+            sources=sources
         )
 
         if args.git_storage:
@@ -463,7 +469,7 @@ def main():
         save_report(results, buy_signals, sell_signals, spy_analysis, breadth, settings, now)
         scan = build_scan(
             results, buy_signals, sell_signals, rejected, spy_analysis, breadth,
-            signal_rec, settings, now.astimezone().isoformat(timespec='seconds')
+            signal_rec, settings, sources.names, now.astimezone().isoformat(timespec='seconds')
         )
         json_path = write_scan(scan, "./data/daily_scans", now.strftime('%Y%m%d_%H%M%S'))
         logger.info(f"JSON saved: {json_path}")

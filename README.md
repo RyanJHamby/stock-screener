@@ -102,6 +102,9 @@ Only about half the universe is analyzed on a given run. These figures are read 
 The scan's limits, such as the lowest buy score, stop range and target, are in
 [scan_settings.toml](scan_settings.toml). Every report says which settings it used.
 
+To use your own files, Alpaca prices or price data alone instead of Yahoo, see
+[data sources](docs/DATA_SOURCES.md).
+
 Scripts and agents should read `data/daily_scans/latest_scan.json` ([format](docs/OUTPUT_FORMAT.md)).
 
 Integrations are optional and set in `.env` (see [.env.example](.env.example)):

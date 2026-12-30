@@ -24,6 +24,7 @@ appear without a new version. A missing number is `null`.
 |---|---|
 | `generated_at` | When the scan finished, ISO 8601 with a UTC offset |
 | `settings` | Every limit used. `name` is `minervini` for the defaults, otherwise `custom` |
+| `data_sources` | Which source supplied `stocks`, `prices` and `fundamentals` |
 | `stats` | `universe`, `analyzed`, `error_rate` (0 to 1) and `seconds` |
 | `market` | `regime`, `spy`, `breadth`, `buys_enabled` and the `reasons` for it |
 | `buys` | All buy signals, best score first |
