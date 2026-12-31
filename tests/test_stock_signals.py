@@ -4,6 +4,7 @@ import json
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from importlib.util import find_spec
 
 import pytest
 
@@ -196,10 +197,10 @@ def test_command_errors_are_one_line(path, tmp_path, capsys):
     assert "needs a ticker or symbol column" in capsys.readouterr().err
 
 
+@pytest.mark.skipif(not find_spec("mcp"), reason="needs the mcp package")
 @pytest.mark.anyio
 @pytest.mark.parametrize("anyio_backend", ["asyncio"])
 async def test_agents_can_call_the_tools(path, anyio_backend):
-    pytest.importorskip("mcp")
     from mcp import Client
 
     from stock_signals.mcp_server import build_server

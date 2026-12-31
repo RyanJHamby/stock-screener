@@ -197,6 +197,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+          pip install -e ".[mcp]"  # as in tests.yml, for the MCP server tests
 
       - name: Enable auto-merge
         env:
