@@ -2,6 +2,7 @@
 
 import json
 from datetime import timedelta
+from importlib.util import find_spec
 
 import pytest
 
@@ -145,10 +146,10 @@ def test_today_says_when_there_is_nothing_to_do(path, capsys):  # noqa: F811
     assert "Nothing to do today" not in capsys.readouterr().out
 
 
+@pytest.mark.skipif(not find_spec("mcp"), reason="needs the mcp package")
 @pytest.mark.anyio
 @pytest.mark.parametrize("anyio_backend", ["asyncio"])
 async def test_agents_can_check_a_trade(path, anyio_backend):  # noqa: F811
-    pytest.importorskip("mcp")
     from mcp import Client
 
     from stock_signals.mcp_server import build_server
